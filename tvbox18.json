@@ -604,7 +604,7 @@
 			"key": "supjav.py",
 			"name": "SupJav[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@9f6e3dcfdc882de586597b3bb7ed7371899c86e4/tv/py/supjav.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@ee62d76c6a7af442f04c2baab84b4da6c7640085/tv/py/supjav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
