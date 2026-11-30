@@ -155,6 +155,9 @@ class Spider(BaseSpider):
         final_ref = inner_final or inner_url
         final_origin = self._origin(final_ref) or base_host
         referer_root = final_origin + "/"
+        stream = self._stream_api(final_ref, final_origin)
+        if stream:
+            return stream, referer_root, final_origin
         code = self._unpack(inner) + "\n" + inner
         urls = [self._decode_js_url(u) for u in re.findall(r'"hls\d?"\s*:\s*"(https?:\\?/\\?/[^"]+)"', code)]
         for u in urls:
@@ -165,6 +168,26 @@ class Spider(BaseSpider):
                 return u, referer_root, final_origin
         m = re.search(r'(https?:\\?/\\?/[^"\'\s]+\.m3u8[^"\'\s]*)', code)
         return (self._decode_js_url(m.group(1)), referer_root, final_origin) if m else ("", "", "")
+
+    def _stream_api(self, page_url, origin):
+        path = urllib.parse.urlparse(page_url).path.rstrip("/")
+        match = re.fullmatch(r"/e/([A-Za-z0-9_-]{6,64})", path)
+        if not match or not origin.startswith("https://"):
+            return ""
+        try:
+            response = self.session.post(
+                origin + "/api/stream",
+                json={"filecode": match.group(1), "device": "android", "codecs": []},
+                headers={"User-Agent": self.UA, "Referer": page_url, "Origin": origin, "Accept": "application/json"},
+                timeout=15,
+            )
+            if response.status_code >= 400:
+                return ""
+            stream = str(response.json().get("streaming_url") or "")
+            parsed = urllib.parse.urlparse(stream)
+            return stream if parsed.scheme == "https" and parsed.netloc and parsed.path.endswith((".m3u8", ".mp4")) else ""
+        except (requests.RequestException, ValueError, TypeError):
+            return ""
 
     def _decode_js_url(self, raw):
         if not raw:
