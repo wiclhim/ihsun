@@ -74,7 +74,9 @@ class Spider(BaseSpider):
         raw = str(ids[0])
         if raw.startswith("__supjav_error__:"):
             error = urllib.parse.unquote(raw.split(":", 1)[1])
-            return {"list": [{"vod_id": raw, "vod_name": "SupJav 連線狀態", "vod_content": error, "vod_play_from": "", "vod_play_url": ""}], "parse": 0, "jx": 0}
+            opened = self._open_verify_dialog()
+            hint = "已開啟驗證視窗。完成驗證後按返回鍵，回到頻道重新整理。" if opened else "無法在此版本的 OK 影視開啟內建驗證視窗。"
+            return {"list": [{"vod_id": raw, "vod_name": "SupJav 連線狀態", "vod_content": error + "\n" + hint, "vod_play_from": "", "vod_play_url": ""}], "parse": 0, "jx": 0}
         url = raw if raw.startswith("http") else urllib.parse.urljoin(self.BASE_URL + "/", raw.lstrip("/"))
         html = self._get(url)
         if not html:
@@ -282,9 +284,11 @@ class Spider(BaseSpider):
         p = urllib.parse.urlparse(url)
         cands = [url] + [h + p.path + ("?" + p.query if p.query else "") for h in self.FALLBACK_URLS if h not in url]
         errors = []
+        headers = dict(self.HEADERS)
+        headers.update(self._webview_headers())
         for real in cands:
             try:
-                r = self.session.get(real, headers=self.HEADERS, timeout=15)
+                r = self.session.get(real, headers=headers, timeout=15)
                 r.encoding = "utf-8"
                 if r.status_code < 400 and not self._blocked(r.text):
                     self.last_error = ""
@@ -293,11 +297,75 @@ class Spider(BaseSpider):
             except requests.RequestException as exc:
                 errors.append(type(exc).__name__)
         self.last_error = "；".join(errors) or "無法取得網站頁面"
+        if "Cookie" in headers:
+            self.last_error += "（內建瀏覽器已驗證，程式仍被擋）"
         return ""
 
     def _diagnostic(self):
         error = self.last_error or "頁面解析失敗"
-        return {"vod_id": "__supjav_error__:" + urllib.parse.quote(error, safe=""), "vod_name": "SupJav 暫無資料，點此查看原因", "vod_pic": "", "vod_remarks": error}
+        return {"vod_id": "__supjav_error__:" + urllib.parse.quote(error, safe=""), "vod_name": "SupJav 暫無資料，點此開啟驗證", "vod_pic": "", "vod_remarks": error}
+
+    def _webview_headers(self):
+        """只使用同一支裝置內 WebView 的驗證，不儲存或公布 Cookie。"""
+        try:
+            from java import jclass
+            cookie = jclass("android.webkit.CookieManager").getInstance().getCookie(self.BASE_URL)
+            if not cookie or "cf_clearance=" not in str(cookie):
+                return {}
+            context = jclass("android.app.ActivityThread").currentApplication()
+            ua = jclass("android.webkit.WebSettings").getDefaultUserAgent(context)
+            return {"Cookie": str(cookie), "User-Agent": str(ua)}
+        except Exception:
+            return {}
+
+    def _open_verify_dialog(self):
+        try:
+            from java import jclass, dynamic_proxy
+            Runnable = jclass("java.lang.Runnable")
+            thread = jclass("android.app.ActivityThread").currentActivityThread()
+            field = thread.getClass().getDeclaredField("mActivities")
+            field.setAccessible(True)
+            activity = None
+            for record in field.get(thread).values().toArray():
+                record_class = record.getClass()
+                paused = record_class.getDeclaredField("paused")
+                paused.setAccessible(True)
+                if not paused.getBoolean(record):
+                    active = record_class.getDeclaredField("activity")
+                    active.setAccessible(True)
+                    activity = active.get(record)
+                    break
+            if activity is None:
+                return False
+
+            class Show(dynamic_proxy(Runnable)):
+                def __init__(self):
+                    super().__init__()
+
+                def run(self):
+                    try:
+                        dialog = jclass("android.app.Dialog")(activity)
+                        webview = jclass("android.webkit.WebView")(activity)
+                        settings = webview.getSettings()
+                        settings.setJavaScriptEnabled(True)
+                        settings.setDomStorageEnabled(True)
+                        webview.setWebViewClient(jclass("android.webkit.WebViewClient")())
+                        cookies = jclass("android.webkit.CookieManager").getInstance()
+                        cookies.setAcceptCookie(True)
+                        cookies.setAcceptThirdPartyCookies(webview, True)
+                        dialog.setContentView(webview)
+                        dialog.show()
+                        window = dialog.getWindow()
+                        if window:
+                            window.setLayout(-1, -1)
+                        webview.loadUrl(Spider.BASE_URL + "/")
+                    except Exception:
+                        pass
+
+            activity.runOnUiThread(Show())
+            return True
+        except Exception:
+            return False
 
     def _raw_get(self, url, referer):
         try:
