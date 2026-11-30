@@ -16,7 +16,7 @@ except ImportError:
 
 class Spider(BaseSpider):
     BASE_URL = "https://supjav.com"
-    FALLBACK_URLS = ["https://supjav.com", "https://supjav.fun"]
+    FALLBACK_URLS = ["https://supjav.com"]
     LANG = ""  # 預設英文版（已驗證）；想用中文版改成 "/zh"（未驗證）
     PLAYER_HOST = "https://lk1.supremejav.com"
     UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -31,6 +31,7 @@ class Spider(BaseSpider):
     def __init__(self):
         super().__init__()
         self.name = "SupJav"
+        self.last_error = ""
         self.session = requests.Session()
         self.session.headers.update(self.HEADERS)
 
@@ -43,17 +44,17 @@ class Spider(BaseSpider):
     # ---------- 首頁 / 分類 / 搜尋 ----------
     def homeContent(self, filter):
         html = self._get(self._url(""))
-        return {"class": self._classes(), "filters": {}, "list": self._parse_list(html), "parse": 0, "jx": 0}
+        return {"class": self._classes(), "filters": {}, "list": self._parse_list(html) or [self._diagnostic()], "parse": 0, "jx": 0}
 
     def homeVideoContent(self):
-        return {"list": self._parse_list(self._get(self._url("")))}
+        return {"list": self._parse_list(self._get(self._url(""))) or [self._diagnostic()]}
 
     def categoryContent(self, tid, pg, filter, extend):
         page = self._to_int(pg, 1)
         path = str(tid or "popular").strip("/")
         url = self._url(path if page <= 1 else path + "/page/" + str(page))
         html = self._get(url)
-        data = self._parse_list(html)
+        data = self._parse_list(html) or [self._diagnostic()]
         pagecount = self._max_page(html) or (page if len(data) < 10 else page + 1)
         return {"page": page, "pagecount": pagecount, "limit": 20, "total": 99999, "list": data, "parse": 0, "jx": 0}
 
@@ -62,7 +63,7 @@ class Spider(BaseSpider):
         q = urllib.parse.quote(str(key))
         path = "" if page <= 1 else "page/" + str(page)
         url = self._url(path) + "?s=" + q if page <= 1 else self._url(path) + "/?s=" + q
-        data = self._parse_list(self._get(url))
+        data = self._parse_list(self._get(url)) or [self._diagnostic()]
         return {"page": page, "pagecount": page if len(data) < 10 else page + 1, "limit": 20, "total": 99999, "list": data, "parse": 0, "jx": 0}
 
     # ---------- 詳情 ----------
@@ -71,6 +72,9 @@ class Spider(BaseSpider):
         if not ids:
             return result
         raw = str(ids[0])
+        if raw.startswith("__supjav_error__:"):
+            error = urllib.parse.unquote(raw.split(":", 1)[1])
+            return {"list": [{"vod_id": raw, "vod_name": "SupJav 連線狀態", "vod_content": error, "vod_play_from": "", "vod_play_url": ""}], "parse": 0, "jx": 0}
         url = raw if raw.startswith("http") else urllib.parse.urljoin(self.BASE_URL + "/", raw.lstrip("/"))
         html = self._get(url)
         if not html:
@@ -277,15 +281,23 @@ class Spider(BaseSpider):
     def _get(self, url):
         p = urllib.parse.urlparse(url)
         cands = [url] + [h + p.path + ("?" + p.query if p.query else "") for h in self.FALLBACK_URLS if h not in url]
+        errors = []
         for real in cands:
             try:
                 r = self.session.get(real, headers=self.HEADERS, timeout=15)
                 r.encoding = "utf-8"
                 if r.status_code < 400 and not self._blocked(r.text):
+                    self.last_error = ""
                     return r.text
-            except Exception:
-                continue
+                errors.append("HTTP %s%s" % (r.status_code, " Cloudflare" if self._blocked(r.text) else ""))
+            except requests.RequestException as exc:
+                errors.append(type(exc).__name__)
+        self.last_error = "；".join(errors) or "無法取得網站頁面"
         return ""
+
+    def _diagnostic(self):
+        error = self.last_error or "頁面解析失敗"
+        return {"vod_id": "__supjav_error__:" + urllib.parse.quote(error, safe=""), "vod_name": "SupJav 暫無資料，點此查看原因", "vod_pic": "", "vod_remarks": error}
 
     def _raw_get(self, url, referer):
         try:
