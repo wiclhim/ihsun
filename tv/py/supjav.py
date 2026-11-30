@@ -275,7 +275,14 @@ class Spider(BaseSpider):
                 self._match(item, r'<h3[^>]*>\s*<a[^>]*>(.*?)</a>')
                 or self._match(item, r'title=["\']([^"\']+)["\']')
             )
-            pic = self._match(item, r'<img[^>]+(?:data-original|data-src|src)=["\']([^"\']+)["\']')
+            img_tag = self._match(item, r'(<img\b[^>]*>)')
+            pic = (
+                self._match(img_tag, r'\sdata-original=["\']([^"\']+)["\']')
+                or self._match(img_tag, r'\sdata-src=["\']([^"\']+)["\']')
+                or self._match(img_tag, r'\ssrc=["\']([^"\']+)["\']')
+            )
+            if pic.startswith("data:"):
+                pic = ""
             date = self._clean(self._match(item, r'<div[^>]+class=["\']meta["\'][^>]*>\s*([^<]+)'))
             views = self._clean(self._match(item, r'<span[^>]+class=["\']date["\'][^>]*>(.*?)</span>'))
             thumb_part = re.split(r'<div[^>]+class=["\']con["\']', item, maxsplit=1, flags=re.I)[0]
