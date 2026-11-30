@@ -129,17 +129,17 @@ class Spider(BaseSpider):
             result["url"] = sid
             return result
         try:
-            m3u8, referer, origin = self._resolve(sid)
+            m3u8, referer, origin, player_page = self._resolve(sid)
         except Exception:
-            m3u8, referer, origin = "", "", ""
+            m3u8, referer, origin, player_page = "", "", "", ""
         if m3u8:
             result["url"] = m3u8
             result["header"] = {"User-Agent": self.UA, "Referer": referer, "Origin": origin}
         else:
-            # 解析失敗時交給 App 端嗅探播放器頁
-            result["url"] = self.PLAYER_HOST + "/supjav.php?l=" + urllib.parse.quote(sid, safe="") + "&bg=undefined"
+            # 直連失敗時，讓 App 嗅探真正的播放器，而非只含 iframe 的轉址頁。
+            result["url"] = player_page or self.PLAYER_HOST + "/supjav.php?l=" + urllib.parse.quote(sid, safe="") + "&bg=undefined"
             result["parse"] = 1
-            result["header"] = {"User-Agent": self.UA, "Referer": self.BASE_URL + "/"}
+            result["header"] = {"User-Agent": self.UA, "Referer": self.PLAYER_HOST + "/" if player_page else self.BASE_URL + "/"}
         return result
 
     def _resolve(self, link):
@@ -151,13 +151,13 @@ class Spider(BaseSpider):
         inner_url = base_host + "/supjav.php?c=" + urllib.parse.quote(olid, safe="")
         inner, inner_final = self._raw_get(inner_url, outer_final or outer)
         if not inner:
-            return "", "", ""
+            return "", "", "", ""
         final_ref = inner_final or inner_url
         final_origin = self._origin(final_ref) or base_host
         referer_root = final_origin + "/"
         stream = self._stream_api(final_ref, final_origin)
         if stream:
-            return stream, referer_root, final_origin
+            return stream, referer_root, final_origin, final_ref
         code = self._unpack(inner) + "\n" + inner
         for key in ("hls4", "hls3", "hls2", "hls1", "hls"):
             match = re.search(r'"%s"\s*:\s*"([^"]+)"' % key, code)
@@ -165,13 +165,13 @@ class Spider(BaseSpider):
                 continue
             candidate = urllib.parse.urljoin(final_ref, self._decode_js_url(match.group(1)))
             if self._valid_manifest(candidate, final_ref, final_origin):
-                return candidate, referer_root, final_origin
+                return candidate, referer_root, final_origin, final_ref
         m = re.search(r'(https?:\\?/\\?/[^"\'\s]+\.m3u8[^"\'\s]*)', code)
         if m:
             candidate = self._decode_js_url(m.group(1))
             if self._valid_manifest(candidate, final_ref, final_origin):
-                return candidate, referer_root, final_origin
-        return "", "", ""
+                return candidate, referer_root, final_origin, final_ref
+        return "", "", "", final_ref
 
     def _valid_manifest(self, url, referer, origin):
         parsed = urllib.parse.urlparse(url)
