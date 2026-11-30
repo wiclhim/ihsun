@@ -612,6 +612,17 @@
 			"style": {"type": "rect", "ratio": 1.6}
 		},
 		{
+			"key": "beeg.py",
+			"name": "Beeg[py]",
+			"type": 3,
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@df65b88c1c5e09bead9427dca51062dbc089b0dc/tv/py/beeg.py",
+			"searchable": 1,
+			"quickSearch": 1,
+			"filterable": 0,
+			"changeable": 0,
+			"style": {"type": "rect", "ratio": 1.78}
+		},
+		{
 			"key": "夜色.py",
 			"name": "夜色[py]",
 			"type": 3,
@@ -801,16 +812,16 @@
 		},
 		{
 			"key": "🔞 Beeg.py",
-			"name": "🔞Beeg[py][无搜]",
+			"name": "🔞Beeg[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/🔞 Beeg.py",
-			"searchable": 0,
-			"quickSearch": 0,
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@df65b88c1c5e09bead9427dca51062dbc089b0dc/tv/py/beeg.py",
+			"searchable": 1,
+			"quickSearch": 1,
 			"filterable": 0,
 			"changeable": 0,
 			"style": {
 				"type": "rect",
-				"ratio": 1.6
+				"ratio": 1.78
 			}
 		},
 		{
