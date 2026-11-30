@@ -159,15 +159,33 @@ class Spider(BaseSpider):
         if stream:
             return stream, referer_root, final_origin
         code = self._unpack(inner) + "\n" + inner
-        urls = [self._decode_js_url(u) for u in re.findall(r'"hls\d?"\s*:\s*"(https?:\\?/\\?/[^"]+)"', code)]
-        for u in urls:
-            if ".m3u8" in u:
-                return u, referer_root, final_origin
-        for u in urls:
-            if u:
-                return u, referer_root, final_origin
+        for key in ("hls4", "hls3", "hls2", "hls1", "hls"):
+            match = re.search(r'"%s"\s*:\s*"([^"]+)"' % key, code)
+            if not match:
+                continue
+            candidate = urllib.parse.urljoin(final_ref, self._decode_js_url(match.group(1)))
+            if self._valid_manifest(candidate, final_ref, final_origin):
+                return candidate, referer_root, final_origin
         m = re.search(r'(https?:\\?/\\?/[^"\'\s]+\.m3u8[^"\'\s]*)', code)
-        return (self._decode_js_url(m.group(1)), referer_root, final_origin) if m else ("", "", "")
+        if m:
+            candidate = self._decode_js_url(m.group(1))
+            if self._valid_manifest(candidate, final_ref, final_origin):
+                return candidate, referer_root, final_origin
+        return "", "", ""
+
+    def _valid_manifest(self, url, referer, origin):
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme != "https" or not parsed.netloc or not parsed.path.endswith((".m3u8", ".txt")):
+            return False
+        try:
+            response = self.session.get(
+                url,
+                headers={"User-Agent": self.UA, "Referer": referer, "Origin": origin},
+                timeout=10,
+            )
+            return response.status_code == 200 and response.text.lstrip().startswith("#EXTM3U")
+        except requests.RequestException:
+            return False
 
     def _stream_api(self, page_url, origin):
         path = urllib.parse.urlparse(page_url).path.rstrip("/")
