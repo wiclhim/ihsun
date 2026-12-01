@@ -5,6 +5,7 @@ import json
 import re
 import urllib.parse
 import requests
+import html as html_lib
 from base64 import b64decode, b64encode
 sys.path.append('..')
 from base.spider import Spider
@@ -71,22 +72,26 @@ class Spider(Spider):
         return result
 
     def detailContent(self, ids):
-        result = {}
-        url = ids[0]
+        result = {"list": []}
+        if not ids:
+            return result
+        url = str(ids[0])
         if not url.startswith('http'): 
             url = self.host + url
-        r = self.fetch(url, headers=self.headers)
-        root = self.html(r.text)
-        og_title = root.xpath('//meta[@property="og:title"]/@content')
-        if og_title:
-            title = og_title[0].replace(' - EPORNER', '').strip()
-        else:
-            h1 = "".join(root.xpath('//h1//text()'))
-            title = re.sub(r"\s*(\d+\s*min.*)$", "", h1).strip() or "爱看AV"
-        img_elem = root.xpath('//meta[@property="og:image"]/@content') or root.xpath('//img[@id="mainvideoimg"]/@src')
-        thumbnail = img_elem[0] if img_elem else ""
-        meta_desc = (root.xpath('//meta[@name="description"]/@content') or root.xpath('//meta[@property="og:description"]/@content'))
-        desc_text = meta_desc[0] if meta_desc else ""
+        try:
+            response = self.fetch(url, headers=self.headers)
+        except requests.RequestException:
+            return result
+        if response.status_code >= 400:
+            return result
+        page = response.text
+        title = self._meta_content(page, "property", "og:title").replace(' - EPORNER', '').strip()
+        if not title:
+            h1 = self._clean_html(self._match(page, r'<h1\b[^>]*>(.*?)</h1>'))
+            title = re.sub(r"\s*(\d+\s*min.*)$", "", h1).strip() or "愛看影片"
+        thumbnail = self._meta_content(page, "property", "og:image")
+        desc_text = (self._meta_content(page, "name", "description")
+                     or self._meta_content(page, "property", "og:description"))
         dur_match = re.search(r"Duration:\s*([0-9:]+)", desc_text)
         duration = dur_match.group(1) if dur_match else ""
         play_url = "#".join(
@@ -104,6 +109,21 @@ class Spider(Spider):
         }
         result['list'] = [vod]
         return result
+
+    def _meta_content(self, page, attribute, expected):
+        for tag in re.findall(r'<meta\b[^>]*>', page or '', re.I | re.S):
+            attrs = dict((key.lower(), html_lib.unescape(value)) for key, value in
+                         re.findall(r'([\w:-]+)\s*=\s*["\'](.*?)["\']', tag, re.S))
+            if attrs.get(attribute) == expected:
+                return attrs.get('content', '')
+        return ''
+
+    def _match(self, page, pattern):
+        match = re.search(pattern, page or '', re.I | re.S)
+        return match.group(1) if match else ''
+
+    def _clean_html(self, value):
+        return html_lib.unescape(re.sub(r'<[^>]+>', '', value or '')).strip()
 
     def playerContent(self, flag, id, vipFlags):
         result = {"parse": 0, "url": ""}
