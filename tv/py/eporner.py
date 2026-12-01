@@ -4,6 +4,7 @@ import time
 import json
 import re
 import urllib.parse
+import requests
 from base64 import b64decode, b64encode
 sys.path.append('..')
 from base.spider import Spider
@@ -88,8 +89,10 @@ class Spider(Spider):
         desc_text = meta_desc[0] if meta_desc else ""
         dur_match = re.search(r"Duration:\s*([0-9:]+)", desc_text)
         duration = dur_match.group(1) if dur_match else ""
-        encoded_url = self.e64(url)
-        play_url = f"名妓读经ⁱ·*₁＇${encoded_url}"
+        play_url = "#".join(
+            label + "$" + self.e64(url + "|" + quality)
+            for label, quality in (("最高至1080P", "1080"), ("HLS自動", "hls"), ("720P", "720"), ("480P", "480"))
+        )
         vod = {
             "vod_id": url,
             "vod_name": title,
@@ -103,50 +106,72 @@ class Spider(Spider):
         return result
 
     def playerContent(self, flag, id, vipFlags):
-        result = {}
-        url = self.d64(id)
+        result = {"parse": 0, "url": ""}
+        try:
+            decoded = self.d64(id)
+        except Exception:
+            return result
+        url, _, quality = decoded.partition("|")
+        quality = quality or "1080"  # 舊版收藏的單一播放 ID 最高選到 1080P。
         if not url.startswith('http'):
             url = self.host + url
-        r = self.fetch(url, headers=self.headers)
-        html_content = r.text
-        pattern = r"vid\s*=\s*'([^']+)';\s*[\w*\.]+hash\s*=\s*['\"]([\da-f]{32})"
-        match = re.search(pattern, html_content)
-        if match:
+        try:
+            page = self.fetch(url, headers=self.headers)
+            match = re.search(
+                r"vid\s*=\s*['\"]([^'\"]+)['\"];\s*[\w*.]+hash\s*=\s*['\"]([\da-f]{32})",
+                page.text,
+            )
+            if not match:
+                raise ValueError("找不到影片播放參數")
             vid, hash_val = match.groups()
-            hash_code = ''.join((self.encode_base_n(int(hash_val[i:i + 8], 16), 36) for i in range(0, 32, 8)))
-            xhr_url = f"{self.host}/xhr/video/{vid}?hash={hash_code}&device=generic&domain=www.eporner.com&fallback=false&embed=false&supportedFormats=mp4"
-            xhr_headers = {
-                **self.headers,
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json, text/javascript, */*; q=0.01'
-            }
-            resp = self.fetch(xhr_url, headers=xhr_headers)
-            data = json.loads(resp.text)
-            if data.get("available", True):
-                sources_block = data.get("sources", {})
-                sources = sources_block.get("mp4", {})
-                final_url = None
-                if sources:
-                    quality_sorted = sorted(sources.keys(), key=lambda q: int(re.sub(r"\D", "", q) or 0), reverse=True)
-                    best_quality = quality_sorted[0]
-                    final_url = sources[best_quality].get("src")
-                else:
-                    hls = sources_block.get("hls")
-                    if isinstance(hls, dict):
-                        final_url = hls.get("src")
-                    elif isinstance(hls, list) and hls:
-                        final_url = hls[0].get("src")
-                    best_quality = "hls"
-                if final_url:
-                    result["parse"] = 0
-                    result["url"] = final_url
-                    result["header"] = {
-                        'User-Agent': self.headers['User-Agent'],
-                        'Referer': url,
-                        'Origin': self.host,
-                        'Accept': '*/*'
-                    }
+            hash_code = ''.join(self.encode_base_n(int(hash_val[i:i + 8], 16), 36) for i in range(0, 32, 8))
+            xhr_url = f"{self.host}/xhr/video/{vid}?" + urllib.parse.urlencode({
+                "hash": hash_code, "device": "generic", "domain": "www.eporner.com",
+                "fallback": "false", "embed": "false", "supportedFormats": "mp4,hls",
+            })
+            xhr_headers = {**self.headers, 'Referer': url, 'X-Requested-With': 'XMLHttpRequest',
+                           'Accept': 'application/json, text/javascript, */*; q=0.01'}
+            data = self.fetch(xhr_url, headers=xhr_headers).json()
+            if not data.get("available", True):
+                raise ValueError("影片來源暫不可用")
+            blocks = data.get("sources") or {}
+            mp4 = blocks.get("mp4") or {}
+            hls = blocks.get("hls") or {}
+            final_url = self._select_stream(mp4, hls, quality)
+            if final_url:
+                result["url"] = final_url
+                result["header"] = {
+                    'User-Agent': self.headers['User-Agent'], 'Referer': url,
+                    'Origin': self.host, 'Accept': '*/*',
+                }
+        except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+            pass
+        if not result["url"]:
+            result.update({"parse": 1, "url": url, "header": {"User-Agent": self.headers['User-Agent']}})
         return result
+
+    def _select_stream(self, mp4, hls, quality):
+        hls_url = ""
+        if isinstance(hls, dict):
+            auto = hls.get("auto") or {}
+            if isinstance(auto, dict):
+                hls_url = auto.get("src") or ""
+        elif isinstance(hls, list) and hls and isinstance(hls[0], dict):
+            hls_url = hls[0].get("src") or ""
+        if quality == "hls" and hls_url:
+            return hls_url
+        entries = []
+        for label, source in (mp4.items() if isinstance(mp4, dict) else []):
+            match = re.match(r"(\d+)p", label)
+            if match and isinstance(source, dict) and source.get("src"):
+                entries.append((int(match.group(1)), source["src"]))
+        if not entries:
+            return hls_url
+        target = int(quality) if quality in ("480", "720", "1080") else 1080
+        lower = [entry for entry in entries if entry[0] <= target]
+        if not lower and hls_url:
+            return hls_url
+        return max(lower or entries, key=lambda entry: entry[0] if lower else -entry[0])[1]
 
     def encode_base_n(self, num, n, table=None):
         FULL_TABLE = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -173,18 +198,20 @@ class Spider(Spider):
         return etree.HTML(content)
 
     def fetch(self, url, headers=None, timeout=None):
-        import requests, ssl
-        ssl._create_default_https_context = ssl._create_unverified_context
         if headers is None:
             headers = self.headers
         if timeout is None:
             timeout = self.timeout
-        for _ in range(self.retries + 1):
-            resp = requests.get(url, headers=headers, timeout=timeout, verify=False, cookies=getattr(self, 'cookies', None))
-            resp.encoding = 'utf-8'
-            return resp
-            time.sleep(1)
-        raise Exception("Fetch failed")
+        for attempt in range(self.retries + 1):
+            try:
+                resp = requests.get(url, headers=headers, timeout=timeout, cookies=getattr(self, 'cookies', None))
+                resp.encoding = 'utf-8'
+                if resp.status_code < 500 or attempt == self.retries:
+                    return resp
+            except requests.RequestException:
+                if attempt == self.retries:
+                    raise
+            time.sleep(0.5 * (attempt + 1))
 
     def _parse_video_list(self, root):
         videos = []
