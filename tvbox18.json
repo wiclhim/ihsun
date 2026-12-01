@@ -786,7 +786,7 @@
 			"key": "eporner/嗷",
 			"name": "🔍Eporner[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@98d81284d4e239b6894179bedf6db61589493bbc/tv/py/eporner.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@9dd60ee53db958b7ba7d94767deb6e7f28013bea/tv/py/eporner.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
