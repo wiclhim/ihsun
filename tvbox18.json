@@ -2422,19 +2422,6 @@
 			}
 		},
 		{
-			"key": "csp_XYQHiker_dbro",
-			"name": "🔞D哥[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/dbro.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
 			"key": "csp_XYQHiker_youjizz",
 			"name": "🔞Youjizz[py]",
 			"type": 3,
@@ -2465,19 +2452,6 @@
 			"name": "🔞91pinse[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91pinse.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
-			"key": "csp_XYQHiker_nowavtv",
-			"name": "🔞NOWAVTV[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/nowavtv.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
