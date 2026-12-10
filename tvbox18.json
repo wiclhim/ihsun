@@ -2,7 +2,7 @@
 	"wallpaper": "https://picsum.photos/1080/",
 	"spider": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/jar/xbpqxyq.jar",
 	"logo": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/jar/飞鱼.jpg",
-	"warningText": "禁止任何商业用途，仅限个人学习爬虫原理使用。",
+	"warningText": "禁止任何商業用途，僅限個人學習爬蟲原理使用。",
 	"sites": [
 		{
 			"key": "eporner/嗷",
@@ -129,9 +129,9 @@
 		},
 		{
 			"key": "黄豆短剧.py",
-			"name": "黄豆短剧[py]",
+			"name": "黃豆短劇[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/黄豆短剧.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/黃豆短劇.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -155,9 +155,9 @@
 		},
 		{
 			"key": "资源管理.py",
-			"name": "资源管理[py]",
+			"name": "資源管理[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/资源管理.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/資源管理.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
@@ -169,9 +169,9 @@
 		},
 		{
 			"key": "影视仓库.py",
-			"name": "影视仓库[py]",
+			"name": "影視倉庫[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/本地影仓-v3.1.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/本地影倉-v3.1.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -197,7 +197,7 @@
 		},*/
 		{
 			"key": "csp_LocalFile",
-			"name": "💾本地视频",
+			"name": "💾本地視頻",
 			"type": 3,
 			"api": "csp_LocalFile",
 			"searchable": 0,
@@ -210,7 +210,7 @@
 		},
 		{
 			"key": "lives",
-			"name": "直播平台综合[py][直播]",
+			"name": "直播平臺綜合[py][直播]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/lives.py",
 			"searchable": 0,
@@ -223,7 +223,7 @@
 		},
 		{
 			"key": "stripchat1-py",
-			"name": "💯stripchat标清[直播][py]",
+			"name": "💯stripchat標清[直播][py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/stripchat.py",
 			"searchable": 0,
@@ -236,9 +236,9 @@
 		},
 		{
 			"key": "stripchat2-py",
-			"name": "💯stripchat高清弹幕[直播][py]",
+			"name": "💯stripchat高清彈幕[直播][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/py_stripchat飞鱼高级版备份.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/py_stripchat飛魚高級版備份.py",
 			"searchable": 0,
 			"filterable": 0,
 			"changeable": 0,
@@ -249,9 +249,9 @@
 		},
 		{
 			"key": "stripchat直播通用弹幕-py",
-			"name": "💯stripchat高清通用弹幕[直播][py]",
+			"name": "💯stripchat高清通用彈幕[直播][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/stripchat直播通用弹幕.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/stripchat直播通用彈幕.py",
 			"searchable": 0,
 			"filterable": 0,
 			"changeable": 0,
@@ -262,7 +262,7 @@
 		},
 		/*{
 			"key": "stripchat原版弹幕-py",
-			"name": "💯stripchat原版弹幕班[直播][py]",
+			"name": "💯stripchat原版彈幕班[直播][py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/stripchat直播.py",
 			"searchable": 0,
@@ -278,7 +278,7 @@
 			"key": "stripchat-py",
 			"name": "2️⃣stripchat[直播][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/stripchat旧.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/stripchat舊.py",
 			"searchable": 0,
 			"filterable": 0,
 			"changeable": 0,
@@ -349,9 +349,9 @@
 		},
 		{
 			"key": "熊猫直播[播].py",
-			"name": "熊猫直播1[直播][py]",
+			"name": "熊貓直播1[直播][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊猫直播[播].py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊貓直播[播].py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
@@ -362,7 +362,7 @@
 		},
 		/*{
 			"key": "xmzb (2)",
-			"name": "熊猫直播[直播][py]",
+			"name": "熊貓直播[直播][py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊猫直播[播] (2).py",
 			"searchable": 0,
@@ -372,9 +372,9 @@
 		},
 		{
 			"key": "熊猫",
-			"name": "LIVE(韩)[直播][py]",
+			"name": "LIVE(韓)[直播][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊猫.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊貓.py",
 			"searchable": 0,
 			"filterable": 0,
 			"changeable": 0
@@ -409,9 +409,9 @@
 		},
 		{
 			"key": "小丑撸1-py",
-			"name": "小丑撸[py]",
+			"name": "小丑擼[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/小丑撸.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/小丑擼.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -423,9 +423,9 @@
 		},
 		{
 			"key": "sae8视频-py",
-			"name": "sae8视频[py]",
+			"name": "sae8視頻[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/sae8视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/sae8視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -437,9 +437,9 @@
 		},
 		{
 			"key": "射我里面-py",
-			"name": "射我里面[py]",
+			"name": "射我裡面[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/射我里面.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/射我裡面.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -475,9 +475,9 @@
 		},
 		{
 			"key": "情色小说论坛.py",
-			"name": "情色小说论坛[py]",
+			"name": "情色小說論壇[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/情色小说论坛.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/情色小說論壇.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -485,9 +485,9 @@
 		},
 		{
 			"key": "日日撸.py",
-			"name": "日日撸[py]",
+			"name": "日日擼[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/日日撸.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/日日擼.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -519,9 +519,9 @@
 		},
 		{
 			"key": "91蝌蚪窝.py",
-			"name": "91蝌蚪窝[py]",
+			"name": "91蝌蚪窩[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91蝌蚪窝.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91蝌蚪窩.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -561,9 +561,9 @@
 		
 		{
 			"key": "美人图.py",
-			"name": "美人图[图][py]",
+			"name": "美人圖[圖][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/美人图.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/美人圖.py",
 			"searchable": 0,
 			"filterable": 0,
 			"changeable": 0,
@@ -574,7 +574,7 @@
 		},
 		{
 			"key": "秀色女神.py",
-			"name": "秀色女神[图][py]",
+			"name": "秀色女神[圖][py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/秀色女神.py",
 			"searchable": 0,
@@ -587,9 +587,9 @@
 		},
 		{
 			"key": "ai顶级涩[图].py",
-			"name": "ai顶级涩[图][py]",
+			"name": "ai頂級澀[圖][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/ai顶级涩[图].py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/ai頂級澀[圖].py",
 			"searchable": 0,
 			"filterable": 0,
 			"changeable": 0,
@@ -613,7 +613,7 @@
 		},
 		{
 			"key": "黄色仓库",
-			"name": "🔍黄色仓库[py]",
+			"name": "🔍黃色倉庫[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/hsck.py",
 			"searchable": 1,
@@ -662,9 +662,9 @@
 		},
 		{
 			"key": "小黄书.py",
-			"name": "小黄书[py]",
+			"name": "小黃書[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/小黄书.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/小黃書.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -676,9 +676,9 @@
 		},
 		{
 			"key": "测试 (1).py",
-			"name": "测试[py]",
+			"name": "測試[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/测试.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/測試.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -700,9 +700,9 @@
 		},
 		{
 			"key": "啪啪视频.py",
-			"name": "🔍啪啪视频[py][免翻]",
+			"name": "🔍啪啪視頻[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/啪啪视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/啪啪視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -710,9 +710,9 @@
 		},
 		{
 			"key": "JAV目录.py",
-			"name": "🔍JAV目录[py]",
+			"name": "🔍JAV目錄[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/JAV目录.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/JAV目錄.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -774,7 +774,7 @@
 		},
 		{
 			"key": "禁片天堂.py/嗷",
-			"name": "禁片天堂[py][搜索有问题]",
+			"name": "禁片天堂[py][搜索有問題]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/禁片天堂.py",
 			"searchable": 0,
@@ -840,9 +840,9 @@
 		},
 		{
 			"key": "酷爱.py",
-			"name": "酷爱[py]❌ok不能播[已关必搜索]",
+			"name": "酷愛[py]❌ok不能播[已關必搜索]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/酷爱.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/酷愛.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
@@ -854,7 +854,7 @@
 		},
 		{
 			"key": "x视频.py",
-			"name": "x视频[py][无搜]",
+			"name": "x視頻[py][無搜]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/truvaze.py",
 			"searchable": 0,
@@ -868,9 +868,9 @@
 		},
 		{
 			"key": "撸一天",
-			"name": "🔍撸一天[py]",
+			"name": "🔍擼一天[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/撸一天.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/擼一天.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -882,9 +882,9 @@
 		},
 		{
 			"key": "撸一天版本2",
-			"name": "🔍撸一天版本二[py]",
+			"name": "🔍擼一天版本二[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/智能撸大湿.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/智能擼大溼.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -906,9 +906,9 @@
 		},
 		{
 			"key": "七哥U视频.py",
-			"name": "🔍优视频[py]",
+			"name": "🔍優視頻[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/七哥U视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/七哥U視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -990,9 +990,9 @@
 		},
 		{
 			"key": "七区.py/嗷",
-			"name": "七区[py][无搜]",
+			"name": "七區[py][無搜]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/七区.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/七區.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
@@ -1004,9 +1004,9 @@
 		},
 		{
 			"key": "葡萄5区.py/嗷",
-			"name": "🔍葡萄5区[py][免翻]",
+			"name": "🔍葡萄5區[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/葡萄5区.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/葡萄5區.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -1059,9 +1059,9 @@
 		},
 		{
 			"key": "5x社区py",
-			"name": "🔍5x社区[py][免翻]",
+			"name": "🔍5x社區[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/5x社区.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/5x社區.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1114,7 +1114,7 @@
 		},*/
 		{
 			"key": "黑料网heiliao.py/",
-			"name": "🖤黑料网[py]",
+			"name": "🖤黑料網[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/heiliao.py",
 			"searchable": 1,
@@ -1128,9 +1128,9 @@
 		},
 		{
 			"key": "51吃瓜动态版.py/嗷",
-			"name": "🔍51吃瓜动态版[py][免翻]",
+			"name": "🔍51吃瓜動態版[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51吸瓜动态版.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51吸瓜動態版.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -1155,9 +1155,9 @@
 		},
 		{
 			"key": "每日大乱斗",
-			"name": "🔍每日大乱斗[py][免翻]❌",
+			"name": "🔍每日大亂鬥[py][免翻]❌",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/每日大乱斗.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/每日大亂鬥.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1168,9 +1168,9 @@
 		},
 		{
 			"key": "每日大赛",
-			"name": "🔍每日大赛[py][免翻]",
+			"name": "🔍每日大賽[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/每日大赛.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/每日大賽.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1181,9 +1181,9 @@
 		},
 		{
 			"key": "818黑料网",
-			"name": "🔍818黑料网[py]❌",
+			"name": "🔍818黑料網[py]❌",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/818黑料网.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/818黑料網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1194,9 +1194,9 @@
 		},
 		{
 			"key": "51视频",
-			"name": "🔍51视频[py][免翻]",
+			"name": "🔍51視頻[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1207,9 +1207,9 @@
 		},
 		{
 			"key": "51大赛",
-			"name": "🔍51大赛[py][免翻]",
+			"name": "🔍51大賽[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51大赛.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51大賽.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1220,9 +1220,9 @@
 		},
 		{
 			"key": "911爆料网_2",
-			"name": "🔍911爆料网2[py]",
+			"name": "🔍911爆料網2[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/911备用1.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/911備用1.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1233,9 +1233,9 @@
 		},
 		{
 			"key": "51暗网",
-			"name": "🔍51暗网[py]",
+			"name": "🔍51暗網[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51暗网.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51暗網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1246,9 +1246,9 @@
 		},
 		{
 			"key": "麻豆瓜网",
-			"name": "🔍麻豆瓜网[py]",
+			"name": "🔍麻豆瓜網[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/麻豆瓜网.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/麻豆瓜網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1259,9 +1259,9 @@
 		},
 		{
 			"key": "51黑料网_通用模板",
-			"name": "🔍51黑料网[py]❌",
+			"name": "🔍51黑料網[py]❌",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51黑料网.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51黑料網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1285,9 +1285,9 @@
 		},
 		{
 			"key": "怦然心动.py",
-			"name": "🔍怦然心动[py]",
+			"name": "🔍怦然心動[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/怦然心动.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/怦然心動.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1298,9 +1298,9 @@
 		},
 		{
 			"key": "91网爆黑料",
-			"name": "🔍91网爆黑料[py]",
+			"name": "🔍91網爆黑料[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91网爆黑料.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91網爆黑料.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1363,9 +1363,9 @@
 		},
 		{
 			"key": "吃瓜网_通用模板",
-			"name": "🔍吃瓜网[py][免翻]",
+			"name": "🔍吃瓜網[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/吃瓜网.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/吃瓜網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1376,9 +1376,9 @@
 		},
 		{
 			"key": "黑料弹幕版",
-			"name": "黑料弹幕版[py][无图][无搜]",
+			"name": "黑料彈幕版[py][無圖][無搜]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/黑料弹幕版.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/黑料彈幕版.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"style": {
@@ -1389,9 +1389,9 @@
 		},
 		{
 			"key": "一个区",
-			"name": "🔍一个区[py][免翻]",
+			"name": "🔍一個區[py][免翻]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/一个区.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/一個區.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1402,9 +1402,9 @@
 		},
 		{
 			"key": "九个区",
-			"name": "九个区[py][无搜]",
+			"name": "九個區[py][無搜]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/九个区.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/九個區.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"style": {
@@ -1415,9 +1415,9 @@
 		},
 		{
 			"key": "四虎视频",
-			"name": "🔍四虎视频[py]❌",
+			"name": "🔍四虎視頻[py]❌",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/四虎视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/四虎視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1428,9 +1428,9 @@
 		},
 		{
 			"key": "随机小姐姐",
-			"name": "随机小姐姐[秀][py]",
+			"name": "隨機小姐姐[秀][py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/随机小姐姐.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/隨機小姐姐.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"style": {
@@ -1441,9 +1441,9 @@
 		},
 		{
 			"key": "uaa有声",
-			"name": "🔍uaa有声[py]",
+			"name": "🔍uaa有聲[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/uaa有声.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/uaa有聲.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1455,9 +1455,9 @@
 		
 		{
 			"key": "泥视频py",
-			"name": "[正剧]泥视频[py]",
+			"name": "[正劇]泥視頻[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/泥视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/泥視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1468,9 +1468,9 @@
 		},
 		{
 			"key": "玩具社区.py",
-			"name": "🔍玩具社区[py]",
+			"name": "🔍玩具社區[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/玩具社区.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/玩具社區.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1554,9 +1554,9 @@
 		},
 		{
 			"key": "熊猫视频.py",
-			"name": "🔍熊猫视频[py]",
+			"name": "🔍熊貓視頻[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊猫视频.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊貓視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -1568,9 +1568,9 @@
 		},
 		{
 			"key": "麻豆免费.py",
-			"name": "🔲麻豆免费在线播放[py]",
+			"name": "🔲麻豆免費在線播放[py]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/麻豆免费.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/麻豆免費.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -1624,7 +1624,7 @@
 		},
 		{
 			"key": "csp_xbpq_小黄书xbpq",
-			"name": "🔍小黄书[xbpq]",
+			"name": "🔍小黃書[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1652,7 +1652,7 @@
 		},
 		{
 			"key": "csp_xbpq_sae8视频",
-			"name": "🔍sae8视频[xbpq]",
+			"name": "🔍sae8視頻[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1666,7 +1666,7 @@
 		},
 		{
 			"key": "csp_xbpq_黑猫AV.json",
-			"name": "🔍黑猫AV[xbpq]",
+			"name": "🔍黑貓AV[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1680,7 +1680,7 @@
 		},
 		{
 			"key": "csp_xbpq_jkf",
-			"name": "捷克论坛[xbpq]",
+			"name": "捷克論壇[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 0,
@@ -1694,7 +1694,7 @@
 		},
 		{
 			"key": "csp_xbpq_91情报局",
-			"name": "🔍91情报局[xbpq]",
+			"name": "🔍91情報局[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1708,7 +1708,7 @@
 		},
 		{
 			"key": "csp_xbpq_18porn",
-			"name": "[无图待修]18porn[xbpq]",
+			"name": "[無圖待修]18porn[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1764,7 +1764,7 @@
 		},
 		{
 			"key": "csp_xbpq_蜜桃视频",
-			"name": "🔍蜜桃视频[xbpq]",
+			"name": "🔍蜜桃視頻[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1778,7 +1778,7 @@
 		},
 		{
 			"key": "csp_xbpq_91视频",
-			"name": "❌没有写好，91视频[xbpq]",
+			"name": "❌沒有寫好，91視頻[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1806,7 +1806,7 @@
 		},
 		{
 			"key": "csp_xbpq_91自拍成人影院.json",
-			"name": "[无搜]91自拍成人影院[免翻]",
+			"name": "[無搜]91自拍成人影院[免翻]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 0,
@@ -1820,7 +1820,7 @@
 		},
 		{
 			"key": "csp_xbpq_HOTXXX中文二级.json",
-			"name": "🔍HOTXXX中文二级[免翻]",
+			"name": "🔍HOTXXX中文二級[免翻]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1834,7 +1834,7 @@
 		},
 		{
 			"key": "csp_xbpq_【公众号_半糖碎光】XSMJAV.json",
-			"name": "🔍【公众号_半糖碎光】XSMJAV.json[免翻]",
+			"name": "🔍【公衆號_半糖碎光】XSMJAV.json[免翻]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1905,7 +1905,7 @@
 		},
 		{
 			"key": "csp_xbpq_麻豆av",
-			"name": "🔍麻豆AV[xbpq][无图]",
+			"name": "🔍麻豆AV[xbpq][無圖]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1919,7 +1919,7 @@
 		},
 		{
 			"key": "csp_xbpq_18mh",
-			"name": "❌禁漫天堂[xbpq][无图]",
+			"name": "❌禁漫天堂[xbpq][無圖]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 0,
@@ -1947,7 +1947,7 @@
 		},
 		{
 			"key": "csp_xbpq_91黑料网.json",
-			"name": "🔍91黑料网[xbpq]",
+			"name": "🔍91黑料網[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -1989,7 +1989,7 @@
 		},
 		{
 			"key": "csp_xbpq_小鸭看看",
-			"name": "小鸭看看[xbpq](跳谷歌搜索)",
+			"name": "小鴨看看[xbpq](跳谷歌搜索)",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 0,
@@ -2031,7 +2031,7 @@
 		},
 		{
 			"key": "csp_xbpq_久久网",
-			"name": "🔍久久网[xbpq]",
+			"name": "🔍久久網[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -2045,7 +2045,7 @@
 		},
 		{
 			"key": "csp_xbpq_av01.org",
-			"name": "🔍第一女优网[xbpq]",
+			"name": "🔍第一女優網[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -2059,7 +2059,7 @@
 		},
 		{
 			"key": "csp_xbpq_第一色情网",
-			"name": "[安全验证]第一色情网[xbpq]",
+			"name": "[安全驗證]第一色情網[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 0,
@@ -2115,7 +2115,7 @@
 		},
 		{
 			"key": "csp_xbpq_色多多(扑街仔).json",
-			"name": "🔍色多多(扑街仔).json[xbpq]",
+			"name": "🔍色多多(撲街仔).json[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -2129,7 +2129,7 @@
 		},
 		{
 			"key": "csp_xbpq_萝莉酒吧.json",
-			"name": "🔍萝莉酒吧.json[xbpq]",
+			"name": "🔍蘿莉酒吧.json[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -2157,7 +2157,7 @@
 		},
 		{
 			"key": "csp_xbpq_佛跳墙(二级).json",
-			"name": "🔍佛跳墙(二级).json[xbpq]",
+			"name": "🔍佛跳牆(二級).json[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -2185,7 +2185,7 @@
 		},
 		{
 			"key": "csp_xbpq_🔞才是源动力_极乐禁区(修复二级翻页bug).json",
-			"name": "🔍🔞极乐禁区[xbpq]",
+			"name": "🔍🔞極樂禁區[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -2229,7 +2229,7 @@
 		
 		{
 			"key": "csp_xbpq_91porna",
-			"name": "[待修复]🔞91porna[xbpq]",
+			"name": "[待修復]🔞91porna[xbpq]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 0,
@@ -2313,7 +2313,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_情色小说论坛",
-			"name": "🔍🔞情色小说论坛[XYQHiker]",
+			"name": "🔍🔞情色小說論壇[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2369,7 +2369,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_xnxx",
-			"name": "搜索有问题🔞XNXX[XYQHiker]",
+			"name": "搜索有問題🔞XNXX[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2397,7 +2397,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_spankbang",
-			"name": "🔞[待修复]spankbang[XYQHiker]",
+			"name": "🔞[待修復]spankbang[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2425,7 +2425,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_tktube",
-			"name": "🔞[待修复]Tktube[XYQHiker]",
+			"name": "🔞[待修復]Tktube[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2481,7 +2481,7 @@
 		},
 		/*{
 			"key": "csp_XYQHiker_麻豆传媒",
-			"name": "🔞麻豆传媒[XYQHiker]❌永久关停",
+			"name": "🔞麻豆傳媒[XYQHiker]❌永久關停",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2495,7 +2495,7 @@
 		},*/
 		{
 			"key": "csp_XYQHiker_强国av",
-			"name": "[待修复]🔞强国AV[XYQHiker]❌网站无数据",
+			"name": "[待修復]🔞強國AV[XYQHiker]❌網站無數據",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2509,7 +2509,7 @@
 		},
 		/*{
 			"key": "csp_XYQHiker_台湾kiss",
-			"name": "🔞台湾kiss[XYQHiker]",
+			"name": "🔞臺灣kiss[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2523,7 +2523,7 @@
 		},*/
 		{
 			"key": "csp_XYQHiker_airav",
-			"name": "[带修复]🔞AirAV[XYQHiker]",
+			"name": "[帶修復]🔞AirAV[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2537,7 +2537,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_玩偶姐姐",
-			"name": "[带修复]🔞玩偶姐姐带修复[XYQHiker]",
+			"name": "[帶修復]🔞玩偶姐姐帶修復[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2565,7 +2565,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_日日撸",
-			"name": "🔍🔞日日撸[XYQHiker][免翻]",
+			"name": "🔍🔞日日擼[XYQHiker][免翻]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2579,7 +2579,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_cospuri",
-			"name": "[试看]🔞COSpuri[XYQHiker]",
+			"name": "[試看]🔞COSpuri[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -2594,7 +2594,7 @@
 		
 		{
 			"key": "csp_XYQHiker_鉴黄师",
-			"name": "🔞鉴黄师[XYQHiker]",
+			"name": "🔞鑑黃師[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2636,7 +2636,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_亚洲色吧",
-			"name": "🔞亚洲色吧[XYQHiker]",
+			"name": "🔞亞洲色吧[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2664,7 +2664,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_丽丽AV",
-			"name": "🔞丽丽AV[XYQHiker]",
+			"name": "🔞麗麗AV[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2790,7 +2790,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_小丑撸",
-			"name": "🔍🔞小丑🤡撸[XYQHiker][免翻]",
+			"name": "🔍🔞小丑🤡擼[XYQHiker][免翻]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2818,7 +2818,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_小黄书x",
-			"name": "🔞小黄书🔗[XYQHiker]",
+			"name": "🔞小黃書🔗[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2832,7 +2832,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_爱上av",
-			"name": "🔞爱上av[XYQHiker]❌",
+			"name": "🔞愛上av[XYQHiker]❌",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2870,7 +2870,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_红桃视频",
-			"name": "🔞红桃视频[XYQHiker]",
+			"name": "🔞紅桃視頻[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2884,7 +2884,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_热骚",
-			"name": "🔞热骚[XYQHiker]",
+			"name": "🔞熱騷[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2940,7 +2940,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_xtoons",
-			"name": "🔞Xtoons动漫[XYQHiker]",
+			"name": "🔞Xtoons動漫[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2954,7 +2954,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_动漫PRO",
-			"name": "🔍🔞动漫PRO[XYQHiker]",
+			"name": "🔍🔞動漫PRO[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2968,7 +2968,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_ACG漫画网",
-			"name": "🔞ACG漫画网[XYQHiker]",
+			"name": "🔞ACG漫畫網[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -2996,7 +2996,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_吃瓜网520",
-			"name": "[待修复]🔞吃瓜网[XYQHiker]",
+			"name": "[待修復]🔞吃瓜網[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3010,7 +3010,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_黑料网",
-			"name": "🔞黑料网[XYQHiker]",
+			"name": "🔞黑料網[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3038,7 +3038,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_91吃瓜网",
-			"name": "🔍🔞91吃瓜网[XYQHiker][免翻]",
+			"name": "🔍🔞91吃瓜網[XYQHiker][免翻]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3105,7 +3105,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_krx18",
-			"name": "🔞KRX18[伦理]",
+			"name": "🔞KRX18[倫理]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3129,7 +3129,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_好看视频+",
-			"name": "🔍🔞好看视频+[XYQHiker][免翻]",
+			"name": "🔍🔞好看視頻+[XYQHiker][免翻]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3143,7 +3143,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_5278",
-			"name": "[无搜]🔞我爱78论坛[XYQHiker]",
+			"name": "[無搜]🔞我愛78論壇[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 0,
@@ -3185,7 +3185,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_bad搜索2",
-			"name": "🔍🔞Bad.news搜索动漫[XYQHiker]",
+			"name": "🔍🔞Bad.news搜索動漫[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3199,7 +3199,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_52av论坛",
-			"name": "🔞52av论坛[XYQHiker]",
+			"name": "🔞52av論壇[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3227,7 +3227,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_后宫电影院",
-			"name": "🔍🔞后宫电影院[XYQHiker]",
+			"name": "🔍🔞後宮電影院[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3241,7 +3241,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_AV兄弟",
-			"name": "🔍🔞AV兄需修复弟💉[XYQHiker]",
+			"name": "🔍🔞AV兄需修復弟💉[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3255,7 +3255,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_云老婆",
-			"name": "🔞云老婆[XYQHiker]",
+			"name": "🔞雲老婆[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3311,7 +3311,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_亚色影库",
-			"name": "🔍🔞亚色影库[XYQHiker]",
+			"name": "🔍🔞亞色影庫[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3339,7 +3339,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_黄色仓库",
-			"name": "🔍🔞黄色仓库✈️🔗[XYQHiker]",
+			"name": "🔍🔞黃色倉庫✈️🔗[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3353,7 +3353,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_黄色仓库XBPQ",
-			"name": "🔞黄色仓库[xbpq][免翻]",
+			"name": "🔞黃色倉庫[xbpq][免翻]",
 			"type": 3,
 			"api": "csp_XBPQ",
 			"searchable": 1,
@@ -3367,7 +3367,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_黄色仓库123",
-			"name": "🔍🔞黄色仓库123✈️🔗[XYQHiker]",
+			"name": "🔍🔞黃色倉庫123✈️🔗[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3381,7 +3381,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_黄色仓库la",
-			"name": "🔍🔞黄色仓库啦✈️🔗[XYQHiker]",
+			"name": "🔍🔞黃色倉庫啦✈️🔗[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3395,7 +3395,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_酷爱成人网>",
-			"name": "🔞酷爱成人网✈️[XYQHiker]",
+			"name": "🔞酷愛成人網✈️[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3479,7 +3479,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_playav",
-			"name": "🔞playav验证[XYQHiker]",
+			"name": "🔞playav驗證[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3521,7 +3521,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_有爱爱uaa",
-			"name": "🔍🔞有爱爱uaa🔗[XYQHiker]",
+			"name": "🔍🔞有愛愛uaa🔗[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3577,7 +3577,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_苹果av",
-			"name": "🔞苹果AV[XYQHiker]",
+			"name": "🔞蘋果AV[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3605,7 +3605,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_麻豆视频91md",
-			"name": "🔞麻豆视频91md[XYQHiker]",
+			"name": "🔞麻豆視頻91md[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3633,7 +3633,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_色库TV",
-			"name": "🔞色库TV[XYQHiker]×",
+			"name": "🔞色庫TV[XYQHiker]×",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3647,7 +3647,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_5x社区",
-			"name": "🔍🔞5x社区✈️[XYQHiker]",
+			"name": "🔍🔞5x社區✈️[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3689,7 +3689,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_杏吧视频",
-			"name": "🔍🔞杏吧视频[XYQHiker][免翻]",
+			"name": "🔍🔞杏吧視頻[XYQHiker][免翻]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3899,7 +3899,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_鲨鱼av",
-			"name": "🔍🔞鲨鱼av[XYQHiker][免翻]",
+			"name": "🔍🔞鯊魚av[XYQHiker][免翻]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3941,7 +3941,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_肉视频🔞",
-			"name": "🔞肉视频x[XYQHiker]",
+			"name": "🔞肉視頻x[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3955,7 +3955,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_番号鸽",
-			"name": "🔞番号鸽[XYQHiker]",
+			"name": "🔞番號鴿[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -3969,7 +3969,7 @@
 		},
 		{
 			"key": "155资源🔞",
-			"name": "🔞155资源[免翻][🌈采集]",
+			"name": "🔞155資源[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://155api.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -3981,7 +3981,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_18jtv🔞",
-			"name": "待修复🔞18jtv[XYQHiker]",
+			"name": "待修復🔞18jtv[XYQHiker]",
 			"type": 3,
 			"api": "csp_XYQHiker",
 			"searchable": 1,
@@ -4150,7 +4150,7 @@
 		},
 		{
 			"key": "AIvin[🌈采集]",
-			"name": "🔞AIvin[无水印][免翻][🌈采集]",
+			"name": "🔞AIvin[無水印][免翻][🌈採集]",
 			"type": 1,
 			"api": "http://lbapiby.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4162,7 +4162,7 @@
 		},
 		{
 			"key": "极速云",
-			"name": "极速云[🌈采集]",
+			"name": "極速雲[🌈採集]",
 			"type": 1,
 			"api": "https://jszyapi.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4171,7 +4171,7 @@
 		},
 		{
 			"key": "最大资源",
-			"name": "最大[🌈采集]",
+			"name": "最大[🌈採集]",
 			"type": 1,
 			"api": "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/",
 			"searchable": 1,
@@ -4180,7 +4180,7 @@
 		},
 		{
 			"key": "360资源",
-			"name": "360[🌈采集]",
+			"name": "360[🌈採集]",
 			"type": 1,
 			"api": "https://360zy.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4189,7 +4189,7 @@
 		},
 		{
 			"key": "免费短视频资源",
-			"name": "免费短视频[🌈采集]",
+			"name": "免費短視頻[🌈採集]",
 			"type": 1,
 			"api": "https://api.zeqaht.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4198,7 +4198,7 @@
 		},
 		{
 			"key": "量子",
-			"name": "🈲 成人频道[量子][🌈采集]",
+			"name": "🈲 成人頻道[量子][🌈採集]",
 			"type": 1,
 			"api": "http://23.224.101.30/api.php/provide/vod/",
 			"searchable": 1,
@@ -4207,7 +4207,7 @@
 		},
 		{
 			"key": "非凡",
-			"name": "🈲 成人频道[非凡][🌈采集]",
+			"name": "🈲 成人頻道[非凡][🌈採集]",
 			"type": 1,
 			"api": "http://api.ffzyapi.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4219,7 +4219,7 @@
 		},
 		{
 			"key": "ikun",
-			"name": "🈲 成人频道[ikun][🌈采集]",
+			"name": "🈲 成人頻道[ikun][🌈採集]",
 			"type": 1,
 			"api": "https://www.ikunzy.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4230,7 +4230,7 @@
 		},
 		{
 			"key": "速播",
-			"name": "🈲 成人频道[速播][🌈采集]",
+			"name": "🈲 成人頻道[速播][🌈採集]",
 			"type": 1,
 			"api": "https://subocaiji.com/api.php/provide/vod/from/subyun/at/json",
 			"searchable": 1,
@@ -4241,7 +4241,7 @@
 		},
 		{
 			"key": "sd",
-			"name": "🈲 成人频道[闪电][🌈采集]",
+			"name": "🈲 成人頻道[閃電][🌈採集]",
 			"type": 1,
 			"api": "https://sdzyapi.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4254,7 +4254,7 @@
 		},
 		{
 			"key": "百度",
-			"name": "🈲 成人频道[百度][🌈采集]",
+			"name": "🈲 成人頻道[百度][🌈採集]",
 			"type": 1,
 			"api": "https://bdzy2.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4265,7 +4265,7 @@
 		},
 		{
 			"key": "光速",
-			"name": "🈲 成人频道[光速][🌈采集]",
+			"name": "🈲 成人頻道[光速][🌈採集]",
 			"type": 1,
 			"api": "https://api.guangsuapi.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4276,7 +4276,7 @@
 		},
 		{
 			"key": "金鹰",
-			"name": "🈲 成人频道[金鹰][🌈采集]",
+			"name": "🈲 成人頻道[金鷹][🌈採集]",
 			"type": 1,
 			"api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
 			"searchable": 1,
@@ -4287,7 +4287,7 @@
 		},
 		{
 			"key": "豪华",
-			"name": "🈲 成人频道[豪华][🌈采集]",
+			"name": "🈲 成人頻道[豪華][🌈採集]",
 			"type": 1,
 			"api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8?ac=list",
 			"searchable": 1,
@@ -4298,7 +4298,7 @@
 		},
 		{
 			"key": "xxavs",
-			"name": "🔞xxavs湿乐园[🌈采集]",
+			"name": "🔞xxavs溼樂園[🌈採集]",
 			"type": 1,
 			"api": "https://xxavs.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4311,7 +4311,7 @@
 		},
 		{
 			"key": "奶香香",
-			"name": "🔞奶香香[免翻][🌈采集]",
+			"name": "🔞奶香香[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://naixxzy.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4324,7 +4324,7 @@
 		},
 		{
 			"key": "搜AV资源",
-			"name": "🔞搜AV资源[🌈采集]",
+			"name": "🔞搜AV資源[🌈採集]",
 			"type": 1,
 			"api": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4337,7 +4337,7 @@
 		},
 		{
 			"key": "yayazy",
-			"name": "🔞鸭鸭资源[🌈采集]",
+			"name": "🔞鴨鴨資源[🌈採集]",
 			"type": 1,
 			"api": "https://cj.yayazy.net/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4350,7 +4350,7 @@
 		},
 		{
 			"key": "桃花资源",
-			"name": "🔞桃花资源[免翻][🌈采集]",
+			"name": "🔞桃花資源[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://thzy1.me/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4363,7 +4363,7 @@
 		},
 		{
 			"key": "越南🇻🇳资源[🌈采集]🔞",
-			"name": "🔞越南🇻🇳资源[免翻][🌈采集]💯",
+			"name": "🔞越南🇻🇳資源[免翻][🌈採集]💯",
 			"type": 1,
 			"api": "https://vnzyz.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4376,7 +4376,7 @@
 		},
 		{
 			"key": "精品资源[🌈采集]🔞",
-			"name": "🔞精品资源[免翻][🌈采集]💯",
+			"name": "🔞精品資源[免翻][🌈採集]💯",
 			"type": 1,
 			"api": "http://www.jingpinx.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4389,7 +4389,7 @@
 		},
 		{
 			"key": "黄色仓库[🌈采集]🔞",
-			"name": "🔞黄色仓库[🌈采集]🔗💯",
+			"name": "🔞黃色倉庫[🌈採集]🔗💯",
 			"type": 1,
 			"api": "https://huangsecangku.net/api.php/provide/vod/",
 			"searchable": 1,
@@ -4402,7 +4402,7 @@
 		},
 		{
 			"key": "奥斯卡资源",
-			"name": "🔞奥斯卡资源[免翻][🌈采集]",
+			"name": "🔞奧斯卡資源[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://aosikazy3.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4414,7 +4414,7 @@
 		},
 		{
 			"key": "辣椒资源",
-			"name": "🔞辣椒🌶️资源[免翻][🌈采集]",
+			"name": "🔞辣椒🌶️資源[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://apilj.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4427,7 +4427,7 @@
 		},
 		{
 			"key": "辣椒资源备用",
-			"name": "🔞辣椒🌶️资源备用[🌈采集]",
+			"name": "🔞辣椒🌶️資源備用[🌈採集]",
 			"type": 1,
 			"api": "http://api.11bat.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4439,7 +4439,7 @@
 		},
 		{
 			"key": "jkun资源",
-			"name": "🔞jkun资源[免翻][🌈采集]",
+			"name": "🔞jkun資源[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://jkunzyapi.com/api.php/provide/vod?ac=list",
 			"searchable": 1,
@@ -4451,7 +4451,7 @@
 		},
 		{
 			"key": "老色逼资源",
-			"name": "🔞老色逼资源[免翻][🌈采集]",
+			"name": "🔞老色逼資源[免翻][🌈採集]",
 			"type": 1,
 			"api": "https://apilsbzy2.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4463,7 +4463,7 @@
 		},
 		{
 			"key": "*麻豆视频🔞",
-			"name": "🔞麻豆视频[🌈采集]",
+			"name": "🔞麻豆視頻[🌈採集]",
 			"type": 1,
 			"api": "https://madou.io/api.php/provide/vod/",
 			"searchable": 1,
@@ -4475,7 +4475,7 @@
 		},
 		{
 			"key": "*91麻豆x",
-			"name": "🔞91麻豆[🌈采集]",
+			"name": "🔞91麻豆[🌈採集]",
 			"type": 1,
 			"api": "https://91md.me/api.php/provide/vod/",
 			"searchable": 1,
@@ -4487,7 +4487,7 @@
 		},
 		{
 			"key": "*91麻豆2🔞",
-			"name": "🔞9191麻豆2[免翻][🌈采集]",
+			"name": "🔞9191麻豆2[免翻][🌈採集]",
 			"type": 1,
 			"api": "http://www.9191md.me/api.php/provide/vod/",
 			"searchable": 1,
@@ -4499,7 +4499,7 @@
 		},
 		{
 			"key": "*91麻豆4x",
-			"name": "🔞91麻豆4[🌈采集]",
+			"name": "🔞91麻豆4[🌈採集]",
 			"type": 1,
 			"api": "http://www.36717.pw/api.php/provide/vod/",
 			"searchable": 1,
@@ -4511,7 +4511,7 @@
 		},
 		{
 			"key": "*91麻豆5🔞",
-			"name": "🔞91麻豆5[🌈采集]",
+			"name": "🔞91麻豆5[🌈採集]",
 			"type": 1,
 			"api": "http://www.bt4.cc/api.php/provide/vod/",
 			"searchable": 1,
@@ -4526,7 +4526,7 @@
 			"ext": "https://www.javsee.men/",
 			"filterable": 0,
 			"key": "csp_Hsck",
-			"name": "黄色仓库(爬虫)",
+			"name": "黃色倉庫(爬蟲)",
 			"quickSearch": 1,
 			"searchable": 1,
 			"type": 3,
@@ -4534,7 +4534,7 @@
 		},
 		{
 			"key": "*玉兔资源🔞",
-			"name": "🔞玉兔资源[🌈采集]",
+			"name": "🔞玉兔資源[🌈採集]",
 			"type": 1,
 			"api": "https://yutuzy10.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4546,7 +4546,7 @@
 		},
 		{
 			"key": "*森林资源🔞",
-			"name": "🔞森林资源[🌈采集]",
+			"name": "🔞森林資源[🌈採集]",
 			"type": 1,
 			"api": "https://slapibf.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4558,7 +4558,7 @@
 		},
 		{
 			"key": "*鲍鱼AV",
-			"name": "[🌈采集]鲍鱼AV很久没更新",
+			"name": "[🌈採集]鮑魚AV很久沒更新",
 			"type": 0,
 			"api": "https://www.caiji26.com/cjapi/sda/vod/json/m3u8.html",
 			"searchable": 1,
@@ -4570,7 +4570,7 @@
 		},
 		{
 			"key": "*乐播资源",
-			"name": "[🌈采集]乐播资源",
+			"name": "[🌈採集]樂播資源",
 			"type": 1,
 			"api": "https://lbapi9.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4582,7 +4582,7 @@
 		},
 		{
 			"key": "*番号资源",
-			"name": "[🌈采集]番号资源[免翻]",
+			"name": "[🌈採集]番號資源[免翻]",
 			"type": 1,
 			"api": "http://fhapi9.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4594,7 +4594,7 @@
 		},
 		{
 			"key": "*鲨鱼资源",
-			"name": "🔞🦈鲨鱼[🌈采集]",
+			"name": "🔞🦈鯊魚[🌈採集]",
 			"type": 1,
 			"api": "https://www.shayuzy.com/api.php/provide/vod/",
 			"searchable": 1,
@@ -4606,7 +4606,7 @@
 		},
 		{
 			"key": "🔞滴滴_CMS",
-			"name": "🔞滴滴[采集]",
+			"name": "🔞滴滴[採集]",
 			"type": 1,
 			"api": "https://api.ddapi.cc/api.php/provide/vod",
 			"searchable": 1,
@@ -4618,7 +4618,7 @@
 		},
 		{
 			"key": "🔞X细胞_CMS",
-			"name": "🔞X细胞[采集]",
+			"name": "🔞X細胞[採集]",
 			"type": 1,
 			"api": "https://www.xxibaozyw.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4630,7 +4630,7 @@
 		},
 		{
 			"key": "🔞大奶子_CMS",
-			"name": "🔞大奶子[采集]",
+			"name": "🔞大奶子[採集]",
 			"type": 1,
 			"api": "https://apidanaizi.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4642,7 +4642,7 @@
 		},
 		{
 			"key": "🔞黄色仓库_CMS",
-			"name": "🔞黄色仓库[采集]",
+			"name": "🔞黃色倉庫[採集]",
 			"type": 1,
 			"api": "https://hsckzy888.com/api.php/provide/vod/from/hsckm3u8/at/json",
 			"searchable": 1,
@@ -4654,7 +4654,7 @@
 		},
 		{
 			"key": "🔞百花_CMS",
-			"name": "🔞百花[采集]",
+			"name": "🔞百花[採集]",
 			"type": 1,
 			"api": "https://bhziyuan.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4666,7 +4666,7 @@
 		},
 		{
 			"key": "🔞杏吧_CMS",
-			"name": "🔞杏吧[采集]",
+			"name": "🔞杏吧[採集]",
 			"type": 1,
 			"api": "https://xingba111.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4678,7 +4678,7 @@
 		},
 		{
 			"key": "🔞玉兔_CMS",
-			"name": "🔞玉兔[采集]",
+			"name": "🔞玉兔[採集]",
 			"type": 1,
 			"api": "https://apiyutu.com/api.php/provide/vod",
 			"searchable": 1,
@@ -4690,7 +4690,7 @@
 		},
 		{
 			"key": "🔞番茄_CMS",
-			"name": "🔞番茄[采集]",
+			"name": "🔞番茄[採集]",
 			"type": 1,
 			"api": "https://fqzy.me//api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4702,7 +4702,7 @@
 		},
 		{
 			"key": "🔞CK百货_CMS",
-			"name": "🔞CK百货[采集]",
+			"name": "🔞CK百貨[採集]",
 			"type": 1,
 			"api": "https://ckbh1.xyz/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4714,7 +4714,7 @@
 		},
 		{
 			"key": "🔞豆豆_CMS",
-			"name": "🔞豆豆[采集]",
+			"name": "🔞豆豆[採集]",
 			"type": 1,
 			"api": "https://doudouzy.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4726,7 +4726,7 @@
 		},
 		{
 			"key": "🔞色猫_CMS",
-			"name": "❌🔞色猫[采集]",
+			"name": "❌🔞色貓[採集]",
 			"type": 1,
 			"api": "http://caiji.semaozy.net/inc/apijson_vod.php",
 			"searchable": 1,
@@ -4734,7 +4734,7 @@
 		},
 		{
 			"key": "🔞黑料X_CMS",
-			"name": "🔞黑料X[采集]",
+			"name": "🔞黑料X[採集]",
 			"type": 1,
 			"api": "https://www.heiliaozyapi.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4746,7 +4746,7 @@
 		},
 		{
 			"key": "🔞香蕉_CMS",
-			"name": "🔞香蕉[采集]",
+			"name": "🔞香蕉[採集]",
 			"type": 1,
 			"api": "https://www.xiangjiaozyw.com/api.php/provide/vod/?ac=list",
 			"searchable": 1,
@@ -4778,17 +4778,17 @@
 			"url": "Demo"
 		},
 		{
-			"name": "Json并发",
+			"name": "Json併發",
 			"type": 2,
 			"url": "Parallel"
 		},
 		{
-			"name": "Json轮询",
+			"name": "Json輪詢",
 			"type": 2,
 			"url": "Sequence"
 		},
 		{
-			"name": "飞捷",
+			"name": "飛捷",
 			"type": 1,
 			"url": "https://fjkkk.cn/toujiexisiquanjia.php?url=",
 			"ext": {
@@ -5046,7 +5046,7 @@
 			}
 		},
 		{
-			"name": "MuX蓝光解析（辉夜）",
+			"name": "MuX藍光解析（輝夜）",
 			"type": 1,
 			"url": "https://vvip.funsline.cn/api/?key=8vMzuXb87MWtyJeECE&url=",
 			"ext": {
@@ -5076,7 +5076,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析y1",
+			"name": "貓羣專用解析y1",
 			"type": 1,
 			"url": "http://chaloli.cn/home/api?type=ys&uid=705072&key=abcdegipstBCFMSVZ6&url=",
 			"ext": {
@@ -5117,7 +5117,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析y2",
+			"name": "貓羣專用解析y2",
 			"type": 1,
 			"url": "http://chaloli.cn/home/api?type=ys&uid=705072&key=abcdegipstBCFMSVZ6&fs=sm&url=",
 			"ext": {
@@ -5158,7 +5158,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析y3",
+			"name": "貓羣專用解析y3",
 			"type": 1,
 			"url": "http://chaloli.cn/home/api?type=ys&uid=705072&key=abcdegipstBCFMSVZ6&fs=hz&url=",
 			"ext": {
@@ -5199,7 +5199,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析02",
+			"name": "貓羣專用解析02",
 			"type": 1,
 			"url": "https://json.pangujiexi.com/json.php?url=",
 			"ext": {
@@ -5215,7 +5215,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析03",
+			"name": "貓羣專用解析03",
 			"type": 1,
 			"url": "https://vip.aiaine.com/api/?key=8FN8gNAySnvJiMllxZ&url=",
 			"ext": {
@@ -5226,7 +5226,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析04",
+			"name": "貓羣專用解析04",
 			"type": 1,
 			"url": "http://api.vip123kan.vip/?url=",
 			"ext": {
@@ -5246,7 +5246,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析05",
+			"name": "貓羣專用解析05",
 			"type": 1,
 			"url": "https://a.dxzj88.com/jxrrm/jiami.php?url=",
 			"ext": {
@@ -5275,7 +5275,7 @@
 			}
 		},
 		{
-			"name": "猫群专用解析06",
+			"name": "貓羣專用解析06",
 			"type": 1,
 			"url": "https://sz.dxzj88.com/jxrjrm/jiaomi.php?url=",
 			"ext": {
@@ -5319,7 +5319,7 @@
 			}
 		},
 		{
-			"name": "群鑫影视",
+			"name": "羣鑫影視",
 			"type": 1,
 			"url": "http://cl.yjhan.com:8090/home/api?type=ys&uid=651075&key=aehuDFGIJSVWX24589&url=",
 			"ext": {
@@ -5622,7 +5622,7 @@
 			]
 		},
 		{
-			"name": "极速",
+			"name": "極速",
 			"hosts": [
 				"jszy"
 			],
