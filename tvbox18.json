@@ -1831,13 +1831,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_cospuri",
-			"name": "[試看]🔞COSpuri[XYQHiker]",
+			"name": "[試看]🔞COSpuri[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/cospuri.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/cospuri.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1860,13 +1859,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_正妹AV",
-			"name": "🔍🔞正妹AV[XYQHiker]",
+			"name": "🔍🔞正妹AV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/正妹av.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/正妹av.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1913,13 +1911,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_朱古力",
-			"name": "🔞朱古力[XYQHiker]",
+			"name": "🔞朱古力[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/朱古力2.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/朱古力2.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2034,13 +2031,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_动漫PRO",
-			"name": "🔍🔞動漫PRO[XYQHiker]",
+			"name": "🔍🔞動漫PRO[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/動漫pro.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/動漫pro.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2074,13 +2070,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_17吃瓜",
-			"name": "🔍🔞17吃瓜[XYQHiker][免翻]",
+			"name": "🔍🔞17吃瓜[py][免翻]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/17吃瓜.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/17吃瓜.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2149,13 +2144,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_后宫电影院",
-			"name": "🔍🔞後宮電影院[XYQHiker]",
+			"name": "🔍🔞後宮電影院[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/後宮電影院.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/後宮電影院.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2215,13 +2209,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_jieav",
-			"name": "🔞JieAV[XYQHiker]",
+			"name": "🔞JieAV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/jieav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/jieav.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2229,13 +2222,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_亚色影库",
-			"name": "🔍🔞亞色影庫[XYQHiker]",
+			"name": "🔍🔞亞色影庫[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/亞色影庫.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/亞色影庫.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2243,13 +2235,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_黄色仓库",
-			"name": "🔍🔞黃色倉庫✈️🔗[XYQHiker]",
+			"name": "🔍🔞黃色倉庫✈️🔗[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/黃色倉庫.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/黃色倉庫.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2378,13 +2369,12 @@
 		},
 		{
 			"key": "JAVDAYTV",
-			"name": "🔞JAVDAYTV[XYQHiker]",
+			"name": "🔞JAVDAYTV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/javday.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/javday.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2406,13 +2396,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_杏吧视频",
-			"name": "🔍🔞杏吧視頻[XYQHiker][免翻]",
+			"name": "🔍🔞杏吧視頻[py][免翻]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/杏吧視頻.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/杏吧視頻.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2434,13 +2423,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_dbro",
-			"name": "🔞D哥[XYQHiker]",
+			"name": "🔞D哥[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/dbro.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/dbro.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2487,13 +2475,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_nowavtv",
-			"name": "🔞NOWAVTV[XYQHiker]",
+			"name": "🔞NOWAVTV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/nowavtv.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/nowavtv.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2501,13 +2488,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_鲨鱼av",
-			"name": "🔍🔞鯊魚av[XYQHiker][免翻]",
+			"name": "🔍🔞鯊魚av[py][免翻]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/鯊魚av.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/鯊魚av.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
