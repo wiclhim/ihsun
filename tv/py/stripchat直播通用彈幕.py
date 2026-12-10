@@ -407,13 +407,10 @@ class Spider(Spider):
     return keys[0]
 
   def _with_auth(self, variant_url, pkey):
-    """給 variant 播放列表補齊鑑權參數（去掉已有的舊 pkey/psch 再拼）"""
-    u = re.sub(r'&?(psch|pkey|preferredVideoCodec)=[^&]*', '', variant_url)
-    sep = '&' if '?' in u else '?'
-    return (
-        f'{u}{sep}psch=v2&pkey={pkey}'
-        f'&preferredVideoCodec={self.stripchat_preferredVideoCodec}'
-    )
+    """去掉變體連結上舊的鑑權參數後直接回傳。
+    實測：不帶 pkey/psch 的同一變體 m3u8 回 200 且為真實直播清單，
+    附加 pkey 後反而回 403，因此不再補 pkey/psch/preferredVideoCodec。"""
+    return re.sub(r'&?(psch|pkey|preferredVideoCodec)=[^&]*', '', variant_url)
 
   def _get_master(self, master_url):
     """拉 master 播放列表並同步刷新 pkey"""

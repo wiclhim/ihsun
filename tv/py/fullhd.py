@@ -145,7 +145,7 @@ class Spider(Spider):
                     name = names[0]['title'] if names and 'title' in names[0].attrs else section_name
 
                     ids = vod.find_all('a')
-                    id = ids[0]['href'] if ids else ""
+                    id = ids[0].get('href', '') if ids else ""
 
                     # 獲取圖片 - 適配兩種不同的img標籤結構
                     pic = ""
@@ -202,7 +202,7 @@ class Spider(Spider):
                     name = names[0]['title'] if names and 'title' in names[0].attrs else ""
 
                     ids = vod.find_all('a')
-                    id = ids[0]['href'] if ids else ""
+                    id = ids[0].get('href', '') if ids else ""
 
                     # 獲取圖片 - 適配兩種不同的img標籤結構
                     pic = ""
@@ -274,33 +274,49 @@ class Spider(Spider):
         return result
 
     def playerContent(self, flag, id, vipFlags):
-        parts = id.split("http")
-        xiutan = 0
-        if xiutan == 0:
-            if len(parts) > 1:
-                before_https, after_https = parts[0], 'http' + parts[1]
-            res = requests.get(url=after_https, headers=headerx)
-            res = res.text
-
-            url2 = self.extract_middle_text(res, '<video', '</video>', 0).replace('\\', '')
-            soup = BeautifulSoup(url2, 'html.parser')
-            first_source = soup.find('source')
-            src_value = first_source.get('src')
-
-            response = requests.head(src_value, allow_redirects=False)
-            if response.status_code == 302:
-                redirect_url = response.headers['Location']
-
-            response = requests.head(redirect_url, allow_redirects=False)
-            if response.status_code == 302:
-                redirect_url = response.headers['Location']
-
-            result = {}
-            result["parse"] = xiutan
-            result["playUrl"] = ''
-            result["url"] = redirect_url
-            result["header"] = headerx
-            return result
+        # id 是詳情頁連結：先用 session 抓詳情頁拿 cookie，再從 <video><source> 取直連 mp4
+        # 站方 get_file 連結不帶 cookie 直接回 410；帶上詳情頁 cookie 會 302 到簽名 CDN 連結。
+        # 只驗證本站連結是否放行，不跟隨跳轉：跳轉後的簽名連結綁定請求方 IP 與時效，
+        # 在 spider 這邊解開反而不能給手機用，留給 TVBox 播放器自己請求、自己拿簽名連結。
+        try:
+            if 'http' not in id:
+                return {"parse": 1, "playUrl": '', "url": id, "header": headerx}
+            session = requests.Session()
+            session.headers.update(headerx)
+            res = session.get(url=id, headers=headerx, timeout=15)
+            res.encoding = "utf-8"
+            soup = BeautifulSoup(res.text, 'html.parser')
+            video = soup.find('video')
+            sources = video.find_all('source') if video else []
+            if not sources:
+                return {"parse": 1, "playUrl": '', "url": id, "header": headerx}
+            # 優先 selected（720p），其餘按原順序
+            def _rank(s):
+                if s.get('selected') is not None:
+                    return 0
+                if '720' in (s.get('label') or ''):
+                    return 1
+                return 2
+            sources = sorted(sources, key=_rank)
+            cookie = '; '.join(f"{c.name}={c.value}" for c in session.cookies)
+            play_headers = dict(headerx)
+            play_headers['Referer'] = id
+            if cookie:
+                play_headers['Cookie'] = cookie
+            for source in sources:
+                src_value = source.get('src')
+                if not src_value:
+                    continue
+                try:
+                    resp = session.head(src_value, headers=play_headers, allow_redirects=False, timeout=15)
+                    if resp.status_code in (200, 206, 302):
+                        return {"parse": 0, "playUrl": '', "url": src_value, "header": play_headers}
+                except Exception:
+                    continue
+            return {"parse": 1, "playUrl": '', "url": id, "header": headerx}
+        except Exception as e:
+            print(f"Error in playerContent: {str(e)}")
+            return {"parse": 1, "playUrl": '', "url": id, "header": headerx}
 
     def searchContentPage(self, key, quick, page):
         result = {}
@@ -326,7 +342,7 @@ class Spider(Spider):
                     name = names[0]['title'] if names and 'title' in names[0].attrs else ""
 
                     ids = vod.find_all('a')
-                    id = ids[0]['href'] if ids else ""
+                    id = ids[0].get('href', '') if ids else ""
 
                     # 獲取圖片 - 適配兩種不同的img標籤結構
                     pic = ""
@@ -366,8 +382,8 @@ class Spider(Spider):
         }
         return result
 
-    def searchContent(self, key, quick):
-        return self.searchContentPage(key, quick, '1')
+    def searchContent(self, key, quick, pg="1"):
+        return self.searchContentPage(key, quick, pg)
 
     def localProxy(self, params):
         if params['type'] == "m3u8":

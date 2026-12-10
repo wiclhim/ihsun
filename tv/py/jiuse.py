@@ -1,6 +1,7 @@
 # coding: utf-8
 import sys
 import html
+import json
 import re
 from urllib.parse import quote_plus
 from bs4 import BeautifulSoup
@@ -92,6 +93,22 @@ class Spider(Spider):
 
         return result
 
+    def _extract_m3u8(self, html_text):
+        # 站方把播放資訊放在 window.$avdt：
+        # {hls: '/s/<時間戳>/<token>/hls/<id>/index.m3u8', cdns: ['cdn2.jiuse3.cloud', ...]}
+        # 直連 = https://<cdns[0]>/<hls>；需登入的影片 hls 為空、cdns 為空，取不到
+        try:
+            m = re.search(r'\$avdt\s*=\s*(\{[^<]*\})', html_text or '')
+            if m:
+                avdt = json.loads(m.group(1))
+                hls = (avdt.get('hls') or '').strip()
+                cdns = avdt.get('cdns') or []
+                if hls and cdns:
+                    return 'https://' + cdns[0] + '/' + hls.lstrip('/')
+        except Exception:
+            pass
+        return None
+
     def detailContent(self, array):
         vod_id = array[0]
         page_url = vod_id if vod_id.startswith('http') else f"{self.site_url}{vod_id}"
@@ -141,6 +158,10 @@ class Spider(Spider):
                 if match:
                     real_m3u8 = match.group(1)
 
+            if not real_m3u8:
+                # 從 window.$avdt 取直連 m3u8（免登入影片才有 hls/cdns）
+                real_m3u8 = self._extract_m3u8(html_text)
+
             if real_m3u8:
                 real_m3u8 = html.unescape(real_m3u8)
                 # 如果成功獲取 m3u8 直鏈，直接寫入 play_url，省去 playerContent 的二次請求
@@ -151,27 +172,29 @@ class Spider(Spider):
             
         return {'list': [vod]}
 
-    def searchContent(self, key, quick):
+    def searchContent(self, key, quick, pg="1"):
         encoded_key = quote_plus(key)
         url = f"{self.site_url}/search?keywords={encoded_key}"
-        
+
         result = {}
         try:
             rsp = self.fetch(url, headers=self.headers)
             soup = BeautifulSoup(rsp.text, 'html.parser')
-            
+
             videos = []
+            # 搜尋頁的卡片不在 #rd5 裡，直接取全部 article
             container = soup.select_one('#rd5')
-            if container:
-                articles = container.select('article')
-                for article in articles:
-                    vod = self._parse_article(article)
-                    if vod:
-                        videos.append(vod)
+            articles = container.select('article') if container else []
+            if not articles:
+                articles = soup.select('article.card')
+            for article in articles:
+                vod = self._parse_article(article)
+                if vod:
+                    videos.append(vod)
             result['list'] = videos
         except Exception as e:
             result['list'] = []
-            
+
         return result
 
     def playerContent(self, flag, id, vipFlags):
@@ -210,6 +233,10 @@ class Spider(Spider):
                     match = re.search(r'data-src=["\']([^"\']+\.m3u8[^"\']*)["\']', html_text)
                 if match:
                     real_m3u8 = match.group(1)
+
+            if not real_m3u8:
+                # 從 window.$avdt 取直連 m3u8（免登入影片才有 hls/cdns）
+                real_m3u8 = self._extract_m3u8(html_text)
 
             if real_m3u8:
                 result["url"] = html.unescape(real_m3u8)

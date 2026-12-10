@@ -56,7 +56,32 @@ class Spider(Spider):
         }
 
     def homeVideoContent(self):
-        pass
+        try:
+            return {'list': self.categoryContent('play', '1', False, {}).get('list', [])}
+        except Exception:
+            return {'list': []}
+
+    def _t(self, text):
+        # 站方標題是 UTF-8 被誤讀為 latin-1，轉回來；轉不回來就原樣用
+        try:
+            return (text or '').encode('latin-1').decode('utf-8').strip()
+        except Exception:
+            return (text or '').strip()
+
+    def _fetch_playback_url(self, vid):
+        # 站方已改走 POST 取流：POST /videos/{數字id}/playback -> streams.main（簽名 m3u8）
+        try:
+            r = self.session.post(
+                f'{self.host}/videos/{vid}/playback', json={},
+                headers={'Content-Type': 'application/json', 'Accept': 'application/json'},
+                timeout=15)
+            data = r.json()
+            if data.get('code') == 200:
+                streams = (data.get('data') or {}).get('streams') or {}
+                return streams.get('main') or streams.get('preview') or ''
+        except Exception as e:
+            print(f"playback POST 失敗: {e}")
+        return ''
 
     def categoryContent(self, tid, pg, filter, extend):
         type = 'all' if tid == 'play' else 'category'
@@ -70,7 +95,7 @@ class Spider(Spider):
             img_src = item.find('img').attr('data-src')
             duration = item.find('.flex.justify-end .text-white').text().strip()
             videos.append({
-                "vod_id": href.split('/')[-1],
+                "vod_id": href.rstrip('/').split('/')[-1],
                 "vod_name": text,
                 "vod_pic": f"{self.getProxyUrl()}&type=img&url={quote(img_src)}",
                 "vod_remarks": duration
@@ -88,16 +113,21 @@ class Spider(Spider):
 
     def detailContent(self, array):
         rsp = self.getpq(array[0])
+        if rsp is None:
+            return {'list': [{'vod_id': array[0], 'vod_play_from': '搜同社區', 'vod_play_url': f"正片${array[0]}"}]}
         mse_div = rsp('#mse')
-        id = mse_div.attr('data-video')
+        # 數字 id（data-video / data-playback-id）才是取流用的編號；
+        # 站方已改走 POST /videos/{id}/playback，data-url 現在是空的
+        vid = mse_div.attr('data-video') or mse_div.attr('data-playback-id') or ''
         pic = mse_div.attr('data-poster')
-        url = mse_div.attr('data-url')
+        # 播放連結只放數字 id，playerContent 播放時才 POST 取新簽名 m3u8（簽名有時效）
+        play_id = vid if vid else (mse_div.attr('data-url') or '')
         vod = {
-            "vod_id": id,
-            "vod_name": rsp('h1.dx-title').text().encode('latin-1').decode('utf-8').strip(), 
+            "vod_id": array[0],
+            "vod_name": self._t(rsp('h1.dx-title').text()),
             "vod_pic": f"{self.getProxyUrl()}&type=img&url={quote(pic)}",
             'vod_play_from': '搜同社區',
-            'vod_play_url': f"{id}${quote(url)}"
+            'vod_play_url': f"正片${play_id}"
         }
         return {'list': [vod]}
 
@@ -107,11 +137,11 @@ class Spider(Spider):
         for item in rsp('.video-item').items():
             title_link = item.find('a.line-clamp-1')
             href = title_link.attr('href')
-            text = title_link.text().encode('latin-1').decode('utf-8').strip()
+            text = self._t(title_link.text())
             img_src = item.find('img').attr('data-src')
             duration = item.find('.flex.justify-end .text-white').text().strip()
             videos.append({
-                "vod_id": href.split('/')[-1],
+                "vod_id": href.rstrip('/').split('/')[-1],
                 "vod_name": text,
                 "vod_pic": f"{self.getProxyUrl()}&type=img&url={quote(img_src)}",
                 "vod_remarks": duration
@@ -128,9 +158,48 @@ class Spider(Spider):
         }
 
     def playerContent(self, flag, id, vipFlags):
+        url = unquote(id) if id else ''
+        # 已經是直連媒體就直接播
+        if url and ('.m3u8' in url or '.mp4' in url):
+            return {
+                "url": url,
+                "parse": '0',
+                "contentType": '',
+                "header": self.headers
+            }
+        # 數字 id：播放時才 POST 取新簽名 m3u8
+        vid = (url or '').strip()
+        if vid.isdigit():
+            play = self._fetch_playback_url(vid)
+            if play:
+                return {
+                    "url": play,
+                    "parse": '0',
+                    "contentType": '',
+                    "header": self.headers
+                }
+        # 兜底：當成詳情頁再抓一次數字 id
+        try:
+            if vid.startswith('http'):
+                html = self.session.get(vid, timeout=10).text
+                rsp = pq(html.encode('utf-8'))
+            else:
+                rsp = self.getpq(vid)
+            vid2 = rsp('#mse').attr('data-video') or rsp('#mse').attr('data-playback-id') or ''
+            if vid2 and vid2.isdigit():
+                play = self._fetch_playback_url(vid2)
+                if play:
+                    return {
+                        "url": play,
+                        "parse": '0',
+                        "contentType": '',
+                        "header": self.headers
+                    }
+        except Exception as e:
+            print(f"playerContent 兜底失敗: {e}")
         return {
-            "url": unquote(id),
-            "parse": '0',
+            "url": url,
+            "parse": '1',
             "contentType": '',
             "header": self.headers
         }

@@ -30,11 +30,15 @@ class Spider(Spider):
             'Cache-Control': 'no-cache',
         }
         # Use working dynamic URLs directly
-        self.host = self.get_working_host()
+        self.host = self.get_working_host().rstrip('/')
         self.headers.update({'Origin': self.host, 'Referer': f"{self.host}/"})
         self.log(f"使用站點: {self.host}")
         print(f"使用站點: {self.host}")
         pass
+
+    def _join(self, path):
+        # 拼接站內路徑，避免 host 尾斜線與路徑首斜線疊加成 // 導致 404
+        return self.host.rstrip('/') + '/' + str(path).lstrip('/')
 
     def getName(self):
         return "🌈 51吸瓜"
@@ -118,11 +122,11 @@ class Spider(Spider):
                 # Build URL properly
                 if tid.startswith('/'):
                     if pg and pg != '1':
-                        url = f"{self.host}{tid}page/{pg}/"
+                        url = self._join(tid) + f"page/{pg}/"
                     else:
-                        url = f"{self.host}{tid}"
+                        url = self._join(tid)
                 else:
-                    url = f"{self.host}/{tid}"
+                    url = self._join(tid)
                     
                 response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
                 if response.status_code != 200:
@@ -145,7 +149,7 @@ class Spider(Spider):
 
     def detailContent(self, ids):
         try:
-            url = f"{self.host}{ids[0]}" if not ids[0].startswith('http') else ids[0]
+            url = self._join(ids[0]) if not ids[0].startswith('http') else ids[0]
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             
             if response.status_code != 200:
@@ -226,7 +230,7 @@ class Spider(Spider):
 
     def searchContent(self, key, quick, pg="1"):
         try:
-            url = f"{self.host}/search/{key}/{pg}" if pg != "1" else f"{self.host}/search/{key}/"
+            url = self._join(f"/search/{key}/{pg}") if pg != "1" else self._join(f"/search/{key}/")
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             
             if response.status_code != 200:
@@ -364,7 +368,7 @@ class Spider(Spider):
         return videos
 
     def getfod(self, id):
-        url = f"{self.host}{id}"
+        url = self._join(id)
         data = self.getpq(requests.get(url, headers=self.headers, proxies=self.proxies).text)
         vdata=data('.post-content[itemprop="articleBody"]')
         r=['.txt-apps','.line','blockquote','.tags','.content-tabs']

@@ -1,6 +1,7 @@
 # coding=utf-8
 # !/python
 import sys
+import json
 import requests
 from bs4 import BeautifulSoup
 import re
@@ -88,9 +89,11 @@ class Spider(Spider):
                     name_match = re.search(r'headline">(.+?)<', str(vod))
                     name = name_match.group(1).strip() if name_match else ""
 
-                # 鏈接
+                # 鏈接（跳過 APP 下載頁等非文章連結）
                 link_elem = vod.select_one("a")
                 id = urljoin(xurl, link_elem["href"]) if link_elem else ""
+                if not id or "hljapp" in id:
+                    continue
 
                 # 備註
                 remarks_elem = vod.select_one("span.small, time, .date")
@@ -190,8 +193,32 @@ class Spider(Spider):
         did = ids[0]
         html = self.fetch_page(did)
         if html:
-            source_match = re.search(r'"url":"(.*?)"', html)
-            purl = source_match.group(1).replace("\\", "") if source_match else ""
+            # 優先解析 DPlayer 設定裡的 video.url（真正的 m3u8）；
+            # 舊寫法取第一個 "url":"..." 會抓到站內共用 GIF 配圖
+            purl = ""
+            try:
+                doc = BeautifulSoup(html, "html.parser")
+                for player in doc.select(".dplayer"):
+                    cfg = player.get("data-config") or ""
+                    if not cfg:
+                        continue
+                    try:
+                        conf = json.loads(cfg)
+                    except Exception:
+                        continue
+                    vurl = (conf.get("video") or {}).get("url") or ""
+                    if vurl and (".m3u8" in vurl or ".mp4" in vurl):
+                        purl = vurl.replace("\\", "")
+                        break
+            except Exception:
+                pass
+            if not purl:
+                # 兜底：所有 "url":"..." 裡挑第一個 m3u8/mp4
+                for cand in re.findall(r'"url":"([^"]+)"', html):
+                    cand = cand.replace("\\", "")
+                    if ".m3u8" in cand or ".mp4" in cand:
+                        purl = cand
+                        break
             videos.append({
                 "vod_id": did,
                 "vod_play_from": "爆料",
@@ -203,8 +230,8 @@ class Spider(Spider):
     def playerContent(self, flag, id, vipFlags):
         return {"parse": 0, "playUrl": "", "url": id, "header": headerx}
 
-    def searchContent(self, key, quick):
-        return self.searchContentPage(key, quick, "1")
+    def searchContent(self, key, quick, pg="1"):
+        return self.searchContentPage(key, quick, pg)
 
     def searchContentPage(self, key, quick, page):
         url = f"{xurl}/search/{key}/{page}/"
