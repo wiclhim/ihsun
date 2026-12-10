@@ -316,20 +316,6 @@
 			}
 		},
 		{
-			"key": "瑟瑟直播.py/嗷",
-			"name": "瑟瑟[直播][py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/瑟瑟直播 (1).py",
-			"searchable": 0,
-			"quickSearch": 0,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
 			"key": "boyfriend",
 			"name": "stripchat[直播]②[py]",
 			"type": 3,
@@ -361,15 +347,6 @@
 			}
 		},
 		/*{
-			"key": "xmzb (2)",
-			"name": "熊貓直播[直播][py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊猫直播[播] (2).py",
-			"searchable": 0,
-			"quickSearch": 0,
-			"filterable": 0,
-			"changeable": 1
-		},
 		{
 			"key": "熊猫",
 			"name": "LIVE(韓)[直播][py]",
@@ -641,17 +618,6 @@
 				"ratio": 1.6
 			}
 		},
-		{
-			"key": "jabie (3).py",
-			"name": "jabie (3)[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/jabie (3).py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0
-		},
-		
 		{
 			"key": "JAV目录.py",
 			"name": "🔍JAV目錄[py]",
@@ -925,20 +891,6 @@
 			"name": "🔍葡萄5區[py][免翻]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/葡萄5區.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
-			"key": "onlyfans gv.py/嗷",
-			"name": "🔍onlyfans gv[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/onlyfans gv.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -1335,37 +1287,6 @@
 				"type": "rect",
 				"ratio": 1.33
 			},
-			"changeable": 1
-		},
-		{
-			"key": "JAV36 (1)",
-			"name": "🔍JAV36[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/JAV36 (1).py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 1
-		},
-		
-		{
-			"key": "xiang512 (1)",
-			"name": "🔍xiang512[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/xiang512 (1).py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 1
-		},
-		{
-			"key": "PigAV (1)",
-			"name": "🔍PigAV朱古力[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/PigAV (1).py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
 			"changeable": 1
 		},
 		
