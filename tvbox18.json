@@ -486,6 +486,17 @@
 		},
 		
 		{
+			"key": "xgroovy.py",
+			"name": "xgroovy[py]",
+			"type": 3,
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/xgroovy.py",
+			"searchable": 1,
+			"quickSearch": 1,
+			"filterable": 0,
+			"changeable": 0
+		},
+		
+		{
 			"key": "0712youtube.py",
 			"name": "油管YouTuBe[py]",
 			"type": 3,
