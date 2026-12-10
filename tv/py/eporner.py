@@ -16,10 +16,10 @@ class Spider(Spider):
         self.headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
             'Referer': self.host + '/',
-            'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
+            'Accept-Language': 'zh-TW,zh;q=0.9,en;q=0.8'
         }
-        self.timeout = 10
-        self.retries = 2
+        self.timeout = 15
+        self.retries = 4
         self.cookies = {"EPRNS": "1"}
 
     def getName(self):
@@ -38,7 +38,7 @@ class Spider(Spider):
         result = {}
         result['class'] = [
             {"type_id": "/cat/all/", "type_name": "最新"},
-            {"type_id": "/best-videos/", "type_name": "最佳視頻"},
+            {"type_id": "/best-videos/", "type_name": "最佳影片"},
             {"type_id": "/top-rated/", "type_name": "最高評分"},
             {"type_id": "/cat/4k-porn/", "type_name": "4K"},
         ]
@@ -46,14 +46,18 @@ class Spider(Spider):
 
     def homeVideoContent(self):
         result = {}
-        videos = self._api_search(query="all", page=1, order="latest", gay="0", per_page=20)
+        videos = self._safe_api_search(query="all", page=1, order="latest", gay="0", per_page=20)
+        if not videos:
+            videos = self._html_list("/", 1)
         result['list'] = videos
         return result
 
     def categoryContent(self, tid, pg, filter, extend):
         result = {}
         params = self._map_tid_to_api(tid)
-        videos = self._api_search(page=int(pg), **params)
+        videos = self._safe_api_search(page=int(pg), **params)
+        if not videos:
+            videos = self._html_list(tid, int(pg))
         result['list'] = videos
         result['page'] = pg
         result['pagecount'] = 9999
@@ -63,7 +67,9 @@ class Spider(Spider):
 
     def searchContent(self, key, quick, pg="1"):
         result = {}
-        videos = self._api_search(query=key or "all", page=int(pg), order="latest", gay="0")
+        videos = self._safe_api_search(query=key or "all", page=int(pg), order="latest", gay="0")
+        if not videos:
+            videos = self._html_search(key or "all", int(pg))
         result['list'] = videos
         result['page'] = pg
         result['pagecount'] = 9999
@@ -217,21 +223,68 @@ class Spider(Spider):
         from lxml import etree
         return etree.HTML(content)
 
+    def _is_age_gate(self, text):
+        return bool(text) and ('agegate' in text or 'Verify your age to continue' in text)
+
     def fetch(self, url, headers=None, timeout=None):
         if headers is None:
             headers = self.headers
         if timeout is None:
             timeout = self.timeout
+        last_resp = None
         for attempt in range(self.retries + 1):
             try:
                 resp = requests.get(url, headers=headers, timeout=timeout, cookies=getattr(self, 'cookies', None))
                 resp.encoding = 'utf-8'
-                if resp.status_code < 500 or attempt == self.retries:
-                    return resp
+                last_resp = resp
+                # 站方會隨機回年齡驗證頁（200 但內容是 age gate）或 429，
+                # 遇到就重試，不要把驗證頁當成正常內容回傳。
+                if resp.status_code == 429 or self._is_age_gate(resp.text):
+                    if attempt < self.retries:
+                        time.sleep(1.0 * (attempt + 1))
+                        continue
+                return resp
             except requests.RequestException:
                 if attempt == self.retries:
                     raise
             time.sleep(0.5 * (attempt + 1))
+        return last_resp
+
+    def _safe_api_search(self, **kwargs):
+        try:
+            return self._api_search(**kwargs)
+        except Exception:
+            return []
+
+    def _html_list(self, path, pg):
+        path = (path or '/').strip()
+        if not path.startswith('/'):
+            path = '/' + path
+        if not path.endswith('/'):
+            path += '/'
+        if pg and int(pg) > 1:
+            path = path + str(int(pg)) + '/'
+        try:
+            resp = self.fetch(self.host + path, headers=self.headers)
+        except requests.RequestException:
+            return []
+        if resp is None or resp.status_code >= 400 or self._is_age_gate(resp.text):
+            return []
+        return self._parse_video_list(self.html(resp.text))
+
+    def _html_search(self, key, pg):
+        q = urllib.parse.quote(str(key).strip())
+        if pg and int(pg) > 1:
+            path = '/tag/%s/%d/' % (q, int(pg))
+        else:
+            path = '/search/%s/' % q
+        try:
+            resp = self.fetch(self.host + path, headers=self.headers)
+        except requests.RequestException:
+            return []
+        if resp is None or resp.status_code >= 400 or self._is_age_gate(resp.text):
+            return []
+        return self._parse_video_list(self.html(resp.text))
 
     def _parse_video_list(self, root):
         videos = []
