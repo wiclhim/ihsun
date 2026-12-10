@@ -105,6 +105,8 @@ class Spider(Spider):
     def homeVideoContent(self):
         data = self.getpq('/recommended')
         vhtml = data("#recommendedListings .pcVideoListItem .phimage")
+        if not vhtml:
+            vhtml = data(".pcVideoListItem .phimage")
         return {'list': self.getlist(vhtml)}
 
     def categoryContent(self, tid, pg, filter, extend):
@@ -118,7 +120,10 @@ class Spider(Spider):
             pagestr = f'&' if '?' in tid else f'?'
             tid = tid.split('_this_video')[0]
             data = self.getpq(f'{tid}{pagestr}page={pg}')
-            vdata = self.getlist(data('#videoCategory .pcVideoListItem'))
+            vhtml = data('#videoCategory .pcVideoListItem')
+            if not vhtml:
+                vhtml = data('.pcVideoListItem')
+            vdata = self.getlist(vhtml)
         elif tid == '/playlists':
             data = self.getpq(f'{tid}?page={pg}')
             vhtml = data('#playListSection li')
@@ -267,8 +272,10 @@ class Spider(Spider):
     def gethost(self):
         try:
             response = requests.get('https://cn.pornhub.com', headers=self.headers, proxies=self.proxies,
-                                    allow_redirects=False)
-            return response.headers['Location'][:-1]
+                                    allow_redirects=True, timeout=15)
+            response.raise_for_status()
+            parsed = urlparse(response.url)
+            return f'{parsed.scheme}://{parsed.netloc}'
         except Exception as e:
             print(f"獲取主頁失敗: {str(e)}")
             return "https://cn.pornhub.com"
@@ -305,11 +312,12 @@ class Spider(Spider):
 
     def getpq(self, path):
         try:
-            response = self.session.get(f'{self.host}{path}').text
-            return pq(response.encode('utf-8'))
+            response = self.session.get(f'{self.host}{path}', timeout=20)
+            response.raise_for_status()
+            return pq(response.content)
         except Exception as e:
             print(f"請求失敗: , {str(e)}")
-            return None
+            return pq('')
 
     def proxy(self, data, type='img'):
         if data and len(self.proxies):return f"{self.getProxyUrl()}&url={self.e64(data)}&type={type}"

@@ -35,7 +35,7 @@ class Spider(BaseSpider):
         })
 
     def homeVideoContent(self):
-        return {"list": []}
+        return {"list": self.categoryContent('26', 1, False, {}).get('list', [])}
 
     def localProxy(self, params):
         return [200, "video/MP2T", ""]
@@ -317,7 +317,9 @@ class Spider(BaseSpider):
         html = res.text
         m3u8_url = None
 
-        match = re.search(r'var\s+player_aaaa\s*=\s*(\{.*?\});', html, re.DOTALL)
+        # The current page omits the trailing semicolon; the script tag bounds
+        # the nested JSON object safely.
+        match = re.search(r'var\s+player_aaaa\s*=\s*(\{.*?\})\s*;?\s*</script>', html, re.DOTALL)
         if match:
             try:
                 json_str = match.group(1).strip()

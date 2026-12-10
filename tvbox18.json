@@ -181,20 +181,6 @@
 				"ratio": 1.6
 			}
 		},
-		/*{
-			"key": "avtoday.py",
-			"name": "avtoday[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/avtoday.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},*/
 		{
 			"key": "csp_LocalFile",
 			"name": "💾本地視頻",
@@ -334,19 +320,6 @@
 			"changeable": 0
 		},
 		{
-			"key": "熊猫直播[播].py",
-			"name": "熊貓直播1[直播][py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊貓直播[播].py",
-			"searchable": 0,
-			"quickSearch": 0,
-			"filterable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.65
-			}
-		},
-		{
 			"key": "ppp1-py",
 			"name": "ppp[py]",
 			"type": 3,
@@ -365,20 +338,6 @@
 			"name": "BAD[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/bad.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
-			"key": "小丑撸1-py",
-			"name": "小丑擼[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/小丑擼.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -492,46 +451,7 @@
 			}
 		},
 		
-		{
-			"key": "py_Pandalive.py",
-			"name": "Pandalive[直播][py][免翻]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/Pandalive.py",
-			"searchable": 0,
-			"quickSearch": 0,
-			"filterable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.65
-			}
-		},
-		{
-			"key": "x.py",
-			"name": "X[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/X–Musk.py",
-			"searchable": 0,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
 		
-		{
-			"key": "美人图.py",
-			"name": "美人圖[圖][py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/美人圖.py",
-			"searchable": 0,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
 		
 		{
 			"key": "ai顶级涩[图].py",
@@ -550,20 +470,6 @@
 			"name": "🔍激情007[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/激情007.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
-			"key": "黄色仓库",
-			"name": "🔍黃色倉庫[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/hsck.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
@@ -674,27 +580,13 @@
 		},
 		{
 			"key": "禁片天堂.py/嗷",
-			"name": "禁片天堂[py][搜索有問題]",
+			"name": "禁片天堂[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/禁片天堂.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
 			"changeable": 0
-		},
-		{
-			"key": "91porn/py",
-			"name": "91porn[py][免翻]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91porn.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
 		},
 		{
 			"key": "神秘影院",
@@ -727,7 +619,7 @@
 		
 		{
 			"key": "酷爱.py",
-			"name": "酷愛[py]❌ok不能播[已關必搜索]",
+			"name": "酷愛[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/酷愛.py",
 			"searchable": 0,
@@ -777,20 +669,6 @@
 			"quickSearch": 1,
 			"filterable": 0,
 			"changeable": 0
-		},
-		{
-			"key": "七哥U视频.py",
-			"name": "🔍優視頻[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/七哥U視頻.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"ext": {
-				"proxy": {},
-				"plp": ""
-			}
 		},
 		{
 			"key": "ThePorn.py/嗷",
@@ -864,20 +742,6 @@
 		},
 		
 		{
-			"key": "葡萄5区.py/嗷",
-			"name": "🔍葡萄5區[py][免翻]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/葡萄5區.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
 			"key": "py_stgay.py/嗷",
 			"name": "🔍py_stgay[py]❌",
 			"type": 3,
@@ -920,20 +784,6 @@
 			}
 		},
 		/*{
-			"key": "🚗18AV.py/",
-			"name": "🚗18AV[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/18av.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
-		{
 			"key": "🖤黑料718.py/",
 			"name": "🖤黑料718[py]",
 			"type": 3,
@@ -1059,19 +909,6 @@
 			"name": "🔍51暗網[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/51暗網.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"style": {
-				"type": "rect",
-				"ratio": 1.33
-			},
-			"changeable": 1
-		},
-		{
-			"key": "麻豆瓜网",
-			"name": "🔍麻豆瓜網[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/麻豆瓜網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"style": {
@@ -1253,34 +1090,7 @@
 		
 		
 		
-		{
-			"key": "玩具社区.py",
-			"name": "🔍玩具社區[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/玩具社區.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"style": {
-				"type": "rect",
-				"ratio": 1.33
-			},
-			"changeable": 1
-		},
 		
-		{
-			"key": "VHUB.py",
-			"name": "🔍VHUB[py][免翻]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/VHUB.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
 		{
 			"key": "TOPTV.py",
 			"name": "🔍TOPTV[py]",
@@ -1310,20 +1120,6 @@
 			}
 		},
 		
-		{
-			"key": "琉璃神社2.py",
-			"name": "🔍琉璃神社2[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/琉璃神社2.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"changeable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
-			}
-		},
 		{
 			"key": "csp_xbpq_s直播带票",
 			"name": "🎫StripChat[直播][免翻][py]",
@@ -1420,7 +1216,7 @@
 		},
 		{
 			"key": "csp_xbpq_91视频",
-			"name": "❌沒有寫好，91視頻[py]",
+			"name": "91視頻[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91視頻.py",
 			"searchable": 1,
@@ -2095,15 +1891,6 @@
 			}
 		},
 		{
-			"key": "csp_XYQHiker_krx18",
-			"name": "🔞KRX18[倫理][py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/krx18.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0
-		},
-		{
 			"key": "csp_XYQHiker_5278",
 			"name": "[無搜]🔞我愛78論壇[py]",
 			"type": 3,
@@ -2130,19 +1917,6 @@
 			}
 		},
 		{
-			"key": "csp_XYQHiker_camcam",
-			"name": "🔍🔞CamCam[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/camcam.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.8
-			}
-		},
-		{
 			"key": "csp_XYQHiker_后宫电影院",
 			"name": "🔍🔞後宮電影院[py]",
 			"type": 3,
@@ -2157,7 +1931,7 @@
 		},
 		{
 			"key": "csp_XYQHiker_AV兄弟",
-			"name": "🔍🔞AV兄需修復弟💉[py]",
+			"name": "🔍🔞AV兄弟💉[py]",
 			"type": 3,
 			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/av兄弟.py",
 			"searchable": 1,
@@ -2231,19 +2005,6 @@
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
-			}
-		},
-		{
-			"key": "csp_XYQHiker_黄色仓库",
-			"name": "🔍🔞黃色倉庫✈️🔗[py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/黃色倉庫.py",
-			"searchable": 1,
-			"quickSearch": 1,
-			"filterable": 0,
-			"style": {
-				"type": "rect",
-				"ratio": 1.6
 			}
 		},
 		{

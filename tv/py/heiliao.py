@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import sys, json, re, requests
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlparse
 sys.path.append('..')
 from base.spider import Spider as BaseSpider
 
@@ -43,6 +43,21 @@ class Spider(BaseSpider):
 
     def init(self, extend=""):
         self.session = requests.Session()
+        # The old heiliao.com address now serves a domain-block page in some
+        # regions. Its published entry page lists the current mirror lines.
+        try:
+            landing = self.session.get('https://hlwh3.com/', timeout=10).text
+            mirrors = re.findall(r'<a[^>]+class="tz-line"[^>]+href="(https://[^"]+)"', landing)
+            for mirror in mirrors[:3]:
+                parsed = urlparse(mirror)
+                candidate = f'{parsed.scheme}://{parsed.netloc}'
+                response = self.session.get(candidate + '/', headers=self.headers, timeout=10)
+                if response.status_code == 200 and 'video-item' in response.text:
+                    self.host = candidate
+                    self.headers = dict(self.headers, Referer=candidate + '/', Origin=candidate)
+                    break
+        except requests.RequestException:
+            pass
 
     def _get(self, url):
         try:
