@@ -1750,13 +1750,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_xnxx",
-			"name": "搜索有問題🔞XNXX[XYQHiker]",
+			"name": "搜索有問題🔞XNXX[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/xnxx.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/xnxx.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1819,13 +1818,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_ggjav",
-			"name": "🔍🔞GGJAV[XYQHiker]",
+			"name": "🔍🔞GGJAV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/ggjav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/ggjav.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1876,13 +1874,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_porn87",
-			"name": "🔍🔞Porn87[XYQHiker]",
+			"name": "🔍🔞Porn87[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/porn87.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/porn87.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1890,13 +1887,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_owoAV",
-			"name": "🔞OWOAV[XYQHiker]",
+			"name": "🔞OWOAV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/owoav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/owoav.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1904,13 +1900,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_丽丽AV",
-			"name": "🔞麗麗AV[XYQHiker]",
+			"name": "🔞麗麗AV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/麗麗av.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/麗麗av.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1932,13 +1927,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_OVOAV",
-			"name": "🔞OVOAV[XYQHiker]",
+			"name": "🔞OVOAV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/ovojav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/ovojav.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1960,13 +1954,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_soporn",
-			"name": "🔞Soporn[XYQHiker]❌",
+			"name": "🔞Soporn[py]❌",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/soporn.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/soporn.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1988,13 +1981,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_小黄书x",
-			"name": "🔞小黃書🔗[XYQHiker]",
+			"name": "🔞小黃書🔗[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/小黃書.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/小黃書.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2002,13 +1994,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_热骚",
-			"name": "🔞熱騷[XYQHiker]",
+			"name": "🔞熱騷[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熱騷.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/熱騷.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2030,13 +2021,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_jiedm",
-			"name": "🔞jiedmAV[XYQHiker]",
+			"name": "🔞jiedmAV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/jiedm.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/jiedm.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2071,13 +2061,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_avbebe",
-			"name": "🔞AVbebe[XYQHiker]",
+			"name": "🔞AVbebe[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/avbebe.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/avbebe.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.33
@@ -2112,23 +2101,21 @@
 		},
 		{
 			"key": "csp_XYQHiker_krx18",
-			"name": "🔞KRX18[倫理]",
+			"name": "🔞KRX18[倫理][py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/krx18.py",
 			"searchable": 1,
 			"quickSearch": 1,
-			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/krx18.json"
+			"filterable": 0
 		},
 		{
 			"key": "csp_XYQHiker_5278",
-			"name": "[無搜]🔞我愛78論壇[XYQHiker]",
+			"name": "[無搜]🔞我愛78論壇[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/5278.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/5278.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2136,13 +2123,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_52av论坛",
-			"name": "🔞52av論壇[XYQHiker]",
+			"name": "🔞52av論壇[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/52av2.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/52av2.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2150,13 +2136,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_camcam",
-			"name": "🔍🔞CamCam[XYQHiker]",
+			"name": "🔍🔞CamCam[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/camcam.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/camcam.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2178,13 +2163,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_AV兄弟",
-			"name": "🔍🔞AV兄需修復弟💉[XYQHiker]",
+			"name": "🔍🔞AV兄需修復弟💉[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/av兄弟.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/av兄弟.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2192,13 +2176,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_云老婆",
-			"name": "🔞雲老婆[XYQHiker]",
+			"name": "🔞雲老婆[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/雲老婆.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/雲老婆.json",
 			"style": {
 				"type": "rect",
 				"ratio": 0.75
@@ -2206,13 +2189,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_波波",
-			"name": "🔞波波[XYQHiker]",
+			"name": "🔞波波[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/boboporn.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/boboporn.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2220,13 +2202,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_justav",
-			"name": "🔞justav[XYQHiker]",
+			"name": "🔞justav[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/justav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/justav.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.8
@@ -2276,13 +2257,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_酷爱成人网>",
-			"name": "🔞酷愛成人網✈️[XYQHiker]",
+			"name": "🔞酷愛成人網✈️[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/酷愛成人網.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/酷愛成人網.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2290,13 +2270,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_444咖啡",
-			"name": "🔍🔞444咖啡[XYQHiker][免翻]",
+			"name": "🔍🔞444咖啡[py][免翻]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/444咖啡.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/444咖啡.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2304,13 +2283,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_asianssex",
-			"name": "🔞asianssex[XYQHiker]",
+			"name": "🔞asianssex[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/asianssex.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/asianssex.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2318,13 +2296,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_hdpornmovies",
-			"name": "🔞hdpornmovies[XYQHiker]",
+			"name": "🔞hdpornmovies[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/hdpornmovies.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/hdpornmovies.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2332,13 +2309,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_playav",
-			"name": "🔞playav驗證[XYQHiker]",
+			"name": "🔞playav驗證[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/playav.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/playav.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2472,13 +2448,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_youjizz",
-			"name": "🔞Youjizz[XYQHiker]",
+			"name": "🔞Youjizz[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/youjizz.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/youjizz.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -2486,13 +2461,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_91porn_asia",
-			"name": "🔍🔞91porn_asia[XYQHiker]",
+			"name": "🔍🔞91porn_asia[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91porn_asia.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/91porn_asia.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.75
@@ -2500,13 +2474,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_91pinse",
-			"name": "🔞91pinse[XYQHiker]",
+			"name": "🔞91pinse[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/91pinse.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/91pinse.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
