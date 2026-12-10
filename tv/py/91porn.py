@@ -13,15 +13,15 @@ from base.spider import Spider
 class Spider(Spider):
     def __init__(self):
         self.name = '91pron'
-        # 定义主域名列表，按优先级排序，请求失败时会自动轮询尝试下一个
+        # 定義主域名列表，按優先級排序，請求失敗時會自動輪詢嘗試下一個
         self.hosts = [
             'https://0708.fs708.com/',
             'https://a.91kp.net/',
             'https://91porn.com/'
         ]
-        self.host = self.hosts[0]  # 默认使用第一个有效域名
+        self.host = self.hosts[0]  # 默認使用第一個有效域名
         
-        # 1. 选用 PC 端标准 Chrome 请求头，配合防抓取 Cookie
+        # 1. 選用 PC 端標準 Chrome 請求頭，配合防抓取 Cookie
         self.headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
             'Referer': self.host,
@@ -34,30 +34,30 @@ class Spider(Spider):
             'Upgrade-Insecure-Requests': '1'
         }
         
-        # 2. 初始化 Session 对象（可自动跨请求保持/累计 Cookie）
+        # 2. 初始化 Session 對象（可自動跨請求保持/累計 Cookie）
         self.session = requests.Session()
         
-        # 3. 设置基础初始化 Cookie
+        # 3. 設置基礎初始化 Cookie
         self.cookies = {
             'language': 'cn_CN', 
             'over18': '1',
             'CLIPSHARE': '1'
         }
-        # 将基础 Cookie 写入 session，确保后续请求全局生效
+        # 將基礎 Cookie 寫入 session，確保後續請求全局生效
         self.session.cookies.update(self.cookies)
 
         self.class_map = {
             '最新': 'watch',
-            '91原创': 'ori',
-            '当前最热': 'hot',
-            '本月最热': 'top',
-            '10分钟以上': 'long',
-            '20分钟以上': 'longer',
+            '91原創': 'ori',
+            '當前最熱': 'hot',
+            '本月最熱': 'top',
+            '10分鐘以上': 'long',
+            '20分鐘以上': 'longer',
             '本月收藏': 'tf',
             '最近加精': 'rf',
             '高清': 'hd',
-            '每月最热': 'top_m',
-            '本月讨论': 'md',
+            '每月最熱': 'top_m',
+            '本月討論': 'md',
             '收藏最多': 'mf'
         }
 
@@ -86,49 +86,49 @@ class Spider(Spider):
         vlist = []
         seen_ids = set()
         
-        # 1. 从最外层 BootStrap 网格容器入手匹配
-        # 正常渲染卡片带有 col-lg-3，而干扰/混淆卡片带有 col-lg-8
+        # 1. 從最外層 BootStrap 網格容器入手匹配
+        # 正常渲染卡片帶有 col-lg-3，而幹擾/混淆卡片帶有 col-lg-8
         containers = data('div[class*="col-xs-12"]').items()
         
         for container in containers:
             try:
-                # 核心修复 1：严格判断最外层容器的类名，跳过 col-lg-8 混淆卡片和广告项
+                # 核心修復 1：嚴格判斷最外層容器的類名，跳過 col-lg-8 混淆卡片和廣告項
                 container_class = (container.attr('class') or '').lower()
                 if 'col-lg-8' in container_class or 'ad' in container_class or 'sponsor' in container_class:
                     continue
 
-                # 在安全的容器内部寻找卡片内容
+                # 在安全的容器內部尋找卡片內容
                 item = container('.well.well-sm, .videos-text-align')
                 if not item:
                     item = container
 
-                # 必须包含有效的 view_video.php 视频播放链接
+                # 必須包含有效的 view_video.php 視頻播放鏈接
                 a_elem = item('a[href*="view_video.php"]')
                 if not a_elem:
                     continue
                 
                 href = self._abs_href(a_elem.attr('href'))
                 
-                # 核心修复 2：真实视频链接必须包含 viewkey 参数，排除纯广告跳转/错误链接
+                # 核心修復 2：真實視頻鏈接必須包含 viewkey 參數，排除純廣告跳轉/錯誤鏈接
                 if not href or 'viewkey=' not in href:
                     continue
                 
-                # 提取 viewkey 作为唯一标识进行严格排重
+                # 提取 viewkey 作爲唯一標識進行嚴格排重
                 vk_match = re.search(r'viewkey=([a-zA-Z0-9]+)', href)
                 vk_id = vk_match.group(1) if vk_match else href
                 
                 if vk_id in seen_ids:
                     continue
 
-                # 提取标题
+                # 提取標題
                 title_elem = item('span[class*="video-title"], .video-title')
                 title = title_elem.text().strip()
                 if not title:
                     title = a_elem.attr('title') or a_elem.text().strip()
-                if not title or any(ad_kw in title.lower() for ad_kw in ['广告', 'sponsor', '推广', '赞助']):
+                if not title or any(ad_kw in title.lower() for ad_kw in ['廣告', 'sponsor', '推廣', '贊助']):
                     continue
 
-                # 提取封面图片地址
+                # 提取封面圖片地址
                 pic = ''
                 img_elem = item('img')
                 if img_elem:
@@ -138,7 +138,7 @@ class Spider(Spider):
                         img_elem.attr('src') or ''
                     )
                 
-                # 兜底：处理背景图形式的图片
+                # 兜底：處理背景圖形式的圖片
                 if not pic:
                     style = item('.img-responsive, .video-img, div[style*="background"]').attr('style') or ''
                     if 'background' in style and 'url(' in style:
@@ -146,13 +146,13 @@ class Spider(Spider):
                         if bg_m:
                             pic = bg_m.group(1)
 
-                # 过滤占位图或空图片
+                # 過濾佔位圖或空圖片
                 if 'loading' in pic or 'blank' in pic or 'default' in pic:
                     pic = ''
                     
                 pic = self._abs_href(pic) if pic else ''
 
-                # 提取时长
+                # 提取時長
                 duration = item('.duration').text().strip() or '未知'
 
                 seen_ids.add(vk_id)
@@ -213,11 +213,11 @@ class Spider(Spider):
             return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 0, 'total': 0}
 
     def _extract_video_url_from_html(self, html):
-        """正确匹配并解码 strencode2 中的百分号编码 URL"""
+        """正確匹配並解碼 strencode2 中的百分號編碼 URL"""
         if not html:
             return None
 
-        # 1. 精准提取 strencode2("...") 里面的字符串参数并解码
+        # 1. 精準提取 strencode2("...") 裡面的字符串參數並解碼
         encode_matches = re.findall(r'strencode2\((?:["\'])(.*?)(?:["\'])\)', html)
         for enc_str in encode_matches:
             decoded_tag = urllib.parse.unquote(enc_str)
@@ -226,10 +226,10 @@ class Spider(Spider):
                 if self.isVideoFormat(real_url):
                     return self._abs_href(real_url)
 
-        # 黑名单列表：过滤广告视频及相关域名
+        # 黑名單列表：過濾廣告視頻及相關域名
         ad_keywords = ['ad-i18n-dsp', 'kwai.net', 'googleads', 'popads', 'doubleclick', 'analytics', 'preview', 'cover']
 
-        # 2. 备用逻辑：直接正则寻找完整的视频播放 CDN 链接
+        # 2. 備用邏輯：直接正則尋找完整的視頻播放 CDN 鏈接
         all_urls = re.findall(r'https?://[^\s"\'<>]+\.(?:mp4|m3u8)[^\s"\'<>]*', html, re.I)
         for url in all_urls:
             url_clean = url.replace('&amp;', '&').strip()
@@ -238,7 +238,7 @@ class Spider(Spider):
             if any(kw in url_clean.lower() for kw in ['st=', 'key=', 'secure=', 'token=', 'cdn', 'get_file']):
                 return url_clean
 
-        # 3. 兜底提取第一个非广告的链接
+        # 3. 兜底提取第一個非廣告的鏈接
         for url in all_urls:
             url_clean = url.replace('&amp;', '&').strip()
             if not any(ad in url_clean.lower() for ad in ad_keywords):
@@ -294,7 +294,7 @@ class Spider(Spider):
             video_url = detail_url
 
         data = pq(html)
-        title = data('title').text().strip().split('- 91porn')[0].strip() or '未知标题'
+        title = data('title').text().strip().split('- 91porn')[0].strip() or '未知標題'
         pic = (data('meta[property="og:image"]').attr('content') or
                data('video#player_one').attr('poster') or
                data('.video-pic img, img.img-responsive').attr('src') or '')
@@ -310,11 +310,11 @@ class Spider(Spider):
         main_box = data('div[class*="col-md-8"], .col-xs-12')
         for span in main_box.find('span.info').items():
             txt = span.text()
-            if '热度' in txt or '观看' in txt:
+            if '熱度' in txt or '觀看' in txt:
                 if m := re.search(r'[\d]+', span.parent().text().strip()):
                     views = m.group(0)
 
-        remarks = f"{duration} | 观看:{views}" if views != '未知' else duration
+        remarks = f"{duration} | 觀看:{views}" if views != '未知' else duration
         
         return {'list': [{
             'vod_id': vod_id,
@@ -367,7 +367,7 @@ class Spider(Spider):
         return [404, 'text/plain', '']
 
     def _fetch(self, url, params=None, headers=None, timeout=15):
-        """核心改进：使用 self.session 来发起请求，自动保存和携带服务端返回的所有 Cookie"""
+        """核心改進：使用 self.session 來發起請求，自動保存和攜帶服務端返回的所有 Cookie"""
         req_headers = (headers or self.headers).copy()
 
         for host in self.hosts:
@@ -382,7 +382,7 @@ class Spider(Spider):
 
             for attempt in range(2):
                 try:
-                    # 使用 self.session 代替单次 requests，保证动态 Cookie 继承
+                    # 使用 self.session 代替單次 requests，保證動態 Cookie 繼承
                     resp = self.session.get(
                         target_url,
                         headers=req_headers,

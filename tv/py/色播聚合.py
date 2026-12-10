@@ -41,7 +41,7 @@ class Spider(Spider):
 		zhubo = data['zhubo']
 		playUrls = '#'.join([f"{vod['title']}${vod['address']}" for vod in zhubo])
 		vod = [{
-			"vod_play_from": '书生玩剣ⁱ·*₁＇',
+			"vod_play_from": '書生玩剣ⁱ·*₁＇',
 			"vod_play_url": playUrls,
 			"vod_content": 'https://github.com/su147456888444',
 		}]

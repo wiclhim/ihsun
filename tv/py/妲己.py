@@ -24,7 +24,7 @@ class Spider(Spider):
     global headerx
 
     def getName(self):
-        return "首页"
+        return "首頁"
 
     def init(self, extend):
         pass
@@ -37,22 +37,22 @@ class Spider(Spider):
 
     def homeContent(self, filter):
         result = {}
-        result = {"class": [{"type_id": "1003", "type_name": "亚洲无码"},
-                            {"type_id": "3022", "type_name": "欧美无码"},
+        result = {"class": [{"type_id": "1003", "type_name": "亞洲無碼"},
+                            {"type_id": "3022", "type_name": "歐美無碼"},
                             {"type_id": "3026", "type_name": "中文字幕"},
-                            {"type_id": "3025", "type_name": "经典三级"},
-                            {"type_id": "5", "type_name": "国产主播"},
-                            {"type_id": "134", "type_name": "韩国主播"},
+                            {"type_id": "3025", "type_name": "經典三級"},
+                            {"type_id": "5", "type_name": "國產主播"},
+                            {"type_id": "134", "type_name": "韓國主播"},
                             {"type_id": "3137", "type_name": "ＡＳＭＲ"},
                             {"type_id": "3138", "type_name": "恐怖色情"},
-                            {"type_id": "131", "type_name": "网红视频"},
-                            {"type_id": "132", "type_name": "国产视频"},
-                            {"type_id": "3023", "type_name": "人妖伪娘"},
-                            {"type_id": "130", "type_name": "动漫卡通"},
-                            {"type_id": "3088", "type_name": "华人原创"},
+                            {"type_id": "131", "type_name": "網紅視頻"},
+                            {"type_id": "132", "type_name": "國產視頻"},
+                            {"type_id": "3023", "type_name": "人妖僞娘"},
+                            {"type_id": "130", "type_name": "動漫卡通"},
+                            {"type_id": "3088", "type_name": "華人原創"},
                             {"type_id": "3135", "type_name": "ＪＶＩＤ"},
                             {"type_id": "3136", "type_name": "ＳＷＡＧ"}, 
-                            {"type_id": "3134", "type_name": "明星换脸"}]}
+                            {"type_id": "3134", "type_name": "明星換臉"}]}
         return result
 
     def homeVideoContent(self):

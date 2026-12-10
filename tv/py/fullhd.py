@@ -25,7 +25,7 @@ class Spider(Spider):
     global headerx
 
     def getName(self):
-        return "首页"
+        return "首頁"
 
     def init(self, extend):
         pass
@@ -100,9 +100,9 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "latest-updates", "type_name": "最新视频🌠"},
-        {"type_id": "top-rated", "type_name": "最佳视频🌠"},
-        {"type_id": "most-popular", "type_name": "热门影片🌠"},
+        {"type_id": "latest-updates", "type_name": "最新視頻🌠"},
+        {"type_id": "top-rated", "type_name": "最佳視頻🌠"},
+        {"type_id": "most-popular", "type_name": "熱門影片🌠"},
         {"type_id": "networks/brazzers-com", "type_name": "Brazzers🌠"},
         {"type_id": "networks/tushy-com", "type_name": "Tushy🌠"},
         {"type_id": "networks/naughtyamerica-com", "type_name": "Naughtyamerica🌠"},
@@ -129,9 +129,9 @@ class Spider(Spider):
 
             # Get videos from different sections
             sections = {
-                "latest-updates": "最新视频",
-                "top-rated": "最佳视频",
-                "most-popular": "热门影片"
+                "latest-updates": "最新視頻",
+                "top-rated": "最佳視頻",
+                "most-popular": "熱門影片"
             }
             
             for section_id, section_name in sections.items():
@@ -147,19 +147,19 @@ class Spider(Spider):
                     ids = vod.find_all('a')
                     id = ids[0]['href'] if ids else ""
 
-                    # 获取图片 - 适配两种不同的img标签结构
+                    # 獲取圖片 - 適配兩種不同的img標籤結構
                     pic = ""
-                    # 第一种方式：查找带有data-src属性的img标签
+                    # 第一種方式：查找帶有data-src屬性的img標籤
                     pics = vod.find('img', class_="lazyload")
                     if pics and pics.get('data-src'):
                         pic = pics['data-src']
-                    # 第二种方式：查找带有src属性的img标签
+                    # 第二種方式：查找帶有src屬性的img標籤
                     if not pic:
                         pics = vod.find('img', class_="thumb_img")
                         if pics and pics.get('src'):
                             pic = pics['src']
                     
-                    # 如果找到了图片但URL不完整，添加基础URL
+                    # 如果找到了圖片但URL不完整，添加基礎URL
                     if pic and 'http' not in pic:
                         pic = xurl + pic
 
@@ -204,19 +204,19 @@ class Spider(Spider):
                     ids = vod.find_all('a')
                     id = ids[0]['href'] if ids else ""
 
-                    # 获取图片 - 适配两种不同的img标签结构
+                    # 獲取圖片 - 適配兩種不同的img標籤結構
                     pic = ""
-                    # 第一种方式：查找带有data-src属性的img标签
+                    # 第一種方式：查找帶有data-src屬性的img標籤
                     pics = vod.find('img', class_="lazyload")
                     if pics and pics.get('data-src'):
                         pic = pics['data-src']
-                    # 第二种方式：查找带有src属性的img标签
+                    # 第二種方式：查找帶有src屬性的img標籤
                     if not pic:
                         pics = vod.find('img', class_="thumb_img")
                         if pics and pics.get('src'):
                             pic = pics['src']
                     
-                    # 如果找到了图片但URL不完整，添加基础URL
+                    # 如果找到了圖片但URL不完整，添加基礎URL
                     if pic and 'http' not in pic:
                         pic = xurl + pic
 
@@ -266,7 +266,7 @@ class Spider(Spider):
             "vod_actor": yanuan,
             "vod_director": '',
             "vod_content": content,
-            "vod_play_from": '书生玩剣ⁱ·*₁＇',
+            "vod_play_from": '書生玩剣ⁱ·*₁＇',
             "vod_play_url": bofang
                      })
 
@@ -328,19 +328,19 @@ class Spider(Spider):
                     ids = vod.find_all('a')
                     id = ids[0]['href'] if ids else ""
 
-                    # 获取图片 - 适配两种不同的img标签结构
+                    # 獲取圖片 - 適配兩種不同的img標籤結構
                     pic = ""
-                    # 第一种方式：查找带有data-src属性的img标签
+                    # 第一種方式：查找帶有data-src屬性的img標籤
                     pics = vod.find('img', class_="lazyload")
                     if pics and pics.get('data-src'):
                         pic = pics['data-src']
-                    # 第二种方式：查找带有src属性的img标签
+                    # 第二種方式：查找帶有src屬性的img標籤
                     if not pic:
                         pics = vod.find('img', class_="thumb_img")
                         if pics and pics.get('src'):
                             pic = pics['src']
                     
-                    # 如果找到了图片但URL不完整，添加基础URL
+                    # 如果找到了圖片但URL不完整，添加基礎URL
                     if pic and 'http' not in pic:
                         pic = xurl + pic
 

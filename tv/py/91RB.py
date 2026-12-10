@@ -5,12 +5,12 @@ from base.spider import Spider as BaseSpider
 class Spider(BaseSpider):
     def __init__(self):
         super().__init__(); self.base = 'https://www.91rb.com'; self.headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8', 'Referer': self.base + '/'}
-    def getName(self): return '91热爆'
+    def getName(self): return '91熱爆'
     def init(self, extend=""): self.extend = extend or ''; return {'class': 'movie'}
     def isVideoFormat(self, url): return bool(re.search(r'\.(m3u8|mp4)(\?|$)', url))
     def manualVideoCheck(self): return False
     def destroy(self): pass
-    def homeContent(self, filter): return {'class': [{'type_name': '最新上传', 'type_id': 'latest-updates'}, {'type_name': '热门视频', 'type_id': 'most-popular'}, {'type_name': '收藏最多', 'type_id': 'most-favourited'}, {'type_name': '日本AV', 'type_id': 'tags/av2/'}, {'type_name': 'jav', 'type_id': 'tags/jav/'}, {'type_name': '韩国', 'type_id': 'tags/20c3f16d021b069ce3af1da50b15bd83/'}]}
+    def homeContent(self, filter): return {'class': [{'type_name': '最新上傳', 'type_id': 'latest-updates'}, {'type_name': '熱門視頻', 'type_id': 'most-popular'}, {'type_name': '收藏最多', 'type_id': 'most-favourited'}, {'type_name': '日本AV', 'type_id': 'tags/av2/'}, {'type_name': 'jav', 'type_id': 'tags/jav/'}, {'type_name': '韓國', 'type_id': 'tags/20c3f16d021b069ce3af1da50b15bd83/'}]}
     def homeVideoContent(self):
         try: return self._listPage(self._buildListUrl('latest-updates', '1'))
         except Exception as e: self.log(f'homeVideoContent error: {e}'); return {'list': []}
@@ -18,7 +18,7 @@ class Spider(BaseSpider):
         try: return self._listPage(self._buildListUrl(tid, pg), page=pg)
         except Exception as e: self.log(f'categoryContent error: {e}'); return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 48, 'total': 0}
     def detailContent(self, ids):
-        vid = self._ensure_id(ids[0]); detail_url = f"{self.base}/videos/{vid}/"; name = f'视频 {vid}'; pic = ''
+        vid = self._ensure_id(ids[0]); detail_url = f"{self.base}/videos/{vid}/"; name = f'視頻 {vid}'; pic = ''
         try:
             r = self.fetch(detail_url, headers=self.headers, timeout=10, allow_redirects=True)
             if r and hasattr(r, 'text'):
@@ -76,7 +76,7 @@ class Spider(BaseSpider):
                 if not pic: pic = self._parse_srcset_first(im.get('data-srcset') or im.get('srcset') or '')
                 pic = self._abs_url(pic)
             else: title = (a.text or '').strip(); pic = ''
-            title = title or f'视频 {vid}'
+            title = title or f'視頻 {vid}'
             if not pic or pic.startswith('data:'): pic = self._cover_fallback(vid)
             videos.append({'vod_id': vid, 'vod_name': title, 'vod_pic': pic, 'vod_remarks': ''})
         return {'list': videos, 'page': str(page), 'pagecount': 9999, 'limit': 48, 'total': 0}

@@ -55,25 +55,25 @@ class Spider(Spider):
                 if vod_pic:
                     if vod_pic.startswith('//'): vod_pic = 'https:' + vod_pic
                     elif not vod_pic.startswith('http'): vod_pic = urljoin(self.host, vod_pic)
-                vod_remarks = f"评分:{i('.movie-rating').text().strip()}" if i('.movie-rating').text().strip() else ""
+                vod_remarks = f"評分:{i('.movie-rating').text().strip()}" if i('.movie-rating').text().strip() else ""
                 if vod_url and not vod_url.startswith('http'): vod_url = self.host + vod_url
                 vlist.append({'vod_id': b64encode(vod_url.encode('utf-8')).decode('utf-8'), 'vod_name': vod_name, 'vod_pic': vod_pic, 'vod_remarks': vod_remarks, 'style': {'ratio': 1.78, 'type': 'rect'}})
             except Exception as e: pass
         return vlist
 
     def homeContent(self, filter):
-        classes = [{'type_name': n, 'type_id': i} for n, i in [('精选HD日本破解无码', 'vodshow/51'), ('精选HD欧美质量爽片', 'vodshow/52'), ('日本無碼', 'vodshow/50'), ('日本有碼', 'vodshow/20'), ('歐美风情', 'vodshow/25'), ('國產原創', 'vodshow/41'), ('水果短视频AV解说', 'vodshow/35'), ('色情雜燴(字幕不全)', 'vodshow/30'), ('三级电影', 'vodshow/53'), ('经典剧情四级电影', 'vodshow/47')]]
+        classes = [{'type_name': n, 'type_id': i} for n, i in [('精選HD日本破解無碼', 'vodshow/51'), ('精選HD歐美質量爽片', 'vodshow/52'), ('日本無碼', 'vodshow/50'), ('日本有碼', 'vodshow/20'), ('歐美風情', 'vodshow/25'), ('國產原創', 'vodshow/41'), ('水果短視頻AV解說', 'vodshow/35'), ('色情雜燴(字幕不全)', 'vodshow/30'), ('三級電影', 'vodshow/53'), ('經典劇情四級電影', 'vodshow/47')]]
         vlist = self.getlist(self.getpq('/label/new/')('.movie-list-item'))
         return {'class': classes, 'filters': self.getFilters(), 'list': vlist}
 
     def getFilters(self):
-        jp_class = [{"n": n, "v": v} for v, n in [("", "全部"), ("偶像系", "偶像系"), ("空姐 ", "空姐+"), ("教师", "教师"), ("女高中生", "女高中生"), ("女仆", "女仆"), ("兔女郎", "兔女郎"), ("護士", "護士"), ("乳液", "乳液"), ("潮吹", "潮吹"), ("按摩", "按摩"), ("美腿", "美腿"), ("微乳", "微乳"), ("美乳", "美乳"), ("少女", "少女"), ("痴女", "痴女"), ("荡妇", "荡妇"), ("熟女", "熟女"), ("捆绑", "捆绑"), ("中出", "中出"), ("颜射", "颜射"), ("调教", "调教"), ("母乳", "母乳"), ("肛交", "肛交"), ("另类", "另类"), ("剧情", "剧情"), ("綜藝", "綜藝"), ("情趣吊带", "情趣吊带"), ("连裤袜", "连裤袜"), ("白丝", "白丝"), ("絲襪 ", "絲襪+"), ("巨乳 ", "巨乳+"), ("苗条", "苗条"), ("多P", "多P"), ("肉食系 ", "肉食系+"), ("制服", "制服"), ("道具", "道具"), ("凌辱", "凌辱"), ("角色扮演", "角色扮演"), ("办公室", "办公室"), ("洗浴場 ", "洗浴場+"), ("校园", "校园"), ("電車 ", "電車+"), ("场景", "场景"), ("單體作品", "單體作品")]]
-        om_class = [{"n": n, "v": v} for v, n in [("", "全部"), ("巨乳", "巨乳"), ("美乳", "美乳"), ("美臀", "美臀"), ("美腿", "美腿"), ("金发", "金发"), ("黑发", "黑发"), ("红发", "红发"), (" blonde", " blonde"), (" brunette", " brunette"), (" redhead", " redhead"), ("少女", "少女"), ("熟女", "熟女"), ("学生", "学生"), ("教师", "教师"), ("护士", "护士"), ("秘书", "秘书"), ("模特", "模特"), ("明星", "明星"), ("素人", "素人"), ("黑人", "黑人"), ("拉丁", "拉丁"), ("亚洲", "亚洲"), ("白人", "白人"), ("混血", "混血"), ("中出", "中出"), ("口交", "口交"), ("肛交", "肛交"), ("群交", "群交"), ("女同", "女同"), ("SM", "SM"), ("角色扮演", "角色扮演"), ("制服", "制服"), ("户外", "户外"), ("车内", "车内"), ("办公室", "办公室"), ("学校", "学校"), ("医院", "医院"), ("酒店", "酒店"), ("家庭", "家庭"), ("派对", "派对")]]
-        sort_by = [{"n": "全部", "v": ""}, {"n": "时间", "v": "time"}, {"n": "人气", "v": "hits"}, {"n": "评分", "v": "score"}]
-        filters_map = {"class": {"name": "分类", "value": []}, "by": {"name": "排序", "value": sort_by}}
+        jp_class = [{"n": n, "v": v} for v, n in [("", "全部"), ("偶像系", "偶像系"), ("空姐 ", "空姐+"), ("教師", "教師"), ("女高中生", "女高中生"), ("女僕", "女僕"), ("兔女郎", "兔女郎"), ("護士", "護士"), ("乳液", "乳液"), ("潮吹", "潮吹"), ("按摩", "按摩"), ("美腿", "美腿"), ("微乳", "微乳"), ("美乳", "美乳"), ("少女", "少女"), ("癡女", "癡女"), ("蕩婦", "蕩婦"), ("熟女", "熟女"), ("捆綁", "捆綁"), ("中出", "中出"), ("顏射", "顏射"), ("調教", "調教"), ("母乳", "母乳"), ("肛交", "肛交"), ("另類", "另類"), ("劇情", "劇情"), ("綜藝", "綜藝"), ("情趣吊帶", "情趣吊帶"), ("連褲襪", "連褲襪"), ("白絲", "白絲"), ("絲襪 ", "絲襪+"), ("巨乳 ", "巨乳+"), ("苗條", "苗條"), ("多P", "多P"), ("肉食系 ", "肉食系+"), ("制服", "制服"), ("道具", "道具"), ("凌辱", "凌辱"), ("角色扮演", "角色扮演"), ("辦公室", "辦公室"), ("洗浴場 ", "洗浴場+"), ("校園", "校園"), ("電車 ", "電車+"), ("場景", "場景"), ("單體作品", "單體作品")]]
+        om_class = [{"n": n, "v": v} for v, n in [("", "全部"), ("巨乳", "巨乳"), ("美乳", "美乳"), ("美臀", "美臀"), ("美腿", "美腿"), ("金髮", "金髮"), ("黑髮", "黑髮"), ("紅髮", "紅髮"), (" blonde", " blonde"), (" brunette", " brunette"), (" redhead", " redhead"), ("少女", "少女"), ("熟女", "熟女"), ("學生", "學生"), ("教師", "教師"), ("護士", "護士"), ("秘書", "秘書"), ("模特", "模特"), ("明星", "明星"), ("素人", "素人"), ("黑人", "黑人"), ("拉丁", "拉丁"), ("亞洲", "亞洲"), ("白人", "白人"), ("混血", "混血"), ("中出", "中出"), ("口交", "口交"), ("肛交", "肛交"), ("羣交", "羣交"), ("女同", "女同"), ("SM", "SM"), ("角色扮演", "角色扮演"), ("制服", "制服"), ("戶外", "戶外"), ("車內", "車內"), ("辦公室", "辦公室"), ("學校", "學校"), ("醫院", "醫院"), ("酒店", "酒店"), ("家庭", "家庭"), ("派對", "派對")]]
+        sort_by = [{"n": "全部", "v": ""}, {"n": "時間", "v": "time"}, {"n": "人氣", "v": "hits"}, {"n": "評分", "v": "score"}]
+        filters_map = {"class": {"name": "分類", "value": []}, "by": {"name": "排序", "value": sort_by}}
         filters = {}
-        for tid in ["vodshow/51", "vodshow/50", "vodshow/20"]: filters[tid] = [{"key": "class", "name": "分类", "value": jp_class}, {"key": "by", "name": "排序", "value": sort_by}]
-        filters["vodshow/52"] = [{"key": "class", "name": "分类", "value": om_class}, {"key": "by", "name": "排序", "value": sort_by}]
+        for tid in ["vodshow/51", "vodshow/50", "vodshow/20"]: filters[tid] = [{"key": "class", "name": "分類", "value": jp_class}, {"key": "by", "name": "排序", "value": sort_by}]
+        filters["vodshow/52"] = [{"key": "class", "name": "分類", "value": om_class}, {"key": "by", "name": "排序", "value": sort_by}]
         return filters
 
     def categoryContent(self, tid, pg, filter, extend):

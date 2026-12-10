@@ -22,7 +22,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         classes = [
             {'type_name': '最新上市', 'type_id': 'latest_rank'},
-            {'type_name': '裏番', 'type_id': '裏番'},
+            {'type_name': '裡番', 'type_id': '裡番'},
             {'type_name': '泡麵番', 'type_id': '泡麵番'},
             {'type_name': 'Motion Anime', 'type_id': 'Motion Anime'},
             {'type_name': '3DCG', 'type_id': '3DCG'},
@@ -55,14 +55,14 @@ class Spider(Spider):
             rank_map = {'latest_rank': '最新上市', 'daily_rank': '本日排行', 'weekly_rank': '本週排行', 'monthly_rank': '本月排行'}
             url = f"{self.host}/search?sort={quote(rank_map.get(tid, '最新上市'))}&page={page}"
         else:
-            # 分类请求必须使用 genre 参数
+            # 分類請求必須使用 genre 參數
             url = f"{self.host}/search?genre={quote(tid)}&sort={quote(sort)}&page={page}"
 
         try:
             content = self.fetch(url, headers=self.headers).text
             vods = self.parse_vod_list(content)
             
-            # 提取总页数
+            # 提取總頁數
             pc_match = re.search(r'\/ (\d+)', content)
             pagecount = int(pc_match.group(1)) if pc_match else page + 1
             
@@ -74,13 +74,13 @@ class Spider(Spider):
         vods = []
         seen = set()
 
-        # 模式1：适配搜索结果/分类页卡片布局 (video-item-container)
+        # 模式1：適配搜索結果/分類頁卡片佈局 (video-item-container)
         p1 = re.compile(r'class="video-item-container".*?href="[^"]*v=(\d+)".*?src="([^"]+)".*?class="duration">(.*?)<.*?class="title">(.*?)<', re.S)
         
-        # 模式2：适配首页/行布局 (home-rows)
+        # 模式2：適配首頁/行佈局 (home-rows)
         p2 = re.compile(r'href="[^"]*watch\?v=(\d+)".*?src="([^"]+)".*?class="home-rows-videos-title"[^>]*>(.*?)</div>', re.S)
 
-        # 优先匹配卡片布局
+        # 優先匹配卡片佈局
         for vid, pic, dur, title in p1.findall(html):
             if vid not in seen:
                 seen.add(vid)
@@ -91,7 +91,7 @@ class Spider(Spider):
                     "vod_remarks": dur.strip()
                 })
 
-        # 补充匹配行布局
+        # 補充匹配行佈局
         if not vods:
             for vid, pic, title in p2.findall(html):
                 if vid not in seen:
@@ -112,7 +112,7 @@ class Spider(Spider):
             title = re.search(r'<meta property="og:title" content="(.*?)"', html).group(1)
             pic = re.search(r'<meta property="og:image" content="(.*?)"', html).group(1)
             
-            # 解析播放源并识别清晰度
+            # 解析播放源並識別清晰度
             sources = re.findall(r'<source[^>]+src="([^"]+)"', html)
             if not sources:
                 sources = re.findall(r'https?://[^\s"\'<>]+?\.mp4[^\s"\'<>]*', html)
@@ -124,14 +124,14 @@ class Spider(Spider):
                 if s_url in seen_urls: continue
                 seen_urls.add(s_url)
 
-                # 画质识别逻辑
+                # 畫質識別邏輯
                 if '1080' in s_url: tag = "1080P"
                 elif '720' in s_url: tag = "720P"
-                else: tag = "标清"
+                else: tag = "標清"
                 
                 play_parts.append(f"{tag}${s_url}")
 
-            # 画质由高到低排序
+            # 畫質由高到低排序
             play_parts.sort(key=lambda x: 0 if "1080" in x else (1 if "720" in x else 2))
 
             return {'list': [{
@@ -153,10 +153,10 @@ class Spider(Spider):
             return {'list': []}
 
     def playerContent(self, flag, id, vipFlags):
-        # 修复播放问题的关键：伪造 Referer
+        # 修復播放問題的關鍵：僞造 Referer
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-            'Referer': 'https://hanime1.me/', # 必须指向原站
+            'Referer': 'https://hanime1.me/', # 必須指向原站
             'Connection': 'keep-alive'
         }
         return {'parse': 0, 'url': id, 'header': headers}

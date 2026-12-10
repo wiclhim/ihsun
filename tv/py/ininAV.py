@@ -24,7 +24,7 @@ class Spider(Spider):
             {"type_name": "FC2素人", "type_id": "/fc2/new"},
             {"type_name": "歐美系列", "type_id": "/western/new"},
             {"type_name": "韓國直播", "type_id": "/korean/new"},
-            {"type_name": "裏番動漫", "type_id": "/hentai/new"}
+            {"type_name": "裡番動漫", "type_id": "/hentai/new"}
         ]
         return {'class': classes}
 

@@ -18,7 +18,7 @@ urllib3.disable_warnings()
 sys.path.append('..')
 from base.spider import Spider as BaseSpider
 
-# ===== 纯 Python AES-128 工具 =====
+# ===== 純 Python AES-128 工具 =====
 _sbox = bytes([
     0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
     0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
@@ -142,7 +142,7 @@ def _aes_cbc_decrypt(data, key, iv):
         return bytes(out[:-pad])
     return bytes(out)
 
-# ===== 全局代理服务 =====
+# ===== 全局代理服務 =====
 _proxy_port = 0
 _proxy_started = False
 _proxy_session = requests.Session()
@@ -187,7 +187,7 @@ def _start_proxy():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     _proxy_started = True
 
-# ===== Spider 类 =====
+# ===== Spider 類 =====
 class Spider(BaseSpider):
     session = requests.Session()
     host = 'https://hscka.cc'
@@ -196,21 +196,21 @@ class Spider(BaseSpider):
         super().__init__()
         self._categories_cache = None
         self._m3u_lock = threading.Lock()
-        self._debug = True  # 开启调试日志
+        self._debug = True  # 開啓調試日誌
         
-        # ===== 持久化存储配置 =====
+        # ===== 持久化存儲配置 =====
         self._data_dir = '/sdcard' if os.path.exists('/sdcard') else '.'
         self._saved_data_file = os.path.join(self._data_dir, '.hscka_saved.json')
-        # 加载已保存数据: {vid: {name, url, pic, cat, type, time}}
+        # 加載已保存數據: {vid: {name, url, pic, cat, type, time}}
         self._saved_videos = self._load_saved_data()
-        self._log(f'已加载历史记录: {len(self._saved_videos)} 条')
+        self._log(f'已加載歷史記錄: {len(self._saved_videos)} 條')
 
     def _log(self, msg):
         if self._debug:
             print(f'[hscka] {msg}')
 
     def _load_saved_data(self):
-        """从JSON文件加载已保存的视频记录"""
+        """從JSON文件加載已保存的視頻記錄"""
         if os.path.exists(self._saved_data_file):
             try:
                 with open(self._saved_data_file, 'r', encoding='utf-8') as f:
@@ -218,16 +218,16 @@ class Spider(BaseSpider):
                     if isinstance(data, dict):
                         return data
             except Exception as e:
-                self._log(f'加载历史数据失败: {e}')
+                self._log(f'加載歷史數據失敗: {e}')
         return {}
 
     def _save_data(self):
-        """保存视频记录到JSON文件"""
+        """保存視頻記錄到JSON文件"""
         try:
             with open(self._saved_data_file, 'w', encoding='utf-8') as f:
                 json.dump(self._saved_videos, f, ensure_ascii=False, indent=2)
         except Exception as e:
-            self._log(f'保存历史数据失败: {e}')
+            self._log(f'保存歷史數據失敗: {e}')
 
     def getName(self): return 'hscka'
     def isVideoFormat(self, url):
@@ -248,7 +248,7 @@ class Spider(BaseSpider):
             self._load_categories(text)
 
     def _get_headers(self, referer=None):
-        """获取完整的请求头，模拟真实浏览器"""
+        """獲取完整的請求頭，模擬真實瀏覽器"""
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
@@ -275,7 +275,7 @@ class Spider(BaseSpider):
         return f'http://127.0.0.1:{_proxy_port}/{quote(url, safe="")}'
 
     def _fetch(self, url, referer=None, retries=3):
-        """增强版请求，支持重试和随机延迟"""
+        """增強版請求，支持重試和隨機延遲"""
         for attempt in range(retries):
             try:
                 if referer is None:
@@ -288,15 +288,15 @@ class Spider(BaseSpider):
                 if r.status_code == 200:
                     return r.text
                 elif r.status_code in [403, 429, 503]:
-                    self._log(f'请求被拦截 [{r.status_code}]，第{attempt+1}次重试: {url}')
+                    self._log(f'請求被攔截 [{r.status_code}]，第{attempt+1}次重試: {url}')
                     continue
                 else:
-                    self._log(f'请求失败 [{r.status_code}]: {url}')
+                    self._log(f'請求失敗 [{r.status_code}]: {url}')
                     return ''
             except requests.exceptions.Timeout:
-                self._log(f'请求超时，第{attempt+1}次重试: {url}')
+                self._log(f'請求超時，第{attempt+1}次重試: {url}')
             except Exception as e:
-                self._log(f'请求异常 [{e}]，第{attempt+1}次重试: {url}')
+                self._log(f'請求異常 [{e}]，第{attempt+1}次重試: {url}')
         return ''
 
     @staticmethod
@@ -307,7 +307,7 @@ class Spider(BaseSpider):
         except:
             return encoded_str
 
-    # ----- 分类加载 -----
+    # ----- 分類加載 -----
     def _load_categories(self, text):
         if not text:
             return []
@@ -358,7 +358,7 @@ class Spider(BaseSpider):
             if href.startswith('magnet:'):
                 items.append({
                     'vod_id': href,
-                    'vod_name': title or '磁力资源',
+                    'vod_name': title or '磁力資源',
                     'vod_pic': self._proxy_url(pic),
                     'vod_remarks': '磁力',
                 })
@@ -387,7 +387,7 @@ class Spider(BaseSpider):
             return []
         return self._parse_list(html)
 
-    # ----- 首页 -----
+    # ----- 首頁 -----
     def homeContent(self, filter):
         try:
             text = self._fetch(self.host)
@@ -400,7 +400,7 @@ class Spider(BaseSpider):
             return {
                 'class': cats,
                 'filters': {},
-                'type': '影视',
+                'type': '影視',
                 'list': items,
                 'page': 1,
                 'pagecount': 1,
@@ -408,9 +408,9 @@ class Spider(BaseSpider):
                 'total': len(items)
             }
         except Exception as e:
-            self._log(f'homeContent 异常: {e}')
+            self._log(f'homeContent 異常: {e}')
             return {
-                'class': [], 'filters': {}, 'type': '影视',
+                'class': [], 'filters': {}, 'type': '影視',
                 'list': [], 'page': 1, 'pagecount': 1, 'limit': 0, 'total': 0
             }
 
@@ -419,7 +419,7 @@ class Spider(BaseSpider):
             return {'list': self._get_list(self._categories_cache[0]['type_id'], 1)}
         return {'list': []}
 
-    # ----- 分类内容 -----
+    # ----- 分類內容 -----
     def categoryContent(self, tid, pg, filter, extend):
         try:
             page = int(pg) if pg else 1
@@ -433,7 +433,7 @@ class Spider(BaseSpider):
                         total_page = max(int(p) for p in pages)
 
             cat_name = self._get_category_name(tid)
-            # 后台导出到M3U和TXT（持久化去重）
+            # 後臺導出到M3U和TXT（持久化去重）
             threading.Thread(target=self._export_page_to_files, args=(items, cat_name), daemon=True).start()
 
             return {
@@ -441,22 +441,22 @@ class Spider(BaseSpider):
                 'limit': len(items), 'total': total_page * len(items)
             }
         except Exception as e:
-            self._log(f'categoryContent 异常: {e}')
+            self._log(f'categoryContent 異常: {e}')
             return {
                 'list': [], 'page': int(pg) if pg else 1,
                 'pagecount': 1, 'limit': 0, 'total': 0
             }
 
-    # ===== 文件导出（M3U + 磁力TXT，持久化去重） =====
+    # ===== 文件導出（M3U + 磁力TXT，持久化去重） =====
     def _export_page_to_files(self, items, cat_name):
-        """导出当前页视频到M3U和TXT，支持跨会话去重和替换"""
+        """導出當前頁視頻到M3U和TXT，支持跨會話去重和替換"""
         if not items:
             return
         
         safe_name = re.sub(r'[\\/:*?"<>|]', '_', cat_name)
         updated = False
         
-        # 遍历当前页item，更新持久化数据
+        # 遍歷當前頁item，更新持久化數據
         for item in items:
             vid = item['vod_id']
             play_url = self._resolve_play_url(item)
@@ -466,11 +466,11 @@ class Spider(BaseSpider):
             is_magnet = vid.startswith('magnet:')
             existing = self._saved_videos.get(vid)
             
-            # 如果已存在且URL完全相同 -> 忽略（跳过）
+            # 如果已存在且URL完全相同 -> 忽略（跳過）
             if existing and existing.get('url') == play_url:
                 continue
             
-            # 否则：新增或替换（更新）
+            # 否則：新增或替換（更新）
             self._saved_videos[vid] = {
                 'name': item['vod_name'],
                 'url': play_url,
@@ -480,18 +480,18 @@ class Spider(BaseSpider):
                 'time': datetime.now().isoformat()
             }
             updated = True
-            action = '新增' if not existing else '替换'
-            self._log(f'{action}记录: {item["vod_name"][:30]}... ({vid[:20]}...)')
+            action = '新增' if not existing else '替換'
+            self._log(f'{action}記錄: {item["vod_name"][:30]}... ({vid[:20]}...)')
         
         if not updated:
-            self._log(f'分类[{cat_name}]无新数据，跳过写入')
+            self._log(f'分類[{cat_name}]無新數據，跳過寫入')
             return
         
         # 保存JSON索引
         self._save_data()
         
         with self._m3u_lock:
-            # ---- 重写该分类的M3U文件（只含非磁力视频）----
+            # ---- 重寫該分類的M3U文件（只含非磁力視頻）----
             m3u_file = os.path.join(self._data_dir, f'{safe_name}.m3u')
             with open(m3u_file, 'w', encoding='utf-8') as f:
                 f.write('#EXTM3U\n')
@@ -501,15 +501,15 @@ class Spider(BaseSpider):
                         f.write(f'#EXTINF:-1 tvg-logo="{data["pic"]}" group-title="{cat_name}",{data["name"]}\n')
                         f.write(f'{data["url"]}\n')
                         count += 1
-                self._log(f'已重写M3U: {m3u_file} ({count}条)')
+                self._log(f'已重寫M3U: {m3u_file} ({count}條)')
             
-            # ---- 重写磁力链接TXT文件（汇总所有分类的磁力）----
-            txt_file = os.path.join(self._data_dir, '磁力链接.txt')
+            # ---- 重寫磁力鏈接TXT文件（彙總所有分類的磁力）----
+            txt_file = os.path.join(self._data_dir, '磁力鏈接.txt')
             with open(txt_file, 'w', encoding='utf-8') as f:
                 f.write('# ==========================================\n')
-                f.write('# 磁力链接汇总文件\n')
-                f.write(f'# 生成时间: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}\n')
-                f.write('# 提示: 请使用支持云播放/离线下载的播放器或迅雷打开\n')
+                f.write('# 磁力鏈接彙總文件\n')
+                f.write(f'# 生成時間: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}\n')
+                f.write('# 提示: 請使用支持雲播放/離線下載的播放器或迅雷打開\n')
                 f.write('# ==========================================\n\n')
                 
                 mag_count = 0
@@ -517,10 +517,10 @@ class Spider(BaseSpider):
                     if data.get('type') == 'magnet':
                         f.write(f'【{data["name"]}】\n')
                         f.write(f'{data["url"]}\n')
-                        f.write(f'# 分类: {data.get("cat", "未知")} | 保存时间: {data.get("time", "未知")}\n')
+                        f.write(f'# 分類: {data.get("cat", "未知")} | 保存時間: {data.get("time", "未知")}\n')
                         f.write('-' * 50 + '\n')
                         mag_count += 1
-                self._log(f'已重写磁力TXT: {txt_file} ({mag_count}条)')
+                self._log(f'已重寫磁力TXT: {txt_file} ({mag_count}條)')
 
     def _resolve_play_url(self, item):
         vid = item['vod_id']
@@ -534,7 +534,7 @@ class Spider(BaseSpider):
             return first_line.split('$', 1)[1]
         return first_line
 
-    # ----- 详情 (核心修复：移除'在线播放'，统一用'备用播放') -----
+    # ----- 詳情 (核心修復：移除'在線播放'，統一用'備用播放') -----
     def _fetch_detail(self, vid):
         if vid.startswith('magnet:'):
             return {'vod_play_url': f'磁力${vid}'}
@@ -548,19 +548,19 @@ class Spider(BaseSpider):
         ]
         
         for url in url_patterns:
-            self._log(f'尝试获取详情: {url}')
+            self._log(f'嘗試獲取詳情: {url}')
             html = self._fetch(url, referer=self.host)
             if html and ('video' in html or 'play' in html or 'magnet' in html or 'm3u8' in html or 'mp4' in html):
                 result = self._parse_detail(html, vid, url)
                 if result and result.get('vod_play_url'):
-                    self._log(f'成功解析详情: {vid}')
+                    self._log(f'成功解析詳情: {vid}')
                     return result
         
-        self._log(f'无法获取详情: {vid}')
+        self._log(f'無法獲取詳情: {vid}')
         return None
 
     def _parse_detail(self, html, vid, base_url):
-        """增强版详情解析：移除'在线播放'，统一为'备用播放'，增强各类链接提取"""
+        """增強版詳情解析：移除'在線播放'，統一爲'備用播放'，增強各類鏈接提取"""
         title = ''
         m = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.S)
         if m:
@@ -584,10 +584,10 @@ class Spider(BaseSpider):
                 cover = m.group(1)
 
         play_urls = []
-        seen_urls = set()  # 用于去重
+        seen_urls = set()  # 用於去重
         
         def _add_url(label, url):
-            """辅助函数：添加播放链接，自动去重"""
+            """輔助函數：添加播放鏈接，自動去重"""
             if url in seen_urls:
                 return False
             seen_urls.add(url)
@@ -595,32 +595,32 @@ class Spider(BaseSpider):
             self._log(f'解析到[{label}]: {url[:80]}...')
             return True
 
-        # 1. 磁力链接
+        # 1. 磁力鏈接
         for mag in set(re.findall(r'magnet:\?xt=urn:btih:[A-Za-z0-9]+[^\s"\'<>]*', html)):
             _add_url('磁力', mag)
 
-        # 3. 备用播放：相对路径的 play.php
+        # 3. 備用播放：相對路徑的 play.php
         for link in set(re.findall(r'href=["\']?(/[^"\'<>\s]*play\.php[^"\'<>\s]*)', html)):
             full_link = urljoin(base_url, link)
-            _add_url('备用播放', full_link)
+            _add_url('備用播放', full_link)
 
-        # 4. 备用播放：引号中的 play.php（更宽松的匹配）
+        # 4. 備用播放：引號中的 play.php（更寬鬆的匹配）
         for link in set(re.findall(r'["\']([^"\']*play\.php[^"\']*)["\']', html)):
             if link.startswith('http'):
-                _add_url('备用播放', link)
+                _add_url('備用播放', link)
 
-        # 5. iframe（支持单双引号、data-src）
+        # 5. iframe（支持單雙引號、data-src）
         iframe_pattern = r'<iframe[^>]+(?:src|data-src)=["\']([^"\']+)["\']'
         for src in set(re.findall(iframe_pattern, html)):
             if any(k in src for k in ['play.php', 'm3u8', 'mp4', 'embed', 'player']):
                 full_src = src if src.startswith('http') else urljoin(base_url, src)
-                _add_url('外链', full_src)
+                _add_url('外鏈', full_src)
 
-        # 6. 媒体直链（支持带参数）
+        # 6. 媒體直鏈（支持帶參數）
         for media in set(re.findall(r'https?://[^\s"\'<>]+\.(?:m3u8|mp4|flv|mkv|ts)(?:\?[^\s"\'<>]*)?', html)):
-            _add_url('直链', media)
+            _add_url('直鏈', media)
 
-        # 7. 从 script 标签中提取 JSON/变量中的播放链接
+        # 7. 從 script 標籤中提取 JSON/變量中的播放鏈接
         script_tags = re.findall(r'<script[^>]*>(.*?)</script>', html, re.S)
         for script in script_tags:
             # 提取 JSON 中的 url/src/playUrl/videoUrl 字段
@@ -629,16 +629,16 @@ class Spider(BaseSpider):
                     full_match = match if match.startswith('http') else urljoin(base_url, match)
                     _add_url('JS解析', full_match)
             
-            # 提取 base64 编码的链接
+            # 提取 base64 編碼的鏈接
             for b64 in re.findall(r'["\']([A-Za-z0-9+/]{20,}={0,2})["\']', script):
                 try:
                     decoded = base64.b64decode(b64).decode('utf-8')
                     if decoded.startswith('http') and any(ext in decoded for ext in ['.m3u8', '.mp4', 'play.php', '.flv']):
-                        _add_url('Base64解码', decoded)
+                        _add_url('Base64解碼', decoded)
                 except:
                     pass
             
-            # 提取 AES 加密的数据
+            # 提取 AES 加密的數據
             aes_pattern = r'["\']([A-Za-z0-9+/]{50,}={0,2})["\']'
             for aes_b64 in re.findall(aes_pattern, script):
                 try:
@@ -653,44 +653,44 @@ class Spider(BaseSpider):
                                 decrypted = _aes_cbc_decrypt(raw, key, iv)
                                 dec_str = decrypted.decode('utf-8')
                                 if dec_str.startswith('http') and any(ext in dec_str for ext in ['.m3u8', '.mp4', 'play.php']):
-                                    _add_url('AES解码', dec_str)
+                                    _add_url('AES解碼', dec_str)
                                     break
                             except:
                                 continue
                 except:
                     pass
 
-        # 8. 从 video/source 标签提取
+        # 8. 從 video/source 標籤提取
         for media in set(re.findall(r'<(?:video|source)[^>]+src=["\']([^"\']+)["\']', html)):
             if any(ext in media for ext in ['.m3u8', '.mp4', '.flv', '.ts']):
                 full_media = media if media.startswith('http') else urljoin(base_url, media)
                 _add_url('HTML5', full_media)
 
-        # 9. 从 a 标签的 data-url / data-src / data-link 提取
+        # 9. 從 a 標籤的 data-url / data-src / data-link 提取
         for media in set(re.findall(r'<a[^>]+(?:data-url|data-src|data-link)=["\']([^"\']+)["\']', html)):
             if any(ext in media for ext in ['.m3u8', '.mp4', 'play.php', 'magnet:']):
                 full_media = media if media.startswith('http') else urljoin(base_url, media)
-                _add_url('数据属性', full_media)
+                _add_url('數據屬性', full_media)
 
-        # 10. 从 onclick 属性提取
+        # 10. 從 onclick 屬性提取
         for onclick in set(re.findall(r'onclick=["\'][^"\']*(https?://[^"\'<>]+)["\']', html)):
             if any(ext in onclick for ext in ['.m3u8', '.mp4', 'play.php']):
-                _add_url('点击播放', onclick)
+                _add_url('點擊播放', onclick)
 
         if not play_urls:
-            self._log(f'未找到任何播放链接: {vid}')
+            self._log(f'未找到任何播放鏈接: {vid}')
             return None
 
-        self._log(f'共解析到 {len(play_urls)} 个播放源')
+        self._log(f'共解析到 {len(play_urls)} 個播放源')
         
-        # 构建 TVBox 标准格式的播放数据
+        # 構建 TVBox 標準格式的播放數據
         sources = []
         urls = []
         for i, pu in enumerate(play_urls):
             if '$' in pu:
                 source_name, url = pu.split('$', 1)
             else:
-                source_name = f'线路{i+1}'
+                source_name = f'線路{i+1}'
                 url = pu
             sources.append(source_name)
             urls.append(f'{source_name}${url}')
@@ -711,20 +711,20 @@ class Spider(BaseSpider):
                 return {
                     'list': [{
                         'vod_id': vid,
-                        'vod_name': '磁力资源',
+                        'vod_name': '磁力資源',
                         'vod_pic': '',
                         'vod_play_from': '磁力',
                         'vod_play_url': f'磁力${vid}',
-                        'vod_content': '磁力链接（建议配合云播放/离线下载使用）',
+                        'vod_content': '磁力鏈接（建議配合雲播放/離線下載使用）',
                     }]
                 }
             detail = self._fetch_detail(vid)
             if not detail:
-                self._log(f'detailContent 获取详情失败: {vid}')
+                self._log(f'detailContent 獲取詳情失敗: {vid}')
                 return {'list': []}
             return {'list': [detail]}
         except Exception as e:
-            self._log(f'detailContent 异常: {e}')
+            self._log(f'detailContent 異常: {e}')
             return {'list': []}
 
     # ----- 播放 -----
@@ -733,7 +733,7 @@ class Spider(BaseSpider):
             if id.startswith('magnet:'):
                 return {'parse': 0, 'url': id, 'header': {}}
 
-            # 外部播放链接，直接返回让播放器请求
+            # 外部播放鏈接，直接返回讓播放器請求
             if 'play.php' in id or 'm3u8' in id or 'mp4' in id or 'flv' in id or 'ts' in id:
                 return {
                     'parse': 0,
@@ -754,14 +754,14 @@ class Spider(BaseSpider):
                 }
             }
         except Exception as e:
-            self._log(f'playerContent 异常: {e}')
+            self._log(f'playerContent 異常: {e}')
             return {'parse': 0, 'url': '', 'header': {}}
 
     # ----- 搜索 -----
     def searchContent(self, key, quick, pg='1'):
         try:
             page = int(pg) if pg else 1
-            # 视频搜索
+            # 視頻搜索
             url = f'{self.host}/search.php?content={quote(key)}&type=1&page={page}'
             html = self._fetch(url, referer=self.host)
             items = self._parse_list(html) if html else []
@@ -775,5 +775,5 @@ class Spider(BaseSpider):
                 'limit': len(items), 'total': page * len(items)
             }
         except Exception as e:
-            self._log(f'searchContent 异常: {e}')
+            self._log(f'searchContent 異常: {e}')
             return {'list': [], 'page': int(pg) if pg else 1, 'pagecount': 1, 'limit': 0, 'total': 0}

@@ -1,4 +1,4 @@
-#发布页https://mm18vd.com/
+#發佈頁https://mm18vd.com/
 # -*- coding: utf-8 -*-
 import sys
 import re
@@ -12,7 +12,7 @@ urllib3.disable_warnings()
 sys.path.append('..')
 from base.spider import Spider
 
-# ===== 纯 Python AES-128 工具 =====
+# ===== 純 Python AES-128 工具 =====
 _sbox = bytes([
     0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
     0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
@@ -145,7 +145,7 @@ def _aes_cbc_decrypt(data, key, iv):
     return bytes(out)
 
 
-# ===== 内容类型判断 =====
+# ===== 內容類型判斷 =====
 def _is_novel(tid_or_vid):
     if not tid_or_vid: return False
     return tid_or_vid.startswith('novel')
@@ -188,7 +188,7 @@ class Spider(Spider):
             pass
 
     def _img_url(self, url):
-        # 原图地址可直接直连（两种图床域名实测均 HTTP 200），无需本地代理。
+        # 原圖地址可直接直連（兩種圖牀域名實測均 HTTP 200），無需本地代理。
         if not url: return ''
         return url
 
@@ -198,7 +198,7 @@ class Spider(Spider):
             r.encoding = 'utf-8'
             if r.status_code == 200:
                 text = r.text
-                # 年龄验证页检测：自动绕过
+                # 年齡驗證頁檢測：自動繞過
                 if len(text) < 3000 and ('同意(enter)' in text or 'IamOverEighteenYearsOld' in text):
                     self.session.get(
                         f'{self.host}/zh/chinese_IamOverEighteenYearsOld/19/index.html',
@@ -215,7 +215,7 @@ class Spider(Spider):
 
     # ===== 列表解析 =====
     def _parse_text_posts(self, text):
-        """小说列表（无图）"""
+        """小說列表（無圖）"""
         items = []
         for m in re.finditer(r"<div class='post'>\s*<div class='con'>\s*<h3[^>]*><a[^>]*href=\"([^\"]+)\"[^>]*>([^<]+)</a></h3>", text):
             href, title = m.groups()
@@ -231,7 +231,7 @@ class Spider(Spider):
         return items
 
     def _parse_posts(self, text, tid=''):
-        """根据分类解析列表：小说单独处理，其他统一按带图 post 处理"""
+        """根據分類解析列表：小說單獨處理，其他統一按帶圖 post 處理"""
         if _is_novel(tid):
             return self._parse_text_posts(text)
 
@@ -257,7 +257,7 @@ class Spider(Spider):
         if tid.startswith('search_'):
             kw = tid[7:]
             return f'{self.host}/zh/chinese_search/all/{kw}/{page}.html'
-        # TVBox 可能截断 type_id，自动补全
+        # TVBox 可能截斷 type_id，自動補全
         if tid.endswith('_random'):
             tid = tid + '/all'
         elif '/' not in tid:
@@ -270,28 +270,28 @@ class Spider(Spider):
     def homeContent(self, filter):
         classes = [
                 {'type_id': 'chinese_random/all', 'type_name': '中文字幕'},
-                {'type_id': 'censored_random/all', 'type_name': '有码'},
-                {'type_id': 'uncensored_random/all', 'type_name': '无码'},
-                {'type_id': 'reducing-mosaic_random/all', 'type_name': '无码破解'},
+                {'type_id': 'censored_random/all', 'type_name': '有碼'},
+                {'type_id': 'uncensored_random/all', 'type_name': '無碼'},
+                {'type_id': 'reducing-mosaic_random/all', 'type_name': '無碼破解'},
                 {'type_id': 'amateurjav_random/all', 'type_name': '素人'},                
-                {'type_id': 'animation_random/all', 'type_name': 'H动画'},
-                {'type_id': 'dt_random/all', 'type_name': '国产自拍'},
-                {'type_id': '18H_random/all', 'type_name': '18H漫画'},
-                {'type_id': 'cg_random/all', 'type_name': '写真图集'},
-                {'type_id': 'cwp_random/all', 'type_name': '国产写真'},
-                {'type_id': 'novel_random/all', 'type_name': '小说'},
+                {'type_id': 'animation_random/all', 'type_name': 'H動畫'},
+                {'type_id': 'dt_random/all', 'type_name': '國產自拍'},
+                {'type_id': '18H_random/all', 'type_name': '18H漫畫'},
+                {'type_id': 'cg_random/all', 'type_name': '寫真圖集'},
+                {'type_id': 'cwp_random/all', 'type_name': '國產寫真'},
+                {'type_id': 'novel_random/all', 'type_name': '小說'},
             ]
         
         filter = self._build_filters()
-        return {'class': classes, 'filters': filter, 'type': '影视'}
+        return {'class': classes, 'filters': filter, 'type': '影視'}
 
     def _build_filters(self):
-        """构造 TVBox filter 格式（网站左侧导航真实子分类）"""
+        """構造 TVBox filter 格式（網站左側導航真實子分類）"""
         filters = {}
         chinese_opts = [
             {'n': '全部', 'v': ''},
-            {'n': '随机', 'v': 'chinese_randomall/all'},
-            {'n': '类别清单', 'v': 'chinese_categorylist/list'},
+            {'n': '隨機', 'v': 'chinese_randomall/all'},
+            {'n': '類別清單', 'v': 'chinese_categorylist/list'},
         ]
         filters['chinese_random/all'] = [{'key': 'sub', 'name': '中文字幕', 'value': chinese_opts}]
         uncensored_opts: list[dict[str, str]] = [
@@ -309,21 +309,21 @@ class Spider(Spider):
             {'n': 'エッチな0930', 'v': 'uncensored_makersr/39/エッチな0930'},
             {'n': 'トリプルエックス(XXX-AV)', 'v': 'uncensored_makersr/126/トリプルエックス (XXX-AV)'},
         ]
-        filters['uncensored_random/all'] = [{'key': 'sub', 'name': '厂商', 'value': uncensored_opts}]
+        filters['uncensored_random/all'] = [{'key': 'sub', 'name': '廠商', 'value': uncensored_opts}]
         
         animation_opts = [
             {'n': '全部', 'v': ''},
-            {'n': 'H有码动画', 'v': 'CensoredAnimation_random/all'},
-            {'n': 'H无码动画', 'v': 'UncensoredAnimation_random/all'},
-            {'n': 'H_3D动画', 'v': 'tdAnimation_random/all'},   
+            {'n': 'H有碼動畫', 'v': 'CensoredAnimation_random/all'},
+            {'n': 'H無碼動畫', 'v': 'UncensoredAnimation_random/all'},
+            {'n': 'H_3D動畫', 'v': 'tdAnimation_random/all'},   
         ]
-        filters['animation_random/all'] = [{'key': 'sub', 'name': '动漫', 'value': animation_opts}]
+        filters['animation_random/all'] = [{'key': 'sub', 'name': '動漫', 'value': animation_opts}]
 
         comic_opts = [
             {'n': '全部', 'v': ''},
             {'n': '短篇同人', 'v': 'doujin_random/all'},
         ]
-        filters['18H_random/all'] = [{'key': 'sub', 'name': '漫画', 'value': comic_opts}]
+        filters['18H_random/all'] = [{'key': 'sub', 'name': '漫畫', 'value': comic_opts}]
 
         cg_opts = [
             {'n': '全部', 'v': ''},
@@ -356,7 +356,7 @@ class Spider(Spider):
             {'n': '經驗故事', 'v': 'novel_search/all/經驗故事'},
             {'n': '暴力虐待', 'v': 'novel_search/all/暴力虐待'},
             {'n': '不倫戀情', 'v': 'novel_search/all/不倫戀情'},
-            {'n': '群體換伴', 'v': 'novel_search/all/群體換伴'},
+            {'n': '羣體換伴', 'v': 'novel_search/all/羣體換伴'},
             {'n': '人妻熟女', 'v': 'novel_search/all/人妻熟女'},
             {'n': '科學幻想', 'v': 'novel_search/all/科學幻想'},
             {'n': '其他故事', 'v': 'novel_search/all/其他故事'},
@@ -364,7 +364,7 @@ class Spider(Spider):
             {'n': '動漫修改', 'v': 'novel_search/all/動漫修改'},
             {'n': '長篇連載', 'v': 'novel_search/all/長篇連載'},
         ]
-        filters['novel_random/all'] = [{'key': 'sub', 'name': '主题', 'value': novel_opts}]
+        filters['novel_random/all'] = [{'key': 'sub', 'name': '主題', 'value': novel_opts}]
         return filters           
 
     def homeVideoContent(self):
@@ -387,13 +387,13 @@ class Spider(Spider):
         if not extend:
             extend = {}
         page = int(pg) if pg else 1
-        # ===== 类别清单（中文字幕的子分类）: 文件夹形式（仿 18av） =====
+        # ===== 類別清單（中文字幕的子分類）: 文件夾形式（仿 18av） =====
         if extend.get('sub') == 'chinese_categorylist/list':
             return self._category_folder(page)
         if '@' in str(tid):
             return self._folder_detail(tid, page)
         url = self._build_cat_url(tid, page, extend)
-        # 子分类筛选时按子分类内容类型解析
+        # 子分類篩選時按子分類內容類型解析
         parse_tid = tid
         if parse_tid.endswith('_random'):
             parse_tid = parse_tid + '/all'
@@ -410,9 +410,9 @@ class Spider(Spider):
         return {'list': items, 'page': page, 'pagecount': page + 1,
                 'limit': len(items), 'total': page * len(items) + 1}
 
-    # ===== 类别清单（文件夹形式，仿 18av） =====
+    # ===== 類別清單（文件夾形式，仿 18av） =====
     def _category_folder(self, pg):
-        """类别清单: 抓取子分类索引页，以 folder 形式返回，点文件夹进入视频列表"""
+        """類別清單: 抓取子分類索引頁，以 folder 形式返回，點文件夾進入視頻列表"""
         html = self._fetch(f'{self.host}/zh/chinese_categorylist/list/index.html')
         lst = []
         for m in re.finditer(
@@ -427,13 +427,13 @@ class Spider(Spider):
                 'vod_name': category_name,
                 'vod_pic': 'https://www.qpic.ws/images/2025/07/11/fBgwto.jpg', 
                 'vod_tag': 'folder',
-                'vod_remarks': '分类',
+                'vod_remarks': '分類',
             })
         return {'list': lst, 'page': 1, 'pagecount': 1,
                 'limit': len(lst), 'total': len(lst)}
 
     def _folder_detail(self, tid, pg):
-        """@ 文件夹: 去掉 @, 把子分类链接当作真实 URL 拉取视频列表（支持翻页）"""
+        """@ 文件夾: 去掉 @, 把子分類鏈接當作真實 URL 拉取視頻列表（支持翻頁）"""
         tid = str(tid).replace('@', '')
         url = self.host.rstrip('/') + tid
         if re.search(r'/\d+\.html$', url):
@@ -463,7 +463,7 @@ class Spider(Spider):
             return self._video_detail(vid, ctype, num, slug)
 
     def _video_detail(self, vid, ctype, num, slug):
-        """视频详情（有播放器解密）"""
+        """視頻詳情（有播放器解密）"""
         url = f'{self.host}/zh/{ctype}_content/{num}/{slug}.html'
         text = self._fetch(url)
         if not text: return {'list': []}
@@ -526,7 +526,7 @@ class Spider(Spider):
         return {'list': [vod]}
 
     def _novel_detail(self, vid, ctype, num, slug):
-        """小说详情"""
+        """小說詳情"""
         url = f'{self.host}/zh/{ctype}_content/{num}/{slug}.html'
         text = self._fetch(url)
         if not text: return {'list': []}
@@ -554,7 +554,7 @@ class Spider(Spider):
             content = content[:3000] + '...'
 
         novel_json = json.dumps({'title': title, 'content': content}, ensure_ascii=False)
-        play_url = f'阅读$novel://{novel_json}'
+        play_url = f'閱讀$novel://{novel_json}'
 
         vod = {
             'vod_id': vid,
@@ -562,15 +562,15 @@ class Spider(Spider):
             'vod_pic': '',
             'vod_content': '',
             'vod_remarks': '',
-            'vod_play_from': '小说',
+            'vod_play_from': '小說',
             'vod_play_url': play_url,
             'vod_tag': 'text',
-            'vod_player': '书',
+            'vod_player': '書',
         }
         return {'list': [vod]}
 
     def _image_detail(self, vid, ctype, num, slug):
-        """图片详情（写真/漫画）"""
+        """圖片詳情（寫真/漫畫）"""
         url = f'{self.host}/zh/{ctype}_content/{num}/{slug}.html'
         text = self._fetch(url)
         if not text: return {'list': []}
@@ -583,7 +583,7 @@ class Spider(Spider):
         m = re.search(r'"thumbnailUrl"\s*:\s*"([^"]+)"', text)
         if m: cover = m.group(1)
 
-        # 提取详情页所有大图（第一页已包含全部）
+        # 提取詳情頁所有大圖（第一頁已包含全部）
         all_imgs = re.findall(r"src=['\"]([^'\"]*eemmhh02\.com/[^'\"]+\.(?:jpg|png|webp))['\"]", text, re.I)
         big_imgs = []
         seen = set()
@@ -603,12 +603,12 @@ class Spider(Spider):
             'vod_id': vid,
             'vod_name': title,
             'vod_pic': self._img_url(cover),
-            'vod_content': f'共 {len(big_imgs)} 张图片',
+            'vod_content': f'共 {len(big_imgs)} 張圖片',
             'vod_remarks': str(len(big_imgs)) + 'P',
-            'vod_play_from': '图片',
+            'vod_play_from': '圖片',
             'vod_play_url': play_url,
             'vod_tag': 'image',
-            'vod_player': '画',
+            'vod_player': '畫',
         }
         return {'list': [vod]}
 
@@ -640,13 +640,13 @@ class Spider(Spider):
             return {'parse': 0, 'url': '', 'header': {}, 'position': '0'}
 
     def _playerContent_inner(self, flag, id, vipFlags=None):
-        # 小说
+        # 小說
         if id.startswith('novel://'):
-            return {'parse': 0, 'url': id, 'header': '', 'vod_player': '书'}
-        # 图片
+            return {'parse': 0, 'url': id, 'header': '', 'vod_player': '書'}
+        # 圖片
         if id.startswith('pics://'):
             return {'parse': 0, 'playUrl': '', 'url': id, 'header': self.headers}
-        # 视频播放
+        # 視頻播放
         num, slug, pid, res = id.split('|', 3)
         url = f'{self.host}/js/player/play.php?numresolution={res}&lo=on&id={pid}'
         text = self._fetch(url)

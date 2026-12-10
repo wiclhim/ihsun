@@ -53,8 +53,8 @@ class Spider(BaseSpider):
         html = self._get(url)
         name = self._clean(self._match(html, r'<h1[^>]*class=["\']article-title["\'][^>]*>(.*?)</h1>') or self._match(html, r'<title>(.*?)</title>').split("-")[0])
         pic = self._match(html, r'shareimage\s*:\s*["\']([^"\']+)') or self._match(html, r'<img[^>]+data-src=["\']([^"\']+)') or self._match(html, r'<img[^>]+src=["\']([^"\']+)')
-        cate = self._clean(self._match(html, r'分类：\s*<a[^>]*>(.*?)</a>'))
-        remarks = self._clean(self._match(html, r'观看\((.*?)\)'))
+        cate = self._clean(self._match(html, r'分類：\s*<a[^>]*>(.*?)</a>'))
+        remarks = self._clean(self._match(html, r'觀看\((.*?)\)'))
         tag_block = self._match(html, r'<div[^>]+class=["\']article-tags["\'][^>]*>(.*?)</div>')
         tags = ",".join([self._clean(x) for x in re.findall(r'<a[^>]*>(.*?)</a>', tag_block, re.S)])
         iframe = self._match(html, r'<iframe[^>]+src=["\']?([^"\'\s>]+)')
@@ -107,7 +107,7 @@ class Spider(BaseSpider):
             href = self._match(item, r'<a[^>]+href=["\']([^"\']+\.html)["\']')
             name = self._clean(self._match(item, r'<h2[^>]*>.*?<a[^>]*>(.*?)</a>') or self._match(item, r'<a[^>]*>(?:<span.*?</span>)?\s*(.*?)</a>'))
             pic = self._match(item, r'<img[^>]+data-src=["\']([^"\']+)') or self._match(item, r'<img[^>]+src=["\']([^"\']+)')
-            remarks = self._clean(self._match(item, r'<time[^>]*>(.*?)</time>') or self._match(item, r'观看\((.*?)\)'))
+            remarks = self._clean(self._match(item, r'<time[^>]*>(.*?)</time>') or self._match(item, r'觀看\((.*?)\)'))
             if href and name:
                 data.append({"vod_id": urllib.parse.urljoin(self.BASE_URL, href), "vod_name": name, "vod_pic": urllib.parse.urljoin(self.BASE_URL, pic), "vod_remarks": remarks})
         return data

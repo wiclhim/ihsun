@@ -27,7 +27,7 @@ class Spider(Spider):
         self.danmu_refresh_ts = {}
         self.create_session_with_retry()
 
-    def getName(self): return "StripChat弹幕版"
+    def getName(self): return "StripChat彈幕版"
     def isVideoFormat(self, url): pass
     def manualVideoCheck(self): pass
     def destroy(self): pass
@@ -35,9 +35,9 @@ class Spider(Spider):
     def normalize_username_for_hdstream(self, username): return username.replace('-', '_').lower()
 
     def homeContent(self, filter):
-        CLASSES = [{'type_name': '女主播g', 'type_id': 'girls'}, {'type_name': '情侣c', 'type_id': 'couples'}, {'type_name': '男主播m', 'type_id': 'men'}, {'type_name': '跨性别t', 'type_id': 'trans'}]
-        VALUE = [{'n': '中国', 'v': 'tagLanguageChinese'}, {'n': '亚洲', 'v': 'ethnicityAsian'}, {'n': '白人', 'v': 'ethnicityWhite'}, {'n': '拉丁', 'v': 'ethnicityLatino'}, {'n': '混血', 'v': 'ethnicityMultiracial'}, {'n': '印度', 'v': 'ethnicityIndian'}, {'n': '阿拉伯', 'v': 'ethnicityMiddleEastern'}, {'n': '黑人', 'v': 'ethnicityEbony'}]
-        VALUE_MEN = [{'n': '情侣', 'v': 'sexGayCouples'}, {'n': '直男', 'v': 'orientationStraight'}]
+        CLASSES = [{'type_name': '女主播g', 'type_id': 'girls'}, {'type_name': '情侶c', 'type_id': 'couples'}, {'type_name': '男主播m', 'type_id': 'men'}, {'type_name': '跨性別t', 'type_id': 'trans'}]
+        VALUE = [{'n': '中國', 'v': 'tagLanguageChinese'}, {'n': '亞洲', 'v': 'ethnicityAsian'}, {'n': '白人', 'v': 'ethnicityWhite'}, {'n': '拉丁', 'v': 'ethnicityLatino'}, {'n': '混血', 'v': 'ethnicityMultiracial'}, {'n': '印度', 'v': 'ethnicityIndian'}, {'n': '阿拉伯', 'v': 'ethnicityMiddleEastern'}, {'n': '黑人', 'v': 'ethnicityEbony'}]
+        VALUE_MEN = [{'n': '情侶', 'v': 'sexGayCouples'}, {'n': '直男', 'v': 'orientationStraight'}]
         TIDS = ('girls', 'couples', 'men', 'trans')
         filters = {tid: [{'key': 'tag', 'value': VALUE_MEN + VALUE if tid == 'men' else VALUE}] for tid in TIDS}
         return {'class': CLASSES, 'filters': filters}
@@ -67,11 +67,11 @@ class Spider(Spider):
             show = info.get('show') or info.get('groupShowAnnouncement')
             if show:
                 startAt = show.get('createdAt') or show.get('startAt')
-                if startAt: remark = f"🎫 始于 {(datetime.strptime(startAt, '%Y-%m-%dT%H:%M:%SZ') + timedelta(hours=8)).strftime('%m月%d日 %H:%M')}"
+                if startAt: remark = f"🎫 始於 {(datetime.strptime(startAt, '%Y-%m-%dT%H:%M:%SZ') + timedelta(hours=8)).strftime('%m月%d日 %H:%M')}"
             director = f"{flag}{username}"
             return {'list': [{"vod_id": username, "vod_name": str(info.get('topic') or username)[:80], "vod_pic": str(user.get('avatarUrl') or ''), "vod_director": director, "vod_remarks": remark, 'vod_play_from': 'StripChat$$$LemonCams', 'vod_play_url': f"{uid}${uid}$$${uid}$lemon_{uid}"}]}
         except Exception as e:
-            self.log(f"详情失败 {username}: {e}")
+            self.log(f"詳情失敗 {username}: {e}")
             return {'list': []}
 
     def searchContent(self, key, quick, pg="1"):
@@ -112,7 +112,7 @@ class Spider(Spider):
             headers = self.headers.copy(); headers.pop('Accept-Language', None)
             return {"url": urls, "parse": '0', "header": headers, "danmaku": f"{self.getProxyUrl()}&type=danmu&room={sid}"}
         except Exception as e:
-            self.log(f"播放失败 {id}: {e}")
+            self.log(f"播放失敗 {id}: {e}")
             return {"url": [], "parse": 0}
 
     def update_vod(self, username):
@@ -121,7 +121,7 @@ class Spider(Spider):
             payload = {"json": json.dumps(content_data, ensure_ascii=False)}
             self.post("http://127.0.0.1:9978/action?do=refresh&type=vod", data=payload)
         except Exception as e:
-            self.log(f"刷新详情失败: {e}")
+            self.log(f"刷新詳情失敗: {e}")
 
     def localProxy(self, param):
         type = param.get('type', '')
@@ -138,10 +138,10 @@ class Spider(Spider):
         is_code_changed = (int(oldCode) != 0 and rsp.status_code != int(oldCode))
         if is_time_up or is_code_changed:
             self.stripchat_play = f"{rsp.status_code} {timestp} {username}"
-            self.log('计划更新')
+            self.log('計劃更新')
             self.update_vod(username)
             if is_code_changed:
-                self.log('code变更')
+                self.log('code變更')
                 self.post("http://127.0.0.1:9978/action?do=refresh&type=player")
                 return [404, "text/plain", ""]
         if rsp.status_code == 403: rsp = self.session_get(re.sub(r'(_\d+p\d*)?\.m3u8', '_160p_blurred.m3u8', url))
@@ -149,7 +149,7 @@ class Spider(Spider):
         data = self.process_m3u8(rsp.text) if "#EXT-X-MOUFLON:URI:" in rsp.text else rsp.text
         return [200, "application/vnd.apple.mpegur", data]
 
-    # ===================== 轻量弹幕：HTTP轮询 + FongMi do=danmaku =====================
+    # ===================== 輕量彈幕：HTTP輪詢 + FongMi do=danmaku =====================
     def start_danmu(self, room_id):
         try:
             room_id = str(room_id)
@@ -162,8 +162,8 @@ class Spider(Spider):
                 t = threading.Thread(target=self._danmu_poll_worker, args=(room_id,), daemon=True)
                 self.danmu_threads[room_id] = t
                 t.start()
-                self.log(f"弹幕线程启动: {room_id}")
-        except Exception as e: self.log(f"弹幕线程启动失败: {e}")
+                self.log(f"彈幕線程啓動: {room_id}")
+        except Exception as e: self.log(f"彈幕線程啓動失敗: {e}")
 
     def _danmu_poll_worker(self, room_id):
         first = True
@@ -175,7 +175,7 @@ class Spider(Spider):
                     first = False
                 time.sleep(4 if added else 6)
             except Exception as e:
-                self.log(f"弹幕轮询异常 {room_id}: {e}")
+                self.log(f"彈幕輪詢異常 {room_id}: {e}")
                 time.sleep(8)
 
     def fetch_chat_once(self, room_id, push_live=False):
@@ -200,7 +200,7 @@ class Spider(Spider):
                 if len(cache) > 500: del cache[:-500]
                 new_items.append(item); added += 1
         if added:
-            self.log(f"弹幕轮询更新: {room_id} +{added}")
+            self.log(f"彈幕輪詢更新: {room_id} +{added}")
             if push_live:
                 for item in new_items[-30:]:
                     self.send_live_danmaku(item)
@@ -217,8 +217,8 @@ class Spider(Spider):
             tp = msg.get('type') or ''
             if not text and tp == 'tip':
                 amount = details.get('amount') or details.get('tokens') or '' if isinstance(details, dict) else ''
-                text = f"打赏 {amount}" if amount else '打赏'
-            if not text and tp == 'lovense': text = 'Lovense互动'
+                text = f"打賞 {amount}" if amount else '打賞'
+            if not text and tp == 'lovense': text = 'Lovense互動'
             ud = msg.get('userData') or msg.get('user') or msg.get('sender') or {}
             user = ''
             if isinstance(ud, dict): user = ud.get('username') or ud.get('name') or ud.get('login') or ''
@@ -228,7 +228,7 @@ class Spider(Spider):
             if not text: return None
             return {'time': int(time.time()), 'user': user[:32], 'text': text[:120]}
         except Exception as e:
-            self.log(f"弹幕解析失败: {e}")
+            self.log(f"彈幕解析失敗: {e}")
             return None
 
     def send_live_danmaku(self, item):
@@ -236,10 +236,10 @@ class Spider(Spider):
             text = str(item.get('text', '')).strip(); user = str(item.get('user', '')).strip()
             if not text: return
             show = (f"{user}: {text}" if user else text)[:80]
-            ok = self.call_local_action(f"do=danmaku&text={quote(show)}", f"实时弹幕发送: {show}")
+            ok = self.call_local_action(f"do=danmaku&text={quote(show)}", f"實時彈幕發送: {show}")
             if not ok:
-                self.log("实时弹幕 action 未确认")
-        except Exception as e: self.log(f"实时弹幕发送失败: {e}")
+                self.log("實時彈幕 action 未確認")
+        except Exception as e: self.log(f"實時彈幕發送失敗: {e}")
 
     def refresh_danmaku(self, room_id, force=False):
         try:
@@ -251,8 +251,8 @@ class Spider(Spider):
             self.danmu_refreshed.add(room_id)
             self.danmu_refresh_ts[room_id] = now
             danmaku_url = f"{self.getProxyUrl()}&type=danmu&room={quote(room_id)}&t={now}"
-            self.call_local_action(f"do=refresh&type=danmaku&path={quote(danmaku_url)}", f"已通知播放器刷新弹幕: {room_id}")
-        except Exception as e: self.log(f"刷新弹幕失败: {e}")
+            self.call_local_action(f"do=refresh&type=danmaku&path={quote(danmaku_url)}", f"已通知播放器刷新彈幕: {room_id}")
+        except Exception as e: self.log(f"刷新彈幕失敗: {e}")
 
     def get_action_bases(self):
         bases = []
@@ -279,7 +279,7 @@ class Spider(Spider):
                     if log_name: self.log(log_name)
                     return True
                 except Exception as e2: last_err = str(e2)
-        if log_name: self.log(f"{log_name}失败: {last_err}")
+        if log_name: self.log(f"{log_name}失敗: {last_err}")
         return False
 
     def proxy_danmu(self, room_id):
@@ -287,16 +287,16 @@ class Spider(Spider):
             room_id = str(room_id)
             with self.danmu_lock: items = list(self.danmu_cache.get(room_id, []))
             xml = ['<?xml version="1.0" encoding="UTF-8"?>','<i>','\t<chatserver>chat.stripchat.local</chatserver>','\t<chatid>88888888</chatid>','\t<mission>0</mission>','\t<maxlimit>99999</maxlimit>','\t<state>0</state>','\t<real_name>0</real_name>','\t<source>stripchat</source>']
-            if items: xml.append(f'\t<d p="0,5,25,16711680,0">共有{len(items)}条弹幕来袭！！！</d>')
+            if items: xml.append(f'\t<d p="0,5,25,16711680,0">共有{len(items)}條彈幕來襲！！！</d>')
             for i, item in enumerate(items[-200:]):
                 text = self.xml_escape((str(item.get('user','')) + ': ' if item.get('user') else '') + str(item.get('text','')))
                 color = '16777215' if random.random() > 0.1 else str(random.randint(0, 0xFFFFFF))
                 xml.append(f'\t<d p="{round(i*2.0,1)},1,25,{color},0">{text}</d>')
             xml.append('</i>')
-            self.log(f"弹幕XML输出: {room_id} {len(items)}条")
+            self.log(f"彈幕XML輸出: {room_id} {len(items)}條")
             return [200, 'text/xml', '\n'.join(xml)]
         except Exception as e:
-            self.log(f"弹幕输出失败: {e}")
+            self.log(f"彈幕輸出失敗: {e}")
             return [200, 'text/xml', '<?xml version="1.0" encoding="UTF-8"?><i></i>']
 
     def danmu_debug(self):

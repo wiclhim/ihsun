@@ -105,12 +105,12 @@ class Spider():
                 for opt in opts:
                     val = opt.get('value', '')
                     txt = opt.text.strip()
-                    if val == 'no' or txt in ('English', '简体中文', '繁體中文', '720P'): continue
+                    if val == 'no' or txt in ('English', '簡體中文', '繁體中文', '720P'): continue
                     if not val: continue
                     from_list.append(txt)
                     url_list.append(f"高清${vid}|{val}")
                 if not from_list:
-                    from_list.append("默认")
+                    from_list.append("默認")
                     url_list.append(f"高清${vid}")
                 result["list"].append({
                     "vod_id": vid,

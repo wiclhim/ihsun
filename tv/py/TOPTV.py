@@ -9,7 +9,7 @@ from base.spider import Spider
 class Spider(Spider):
     def getName(self):
         return "TOPTV"
-#地址发布页https://nfcrz.neocities.org/toptv/
+#地址發佈頁https://nfcrz.neocities.org/toptv/
 
     def init(self, extend=""):
         super().init(extend)
@@ -31,18 +31,18 @@ class Spider(Spider):
 
     def homeContent(self, filter):
         cate_list = [
-            {"type_name": "国产自拍", "type_id": "1"},
-            {"type_name": "国产传媒", "type_id": "2"},
+            {"type_name": "國產自拍", "type_id": "1"},
+            {"type_name": "國產傳媒", "type_id": "2"},
             {"type_name": "探花系列", "type_id": "3"},
             {"type_name": "人妻熟女", "type_id": "4"},
-            {"type_name": "日本无码", "type_id": "5"},
+            {"type_name": "日本無碼", "type_id": "5"},
             {"type_name": "美乳巨乳", "type_id": "6"},
-            {"type_name": "强制侵犯", "type_id": "7"},
-            {"type_name": "制服诱惑", "type_id": "8"},
-            {"type_name": "绝色佳人", "type_id": "9"},
-            {"type_name": "家庭乱伦", "type_id": "10"},
-            {"type_name": "绝顶潮吹", "type_id": "11"},
-            {"type_name": "网红主播", "type_id": "12"}
+            {"type_name": "強制侵犯", "type_id": "7"},
+            {"type_name": "制服誘惑", "type_id": "8"},
+            {"type_name": "絕色佳人", "type_id": "9"},
+            {"type_name": "家庭亂倫", "type_id": "10"},
+            {"type_name": "絕頂潮吹", "type_id": "11"},
+            {"type_name": "網紅主播", "type_id": "12"}
         ]
         return {"class": cate_list}
 
@@ -83,7 +83,7 @@ class Spider(Spider):
 
         vod = {
             "vod_id": vod_id,
-            "vod_name": name_match.group(1).strip() if name_match else "视频详情",
+            "vod_name": name_match.group(1).strip() if name_match else "視頻詳情",
             "vod_pic": pic_match.group(1) if pic_match else "",
             "vod_play_from": "TOP-TV",
             "vod_play_url": "#".join(play_urls)

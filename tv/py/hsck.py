@@ -12,22 +12,22 @@ from base.spider import Spider
 
 class Spider(Spider):
     def getName(self):
-        return "黄色仓库(完美去广告)"
+        return "黃色倉庫(完美去廣告)"
 
     def init(self, extend):
-        print("=============黄色仓库初始化===========")
+        print("=============黃色倉庫初始化===========")
         self.host = "https://huangsecangku.net"
-        print(f"当前固定域名: {self.host}")
+        print(f"當前固定域名: {self.host}")
 
     def homeContent(self, filter):
         result = {}
         cateManual = [
-            {"type_name": "国产视频", "type_id": "2"},
-            {"type_name": "日韩AV", "type_id": "1"},
-            {"type_name": "欧美视频", "type_id": "3"},
-            {"type_name": "强奸乱伦", "type_id": "4"},
-            {"type_name": "日本有码", "type_id": "7"},
-            {"type_name": "无码专区", "type_id": "8"},
+            {"type_name": "國產視頻", "type_id": "2"},
+            {"type_name": "日韓AV", "type_id": "1"},
+            {"type_name": "歐美視頻", "type_id": "3"},
+            {"type_name": "強姦亂倫", "type_id": "4"},
+            {"type_name": "日本有碼", "type_id": "7"},
+            {"type_name": "無碼專區", "type_id": "8"},
             {"type_name": "中文字幕", "type_id": "9"}
         ]
         result['class'] = cateManual
@@ -36,11 +36,11 @@ class Spider(Spider):
     def homeVideoContent(self):
         try:
             url = f'{self.host}/vodtype/2-1.html'
-            print(f"首页加载: {url}")
+            print(f"首頁加載: {url}")
             videos = self.getVideos(url)
             return {'list': videos}
         except Exception as e:
-            print(f"首页解析失败: {e}")
+            print(f"首頁解析失敗: {e}")
             return {'list': []}
 
     def categoryContent(self, tid, pg, filter, extend):
@@ -62,15 +62,15 @@ class Spider(Spider):
         else:
             url = f'{self.host}{tid}'
             
-        print(f"解析详情: {url}")
+        print(f"解析詳情: {url}")
         rsp = self.fetch(url) 
         html = rsp.text
         
         video = self.getDetail(html)
         play_url = self.getPlayUrl(html)
         
-        playFrom = ['黄色仓库']
-        playList = [f"点击播放${play_url}"] if play_url else []
+        playFrom = ['黃色倉庫']
+        playList = [f"點擊播放${play_url}"] if play_url else []
 
         result = {
             'list': [
@@ -105,7 +105,7 @@ class Spider(Spider):
         }
         return result
 
-    # ================= 辅助函数 =================
+    # ================= 輔助函數 =================
 
     def fetch(self, url):
         headers = {
@@ -120,16 +120,16 @@ class Spider(Spider):
             return None
 
     def getVideos(self, url):
-        """列表解析（完美去广告版）"""
+        """列表解析（完美去廣告版）"""
         videos = []
-        # 【修改点】新增"抖音"、"快手"、"白狐"等关键词
+        # 【修改點】新增"抖音"、"快手"、"白狐"等關鍵詞
         banned_keywords = [
-            "澳门", "葡京", "充值", "彩金", "博彩", "娱乐城", 
-            "APP", "下载", "直播", "荷官", "群", "QQ", "微信", 
-            "代理", "招募", "招聘", "站长", "推荐", "空降", 
-            "选妃", "上门", "同城", "约炮", "更有", "专属",
-            "安全跳转", "网址", "地址", "回家", "官方", "邀请",
-            "抖音", "快手", "白狐", "点我"
+            "澳門", "葡京", "充值", "彩金", "博彩", "娛樂城", 
+            "APP", "下載", "直播", "荷官", "羣", "QQ", "微信", 
+            "代理", "招募", "招聘", "站長", "推薦", "空降", 
+            "選妃", "上門", "同城", "約炮", "更有", "專屬",
+            "安全跳轉", "網址", "地址", "回家", "官方", "邀請",
+            "抖音", "快手", "白狐", "點我"
         ]
 
         try:
@@ -141,9 +141,9 @@ class Spider(Spider):
             
             items = root('.stui-vodlist li, .myui-vodlist li, .module-item, .vodlist li')
             
-            # 暴力提取备用逻辑
+            # 暴力提取備用邏輯
             if len(items) == 0:
-                print("常规解析为空，尝试暴力提取...")
+                print("常規解析爲空，嘗試暴力提取...")
                 links = root('a')
                 seen = set()
                 for link in links.items():
@@ -168,7 +168,7 @@ class Spider(Spider):
                             })
                 return videos
 
-            # 常规解析逻辑
+            # 常規解析邏輯
             for item in items.items():
                 link = item.find('a').attr('href')
                 if not link: continue
@@ -176,9 +176,9 @@ class Spider(Spider):
                 title = item.find('a').attr('title') or item.find('h4').text()
                 if not title: continue 
 
-                # 【修改点】过滤包含黑名单关键词的标题
+                # 【修改點】過濾包含黑名單關鍵詞的標題
                 if any(k in title for k in banned_keywords):
-                    print(f"过滤广告: {title}")
+                    print(f"過濾廣告: {title}")
                     continue
 
                 img = item.find('a').attr('data-original') or item.find('a').attr('src') or item.find('img').attr('src')
@@ -191,7 +191,7 @@ class Spider(Spider):
                     "vod_remarks": remarks
                 })
         except Exception as e:
-            print(f"列表解析出错: {e}")
+            print(f"列表解析出錯: {e}")
             
         return videos
 

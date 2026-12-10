@@ -30,14 +30,14 @@ class Spider(Spider):
         }
         self.categories = [
             {"type_id": "daily", "type_name": "每日"},
-            {"type_id": "weekly", "type_name": "每周"},
+            {"type_id": "weekly", "type_name": "每週"},
             {"type_id": "monthly", "type_name": "每月"},
-            {"type_id": "all", "type_name": "所有时间"}
+            {"type_id": "all", "type_name": "所有時間"}
         ]
-        # 图片代理：解决 Twitter 图床在国内无法访问的问题
-        self.use_image_proxy = True   # 改为 False 则直连原图
+        # 圖片代理：解決 Twitter 圖牀在國內無法訪問的問題
+        self.use_image_proxy = True   # 改爲 False 則直連原圖
 
-    # ==================== 工具函数 ====================
+    # ==================== 工具函數 ====================
     def _pic_url(self, path):
         if not path:
             return ""
@@ -59,7 +59,7 @@ class Spider(Spider):
             return {"items": [], "currentPage": 1, "lastPage": 1, "total": 0, "perPage": 50}
 
     def _format_time(self, seconds):
-        """将秒数转换为 时:分:秒"""
+        """將秒數轉換爲 時:分:秒"""
         if not seconds:
             return "0:00"
         try:
@@ -71,7 +71,7 @@ class Spider(Spider):
         return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
     def _format_count(self, count):
-        """数字转 1.2k / 3.4w"""
+        """數字轉 1.2k / 3.4w"""
         if not count:
             return "0"
         try:
@@ -85,60 +85,60 @@ class Spider(Spider):
         return str(count)
 
     def _relative_time(self, timestamp):
-        """将 ISO 时间字符串或 Unix 时间戳转为 相对时间"""
+        """將 ISO 時間字符串或 Unix 時間戳轉爲 相對時間"""
         if not timestamp:
             return ""
         try:
-            # 处理 Unix 时间戳（秒）
+            # 處理 Unix 時間戳（秒）
             if isinstance(timestamp, (int, float)):
                 ts = int(timestamp)
             else:
-                # 处理 ISO 8601 字符串
+                # 處理 ISO 8601 字符串
                 ts_str = str(timestamp).strip()
-                # 兼容 Z 结尾
+                # 兼容 Z 結尾
                 if ts_str.endswith('Z'):
                     ts_str = ts_str[:-1] + '+00:00'
                 dt = datetime.fromisoformat(ts_str)
                 ts = int(dt.timestamp())
         except:
-            # 无法解析时返回原始字符串，方便调试
+            # 無法解析時返回原始字符串，方便調試
             return str(timestamp)
 
         now = int(time.time())
         diff = now - ts
         if diff < 0:
-            return "刚刚"
+            return "剛剛"
         if diff < 60:
-            return "刚刚"
+            return "剛剛"
         if diff < 3600:
-            return f"{diff // 60}分钟前"
+            return f"{diff // 60}分鐘前"
         if diff < 86400:
-            return f"{diff // 3600}小时前"
+            return f"{diff // 3600}小時前"
         if diff < 2592000:
             return f"{diff // 86400}天前"
         if diff < 31536000:
-            return f"{diff // 2592000}个月前"
+            return f"{diff // 2592000}個月前"
         return f"{diff // 31536000}年前"
 
     def _get_extra_info(self, item):
         """
-        拼接备注信息：时长 + 播放次数 + 上传时间
-        可根据实际 API 字段调整 'views' 等键名
+        拼接備註信息：時長 + 播放次數 + 上傳時間
+        可根據實際 API 字段調整 'views' 等鍵名
         """
-        # 1. 作品时长（秒）
+        # 1. 作品時長（秒）
         duration = item.get('time', 0)
         time_str = self._format_time(duration)
 
-        # 2. 播放量（尝试多种常见字段名，若无则为空）
+        # 2. 播放量（嘗試多種常見字段名，若無則爲空）
         views = (item.get('views') or item.get('play_count') or item.get('view_count')
                  or item.get('favorite_count') or item.get('like_count'))
         view_str = f"👁 {self._format_count(views)}" if views else ""
 
-        # 3. 上传时间（优先 timestamp，其次 created_at/publish_date）
+        # 3. 上傳時間（優先 timestamp，其次 created_at/publish_date）
         upload = (item.get('timestamp') or item.get('created_at') or item.get('publish_date'))
         upload_str = self._relative_time(upload) if upload else ""
 
-        # 组装：时长始终显示，播放量和上传时间可选
+        # 組裝：時長始終顯示，播放量和上傳時間可選
         parts = [f"⏱ {time_str}"]
         if view_str:
             parts.append(view_str)
@@ -146,16 +146,16 @@ class Spider(Spider):
             parts.append(upload_str)
         return " · ".join(parts)
 
-    # ==================== 页面接口 ====================
+    # ==================== 頁面接口 ====================
     def homeContent(self, filter):
         params = {"range": "", "page": 1, "per_page": 50, "category": "", "ids": "",
                   "isAnimeOnly": 0, "sort": "favorite"}
         data = self._get_api(params)
         items = []
-        # 如果仍然看不到上传时间，请取消下一行注释，查看日志第一条数据的完整字段
+        # 如果仍然看不到上傳時間，請取消下一行註釋，查看日誌第一條數據的完整字段
         # print(json.dumps(data.get("items", [])[0], ensure_ascii=False, indent=2))
         for item in data.get("items", []):
-            account = item.get('tweet_account') or "未知用户"
+            account = item.get('tweet_account') or "未知用戶"
             thumbnail = item.get('thumbnail') or ""
             items.append({
                 "vod_id": str(item.get("id")),
@@ -179,7 +179,7 @@ class Spider(Spider):
         data = self._get_api(params)
         items = []
         for item in data.get("items", []):
-            account = item.get('tweet_account') or "未知用户"
+            account = item.get('tweet_account') or "未知用戶"
             thumbnail = item.get('thumbnail') or ""
             items.append({
                 "vod_id": str(item.get("id")),
@@ -204,7 +204,7 @@ class Spider(Spider):
                 if not data.get("items"):
                     continue
                 item = data.get("items")[0]
-                account = item.get('tweet_account') or "未知用户"
+                account = item.get('tweet_account') or "未知用戶"
                 name = f"{account} - {self._format_time(item.get('time', 0))}"
                 thumbnail = item.get('thumbnail') or ""
                 video_url = item.get("url", "")
@@ -212,7 +212,7 @@ class Spider(Spider):
                     "vod_id": vid,
                     "vod_name": name,
                     "vod_pic": self._pic_url(thumbnail),
-                    "vod_play_from": "默认",
+                    "vod_play_from": "默認",
                     "vod_play_url": f"播放${video_url}",
                     "vod_remarks": self._get_extra_info(item)
                 })

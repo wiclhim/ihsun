@@ -148,7 +148,7 @@ class Spider(Spider):
             root = etree.HTML(rsp.text)
 
             title_elements = root.xpath('//h1[@class="h1_title"]/text()')
-            title = title_elements[0].strip() if title_elements else "未知标题"
+            title = title_elements[0].strip() if title_elements else "未知標題"
 
             pic_elements = root.xpath('//video/@poster')
             pic = pic_elements[0] if pic_elements else ""
@@ -165,7 +165,7 @@ class Spider(Spider):
                 "vod_name": title,
                 "vod_pic": pic,
                 "vod_content": desc,
-                "vod_play_from": "注意身体",
+                "vod_play_from": "注意身體",
                 "vod_play_url": "多看少打卡$" + play_url
             }
             return {'list': [vod]}
@@ -270,7 +270,7 @@ class Spider(Spider):
 
     def playerContent(self, flag, id, vipFlags):
         result = {}
-        if flag == "注意身体":
+        if flag == "注意身體":
             try:
                 if id.startswith('http') and '.m3u8' in id:
                     result["parse"] = 0

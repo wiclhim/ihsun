@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# by @嗷呜
+# by @嗷嗚
 import json
 import re
 import sys
@@ -57,8 +57,8 @@ class Spider(Spider):
         cateManual = {
             "最新": "/new",
             "最佳": "/best",
-            "频道": "/channels-index",
-            "标签": "/tags",
+            "頻道": "/channels-index",
+            "標籤": "/tags",
             "明星": "/pornstars-index"
         }
         classes = []
@@ -176,7 +176,7 @@ class Spider(Spider):
                     'low': low.group(1) if low else None
                 }
             except Exception as e:
-                print(f"提取视频URL失败: {str(e)}")
+                print(f"提取視頻URL失敗: {str(e)}")
                 return {}
         if jstr:
             try:
@@ -187,7 +187,7 @@ class Spider(Spider):
                     if url
                 ]
             except Exception as e:
-                print(f"提取url失败: {str(e)}")
+                print(f"提取url失敗: {str(e)}")
         vod['vod_play_url'] = '#'.join(plist)
         return {'list':[vod]}
 
@@ -224,7 +224,7 @@ class Spider(Spider):
             encoded_bytes = b64encode(text_bytes)
             return encoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64编码错误: {str(e)}")
+            print(f"Base64編碼錯誤: {str(e)}")
             return ""
 
     def d64(self,encoded_text):
@@ -233,7 +233,7 @@ class Spider(Spider):
             decoded_bytes = b64decode(encoded_bytes)
             return decoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64解码错误: {str(e)}")
+            print(f"Base64解碼錯誤: {str(e)}")
             return ""
 
     def getlist(self, data):

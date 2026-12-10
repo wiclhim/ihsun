@@ -194,10 +194,10 @@ class Spider:
                 "https://ce2.515355.xyz/proxy/?",
             ]
             
-            # 1. 首先创建列表，并将“直连”作为第一个元素添加进去
+            # 1. 首先創建列表，並將“直連”作爲第一個元素添加進去
             play_links = [f"直連${stream_url}"]
 
-# 2. 然后通过 extend() 方法或循环，将生成的代理链接追加到列表中
+# 2. 然後通過 extend() 方法或循環，將生成的代理鏈接追加到列表中
             play_links.extend([f"代理{i}${p}{stream_url}" for i, p in enumerate(proxies, 1)])
 
             

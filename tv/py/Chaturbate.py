@@ -7,7 +7,7 @@ class Spider(Spider):
         self.base, self.headers = "https://chaturbate.com", {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         return self
     def homeContent(self, filter):
-        return {"class": [{"type_id": "f", "type_name": "女性"}, {"type_id": "m", "type_name": "男性"}, {"type_id": "c", "type_name": "情侣"}]}
+        return {"class": [{"type_id": "f", "type_name": "女性"}, {"type_id": "m", "type_name": "男性"}, {"type_id": "c", "type_name": "情侶"}]}
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg) if pg else 0
         gender = {"f": "f", "m": "m", "c": "c"}.get(tid, "")

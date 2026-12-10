@@ -30,10 +30,10 @@ class Spider(BaseSpider):
         }
         self.host = self.get_working_host()
         self.headers.update({'Origin': self.host, 'Referer': f"{self.host}/"})
-        print(f"使用站点: {self.host}")
+        print(f"使用站點: {self.host}")
 
     def getName(self):
-        return "🌈 51爆料|终极完美版"
+        return "🌈 51爆料|終極完美版"
 
     def isVideoFormat(self, url):
         return any(ext in (url or '') for ext in ['.m3u8', '.mp4', '.ts'])
@@ -79,7 +79,7 @@ class Spider(BaseSpider):
                 if classes: break
             
             if not classes:
-                classes = [{'type_name': '最新', 'type_id': '/latest/'}, {'type_name': '热门', 'type_id': '/hot/'}]
+                classes = [{'type_name': '最新', 'type_id': '/latest/'}, {'type_name': '熱門', 'type_id': '/hot/'}]
             
             return {'class': classes, 'list': self.getlist(data('#index article, article'))}
         except Exception as e:
@@ -150,7 +150,7 @@ class Spider(BaseSpider):
                                         break
                                     parent = parent.parents().eq(0)
                                 
-                                base_name = ep_name if ep_name else f"视频{c}"
+                                base_name = ep_name if ep_name else f"視頻{c}"
                                 name = base_name
                                 count = 2
                                 while name in used_names:
@@ -167,16 +167,16 @@ class Spider(BaseSpider):
                     link_text = link.text().strip()
                     link_href = link.attr('href')
                     
-                    if link_href and any(kw in link_text for kw in ['点击观看', '观看', '播放', '视频', '第一弹', '第二弹', '第三弹', '第四弹', '第五弹', '第六弹', '第七弹', '第八弹', '第九弹', '第十弹']):
-                        ep_name = link_text.replace('点击观看：', '').replace('点击观看', '').strip()
-                        if not ep_name: ep_name = f"视频{i}"
+                    if link_href and any(kw in link_text for kw in ['點擊觀看', '觀看', '播放', '視頻', '第一彈', '第二彈', '第三彈', '第四彈', '第五彈', '第六彈', '第七彈', '第八彈', '第九彈', '第十彈']):
+                        ep_name = link_text.replace('點擊觀看：', '').replace('點擊觀看', '').strip()
+                        if not ep_name: ep_name = f"視頻{i}"
                         
                         if not link_href.startswith('http'):
                             link_href = f"{self.host}{link_href}" if link_href.startswith('/') else f"{self.host}/{link_href}"
                         
                         plist.append(f"{ep_name}${link_href}")
             
-            play_url = '#'.join(plist) if plist else f"未找到视频源${url}"
+            play_url = '#'.join(plist) if plist else f"未找到視頻源${url}"
             
             vod_content = ''
             try:
@@ -218,14 +218,14 @@ class Spider(BaseSpider):
                 else:
                     vod_content = data('.post-title').text()
             except Exception:
-                vod_content = '获取标签失败'
+                vod_content = '獲取標籤失敗'
 
             if not vod_content:
                 vod_content = data('h1').text() or '51爆料'
 
             return {'list': [{'vod_play_from': '51爆料', 'vod_play_url': play_url, 'vod_content': vod_content}]}
         except:
-            return {'list': [{'vod_play_from': '51爆料', 'vod_play_url': '获取失败'}]}
+            return {'list': [{'vod_play_from': '51爆料', 'vod_play_url': '獲取失敗'}]}
 
     def searchContent(self, key, quick, pg="1"):
         try:

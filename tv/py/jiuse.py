@@ -13,7 +13,7 @@ class Spider(Spider):
         'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1'
     }
     
-    site_url = 'https://jiuse.io'
+    site_url = 'https://jiuse6.asia'
 
     def getName(self):
         return "九色"
@@ -29,7 +29,7 @@ class Spider(Spider):
 
     def homeContent(self, filter):
         result = {}
-        cate_names = "最近更新&高清视频&最近加精&当前最热&最近得分&非付费&91原创&10分钟以上&20分钟以上&本月讨论&本月收藏&收藏最多&本月最热&上月最热".split("&")
+        cate_names = "最近更新&高清視頻&最近加精&當前最熱&最近得分&非付費&91原創&10分鐘以上&20分鐘以上&本月討論&本月收藏&收藏最多&本月最熱&上月最熱".split("&")
         cate_ids = "latest&hd&recent-favorite&hot-list&recent-rating&nonpaid&ori&long-list&longer-list&month-discuss&top-favorite&most-favorite&top-list&top-last".split("&")
         
         classes = []
@@ -98,12 +98,12 @@ class Spider(Spider):
         
         vod = {
             'vod_id': vod_id,
-            'vod_name': '视频详情',
+            'vod_name': '視頻詳情',
             'vod_pic': '',
             'vod_remarks': '',
             'vod_content': '',
-            'vod_play_from': '九色直连',
-            'vod_play_url': f'高清原画${page_url}' # 默认兜底，如果解析成功会替换
+            'vod_play_from': '九色直連',
+            'vod_play_url': f'高清原畫${page_url}' # 默認兜底，如果解析成功會替換
         }
         
         try:
@@ -111,7 +111,7 @@ class Spider(Spider):
             html_text = rsp.text
             soup = BeautifulSoup(html_text, 'html.parser')
             
-            # 1. 基础 Meta 信息解析
+            # 1. 基礎 Meta 信息解析
             meta_title = soup.select_one('meta[property="og:title"]')
             if meta_title and meta_title.get('content'):
                 vod['vod_name'] = meta_title['content'].strip()
@@ -128,7 +128,7 @@ class Spider(Spider):
             if meta_desc and meta_desc.get('content'):
                 vod['vod_content'] = meta_desc['content'].strip()
 
-            # 2. 【核心优化】在详情页提前解析出真实 m3u8 播放地址，实现秒播
+            # 2. 【核心優化】在詳情頁提前解析出真實 m3u8 播放地址，實現秒播
             real_m3u8 = None
             video_tag = soup.select_one('video#video-play') or soup.select_one('video[data-src]')
             if video_tag and video_tag.get('data-src'):
@@ -143,8 +143,8 @@ class Spider(Spider):
 
             if real_m3u8:
                 real_m3u8 = html.unescape(real_m3u8)
-                # 如果成功获取 m3u8 直链，直接写入 play_url，省去 playerContent 的二次请求
-                vod['vod_play_url'] = f'高清原画${real_m3u8}'
+                # 如果成功獲取 m3u8 直鏈，直接寫入 play_url，省去 playerContent 的二次請求
+                vod['vod_play_url'] = f'高清原畫${real_m3u8}'
 
         except Exception as e:
             pass
@@ -175,7 +175,7 @@ class Spider(Spider):
         return result
 
     def playerContent(self, flag, id, vipFlags):
-        # 如果详情页未能提前解析出直链，id 会传过来页面链接，这里保留兜底解析
+        # 如果詳情頁未能提前解析出直鏈，id 會傳過來頁面鏈接，這裡保留兜底解析
         play_url = id if id.startswith('http') else f"{self.site_url}{id}"
         
         result = {
@@ -188,12 +188,12 @@ class Spider(Spider):
             }
         }
         
-        # 如果 id 本身已经是 m3u8 地址，直接返回播放
+        # 如果 id 本身已經是 m3u8 地址，直接返回播放
         if '.m3u8' in play_url:
             result["url"] = play_url
             return result
 
-        # 兜底：如果传来的还是网页链接，则再次尝试解析
+        # 兜底：如果傳來的還是網頁鏈接，則再次嘗試解析
         try:
             rsp = self.fetch(play_url, headers=self.headers)
             html_text = rsp.text

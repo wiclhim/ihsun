@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-#七哥爱瑟瑟
+#七哥愛瑟瑟
 import json
 import re
 import requests
@@ -33,7 +33,7 @@ class Spider(Spider):
         html = self.fetch(self.host)
         return {
             'class': [
-                {'type_name': '有码', 'type_id': 'search?type=censored'},
+                {'type_name': '有碼', 'type_id': 'search?type=censored'},
                 {'type_name': '無碼', 'type_id': 'search?type=uncensored'},
                 {'type_name': '中文字幕', 'type_id': 'search?type=chinese'},
                 {'type_name': '歐美', 'type_id': 'search?type=europe'},
@@ -41,7 +41,7 @@ class Spider(Spider):
                 {'type_name': '亂倫', 'type_id': 'main_ctg?id=8&name=亂倫'},
                 {'type_name': '強姦凌辱', 'type_id': 'main_ctg?id=2&name=強姦凌辱'},
                 {'type_name': '內射受孕', 'type_id': 'main_ctg?id=12&name=內射受孕'},
-                {'type_name': '多P群交', 'type_id': 'main_ctg?id=5&name=多P群交'},
+                {'type_name': '多P羣交', 'type_id': 'main_ctg?id=5&name=多P羣交'},
                 {'type_name': '巨乳美乳', 'type_id': 'main_ctg?id=9&name=巨乳美乳'},
                 {'type_name': '出軌', 'type_id': 'main_ctg?id=7&name=出軌'},
                 {'type_name': '角色劇情', 'type_id': 'main_ctg?id=6&name=角色劇情'},
@@ -58,9 +58,9 @@ class Spider(Spider):
     def get_filters(self):
         base = [{'key': 'order', 'name': '排序', 'value': [
             {'n': '最新', 'v': 'latest'},
-            {'n': '最热', 'v': 'hot'},
-            {'n': '最多观看', 'v': 'views'},
-            {'n': '最多喜欢', 'v': 'likes'},
+            {'n': '最熱', 'v': 'hot'},
+            {'n': '最多觀看', 'v': 'views'},
+            {'n': '最多喜歡', 'v': 'likes'},
         ]}]
         return {
             'search?type=censored': base,
@@ -103,7 +103,7 @@ class Spider(Spider):
         
         vod = {
             'vod_name': title,
-            'vod_play_from': '撸出血',
+            'vod_play_from': '擼出血',
             'vod_play_url': f"{title}${video_id}",
             'vod_pic': data('.video-player img').attr('src') or data('meta[property="og:image"]').attr('content'),
             'vod_year': data('.info span').eq(-1).text(),
@@ -180,7 +180,7 @@ class Spider(Spider):
                 'vod_name': title,
                 'vod_pic': i('img').attr('src'),
                 'vod_remarks': f"👁 {views} ❤ {likes}",
-                'vod_tag': '无码' if i('.video-item-badge').length else '',
+                'vod_tag': '無碼' if i('.video-item-badge').length else '',
                 'style': {"type": "rect", "ratio": 1.5}
             })
         return videos

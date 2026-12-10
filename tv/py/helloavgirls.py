@@ -5,7 +5,7 @@ from base.spider import Spider as BaseSpider
 
 
 class Spider(BaseSpider):
-    # 类级缓存
+    # 類級緩存
     _cache = {}
 
     def __init__(self):
@@ -19,11 +19,11 @@ class Spider(BaseSpider):
             'X-Requested-With': 'XMLHttpRequest'
         }
         self.classes = [
-            {"type_id": "recommend", "type_name": "🔥 推荐"},
+            {"type_id": "recommend", "type_name": "🔥 推薦"},
             {"type_id": "label_251", "type_name": "涼森玲夢"},
             {"type_id": "label_245", "type_name": "瀬戸環奈"},
             {"type_id": "label_227", "type_name": "神木麗"},
-            {"type_id": "label_230", "type_name": "本庄鈴"},
+            {"type_id": "label_230", "type_name": "本莊鈴"},
             {"type_id": "label_17", "type_name": "中文字幕"},
             {"type_id": "label_41", "type_name": "中出"},
             {"type_id": "label_51", "type_name": "顏射"},
@@ -130,13 +130,13 @@ class Spider(BaseSpider):
             return {"list": []}
         
         if data and isinstance(data, dict):
-            play_from = "线路1"
+            play_from = "線路1"
             play_url = ""
             
             base_link = data.get("base_link", "")
             video_options = data.get("video_options", [])
             
-            # 修复搜索数据的域名和路径
+            # 修復搜索數據的域名和路徑
             base_link, video_options = self._fix_search_data(base_link, video_options)
             
             if isinstance(video_options, str):
@@ -154,7 +154,7 @@ class Spider(BaseSpider):
                         else:
                             play_url = "播放$" + m3u8_url
                 if "$$$" in play_url:
-                    play_from = "线路1$$$线路2"
+                    play_from = "線路1$$$線路2"
             
             pic_url = data.get("cover", "")
             if not pic_url:
@@ -190,7 +190,7 @@ class Spider(BaseSpider):
                     if not item_id:
                         continue
                     
-                    # 存入缓存，供 detailContent 使用
+                    # 存入緩存，供 detailContent 使用
                     Spider._cache[item_id] = item
                     
                     title = item.get("title", "")
@@ -205,7 +205,7 @@ class Spider(BaseSpider):
                         "vod_name": title,
                         "vod_pic": pic,
                         "vod_remarks": "",
-                        "vod_play_url": ""  # 由 detailContent 处理
+                        "vod_play_url": ""  # 由 detailContent 處理
                     }
                     videos.append(video)
                 
@@ -254,7 +254,7 @@ class Spider(BaseSpider):
         return None
 
     def _fix_search_data(self, base_link, video_options):
-        """修复搜索返回的无效域名和路径"""
+        """修復搜索返回的無效域名和路徑"""
         if 'v5.helloavgirls.com' in base_link:
             base_link = base_link.replace('v5.helloavgirls.com', 'v4.helloavgirls.com')
         
@@ -290,7 +290,7 @@ class Spider(BaseSpider):
         base_link = item.get("base_link", "")
         video_options = item.get("video_options", [])
         
-        # 修复数据
+        # 修復數據
         base_link, video_options = self._fix_search_data(base_link, video_options)
         
         if isinstance(video_options, str):

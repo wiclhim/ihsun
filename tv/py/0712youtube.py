@@ -19,41 +19,41 @@ YOUTUBE_CLASSES = [
     {'type_id': '4K', 'type_name': '4K'},
     {'type_id': 'HDR', 'type_name': 'HDR'},
     {'type_id': '自然', 'type_name': '自然'},
-    {'type_id': '动画片', 'type_name': '动画片'},
-    {'type_id': '短剧', 'type_name': '短剧'},
-    {'type_id': '剧集', 'type_name': '剧集'},
-    {'type_id': '电影', 'type_name': '电影'},
-    {'type_id': '纪录片', 'type_name': '纪录片'},
-    {'type_id': '放松', 'type_name': '放松'},
+    {'type_id': '動畫片', 'type_name': '動畫片'},
+    {'type_id': '短劇', 'type_name': '短劇'},
+    {'type_id': '劇集', 'type_name': '劇集'},
+    {'type_id': '電影', 'type_name': '電影'},
+    {'type_id': '紀錄片', 'type_name': '紀錄片'},
+    {'type_id': '放鬆', 'type_name': '放鬆'},
     {'type_id': '16K HDR', 'type_name': '16K HDR'},
     {'type_id': '科技', 'type_name': '科技'},
-    {'type_id': '解说', 'type_name': '解说'},
+    {'type_id': '解說', 'type_name': '解說'},
 ]
 
 CATEGORY_QUERY = {
-    '动画片': '动画 国漫 anime cartoon',
-    '短剧': '短剧',
-    '剧集': '电视剧 剧集 drama',
-    '电影': '电影 movie',
-    '纪录片': '纪录片 documentary',
-    '放松': '放松 冥想 自然 音乐 relax meditation nature',
+    '動畫片': '動畫 國漫 anime cartoon',
+    '短劇': '短劇',
+    '劇集': '電視劇 劇集 drama',
+    '電影': '電影 movie',
+    '紀錄片': '紀錄片 documentary',
+    '放鬆': '放鬆 冥想 自然 音樂 relax meditation nature',
     '4K': '4K video',
     'HDR': 'HDR video',
-    '自然': '大自然 风景 动物 世界 nature wildlife scenery',
+    '自然': '大自然 風景 動物 世界 nature wildlife scenery',
     '16K HDR': '16K HDR video',
     '科技': '科技 technology',
-    '解说': '电影解说 故事解说',
+    '解說': '電影解說 故事解說',
 }
 
 CATEGORY_ALIASES = {
-    '動畫片': '动画片',
-    '劇集': '剧集',
-    '電影': '电影',
-    '紀錄片': '纪录片',
-    '解說': '解说',
-    'movie': '电影',
+    '動畫片': '動畫片',
+    '劇集': '劇集',
+    '電影': '電影',
+    '紀錄片': '紀錄片',
+    '解說': '解說',
+    'movie': '電影',
     'game': '科技',
-    'documentary': '纪录片',
+    'documentary': '紀錄片',
 }
 
 
@@ -71,114 +71,114 @@ def _with_year(*groups):
 
 
 CATEGORY_FILTERS = {
-    '动画片': _with_year(
+    '動畫片': _with_year(
         _filter_group('topic', '中文', [
-            ('国漫', '国漫 3D 动画'), ('儿童早教', '儿童早教'), ('儿童歌曲', '儿童歌曲'),
-            ('儿童音乐', '儿童音乐'), ('儿童绘画', '儿童绘画'), ('宝宝巴士', '宝宝巴士'),
-            ('儿歌多多', '儿歌多多'), ('英语启蒙', '儿童英语启蒙'), ('安全教育', '儿童安全教育'),
+            ('國漫', '國漫 3D 動畫'), ('兒童早教', '兒童早教'), ('兒童歌曲', '兒童歌曲'),
+            ('兒童音樂', '兒童音樂'), ('兒童繪畫', '兒童繪畫'), ('寶寶巴士', '寶寶巴士'),
+            ('兒歌多多', '兒歌多多'), ('英語啓蒙', '兒童英語啓蒙'), ('安全教育', '兒童安全教育'),
         ]),
-        _filter_group('channel', '频道', [
-            ('小猪佩奇', '@PeppaPigChineseOfficial 小猪佩奇 中文'), ('CoComelon', '@CoComelon'),
-            ('国漫合集', 'Anime ENG SUB 合集 国漫'), ('阅文动漫', '@yuewenanimation'),
-            ('哔哩动漫', '@madebybilibili 哔哩动漫'), ('腾讯动漫', '@TencentVideoAnimation'),
-            ('优酷动漫', '@youkuanimation 优酷动漫'), ('爱奇艺动漫', '@iQIYIAnime 爱奇艺动漫'),
+        _filter_group('channel', '頻道', [
+            ('小豬佩奇', '@PeppaPigChineseOfficial 小豬佩奇 中文'), ('CoComelon', '@CoComelon'),
+            ('國漫合集', 'Anime ENG SUB 合集 國漫'), ('閱文動漫', '@yuewenanimation'),
+            ('嗶哩動漫', '@madebybilibili 嗶哩動漫'), ('騰訊動漫', '@TencentVideoAnimation'),
+            ('優酷動漫', '@youkuanimation 優酷動漫'), ('愛奇藝動漫', '@iQIYIAnime 愛奇藝動漫'),
         ])
     ),
-    '短剧': _with_year(
-        _filter_group('region', '地区/平台', [
-            ('抖音', '抖音 短剧'), ('快手', '快手 短剧'), ('大陆', '大陆 短剧'),
-            ('香港', '香港 短剧'), ('澳门', '澳门 短剧'), ('台湾', '台湾 短剧'),
-            ('新加坡', '新加坡 短剧'), ('马来西亚', '马来西亚 短剧'), ('泰国', '泰国 短剧'),
-            ('越南', '越南 短剧'), ('印度', '印度 短剧'), ('韩国', '韩国 短剧'),
-            ('日本', '日本 短剧'), ('欧美', '欧美 短剧'), ('腾讯', '腾讯 短剧'),
-            ('爱奇艺', '爱奇艺 短剧'), ('优酷', '优酷 短剧'), ('芒果', '芒果TV 短剧'), ('搜狐', '搜狐 短剧'),
+    '短劇': _with_year(
+        _filter_group('region', '地區/平臺', [
+            ('抖音', '抖音 短劇'), ('快手', '快手 短劇'), ('大陸', '大陸 短劇'),
+            ('香港', '香港 短劇'), ('澳門', '澳門 短劇'), ('臺灣', '臺灣 短劇'),
+            ('新加坡', '新加坡 短劇'), ('馬來西亞', '馬來西亞 短劇'), ('泰國', '泰國 短劇'),
+            ('越南', '越南 短劇'), ('印度', '印度 短劇'), ('韓國', '韓國 短劇'),
+            ('日本', '日本 短劇'), ('歐美', '歐美 短劇'), ('騰訊', '騰訊 短劇'),
+            ('愛奇藝', '愛奇藝 短劇'), ('優酷', '優酷 短劇'), ('芒果', '芒果TV 短劇'), ('搜狐', '搜狐 短劇'),
         ]),
-        _filter_group('topic', '题材/频道', [
-            ('都市', '@Urbanshort-TV 都市 短剧'), ('爱情', '爱情 短剧'), ('复仇', '复仇 短剧'),
-            ('穿越', '穿越 短剧'), ('喜剧', '喜剧 短剧'), ('奇幻', '奇幻 短剧'),
-            ('九酱爱追剧', '@NineSauceDramaTV'), ('百万好剧场', '@1-pw5ox'),
-            ('咖啡追剧', '@coffeedrama605'), ('斗罗短剧', '@DouluoDrama123 斗罗短剧'),
-            ('嘟嘟剧场', '@DUDUJUCHANG'), ('牛牛短剧', '@niuniuduanju'),
+        _filter_group('topic', '題材/頻道', [
+            ('都市', '@Urbanshort-TV 都市 短劇'), ('愛情', '愛情 短劇'), ('復仇', '復仇 短劇'),
+            ('穿越', '穿越 短劇'), ('喜劇', '喜劇 短劇'), ('奇幻', '奇幻 短劇'),
+            ('九醬愛追劇', '@NineSauceDramaTV'), ('百萬好劇場', '@1-pw5ox'),
+            ('咖啡追劇', '@coffeedrama605'), ('鬥羅短劇', '@DouluoDrama123 鬥羅短劇'),
+            ('嘟嘟劇場', '@DUDUJUCHANG'), ('牛牛短劇', '@niuniuduanju'),
         ])
     ),
-    '剧集': _with_year(
+    '劇集': _with_year(
         _filter_group('region', '中文', [
-            ('华语热播', '华语热播电视剧官方频道'), ('粤剧', '粤剧 剧集'), ('TVB', '@TVB'),
-            ('国剧放映社', '国剧放映社'), ('大陆', '大陆 剧集'), ('腾讯', '腾讯 剧集'),
-            ('爱奇艺', '爱奇艺 剧集'), ('优酷', '优酷 剧集'), ('芒果', '芒果TV 剧集'),
-            ('搜狐', '搜狐 剧集'), ('港台', '港台 剧集'), ('美国', '美国 剧集'),
-            ('韩国', '韩国 剧集'), ('日本', '日本 剧集'), ('英国', '英国 剧集'),
+            ('華語熱播', '華語熱播電視劇官方頻道'), ('粵劇', '粵劇 劇集'), ('TVB', '@TVB'),
+            ('國劇放映社', '國劇放映社'), ('大陸', '大陸 劇集'), ('騰訊', '騰訊 劇集'),
+            ('愛奇藝', '愛奇藝 劇集'), ('優酷', '優酷 劇集'), ('芒果', '芒果TV 劇集'),
+            ('搜狐', '搜狐 劇集'), ('港臺', '港臺 劇集'), ('美國', '美國 劇集'),
+            ('韓國', '韓國 劇集'), ('日本', '日本 劇集'), ('英國', '英國 劇集'),
         ]),
-        _filter_group('platform', '平台', [
+        _filter_group('platform', '平臺', [
             ('Netflix', 'netflix drama'), ('Disney', 'disney drama'), ('Apple', 'apple drama'),
             ('Amazon', 'amazon drama'), ('HBO', 'hbo drama'),
         ])
     ),
-    '电影': _with_year(
-        _filter_group('region', '地区/平台', [
-            ('大陆', '大陆 电影'), ('腾讯', '腾讯 电影'), ('爱奇艺', '爱奇艺 电影'),
-            ('优酷', '优酷 电影'), ('芒果', '芒果TV 电影'), ('搜狐', '搜狐 电影'),
-            ('港台', '港台 电影'), ('美国', '美国 movie'), ('韩国', '韩国 电影'),
-            ('日本', '日本 电影'), ('英国', '英国 movie'),
+    '電影': _with_year(
+        _filter_group('region', '地區/平臺', [
+            ('大陸', '大陸 電影'), ('騰訊', '騰訊 電影'), ('愛奇藝', '愛奇藝 電影'),
+            ('優酷', '優酷 電影'), ('芒果', '芒果TV 電影'), ('搜狐', '搜狐 電影'),
+            ('港臺', '港臺 電影'), ('美國', '美國 movie'), ('韓國', '韓國 電影'),
+            ('日本', '日本 電影'), ('英國', '英國 movie'),
         ]),
-        _filter_group('platform', '平台', [
+        _filter_group('platform', '平臺', [
             ('YouTube Movies', 'youtube movies'), ('Netflix', 'netflix movie'), ('Disney', 'disney movie'),
             ('Apple', 'apple movie'), ('Amazon', 'amazon movie'), ('HBO', 'hbo movie'),
         ])
     ),
-    '纪录片': _with_year(
-        _filter_group('topic', '主题', [
-            ('历史', '历史 纪录片'), ('野性', '野性 纪录片 wild documentary'),
-            ('地球', '地球 纪录片 earth documentary'), ('宇宙', '宇宙 纪录片 universe documentary'),
-            ('海洋', '海洋 纪录片 oceans documentary'), ('人文', '人文 纪录片'),
-            ('战争', '战争 纪录片 war documentary'), ('BBC', 'BBC 纪录片 documentary'),
-            ('国家地理', '国家地理 National Geographic documentary'), ('Netflix', 'netflix 纪录片 documentary'),
+    '紀錄片': _with_year(
+        _filter_group('topic', '主題', [
+            ('歷史', '歷史 紀錄片'), ('野性', '野性 紀錄片 wild documentary'),
+            ('地球', '地球 紀錄片 earth documentary'), ('宇宙', '宇宙 紀錄片 universe documentary'),
+            ('海洋', '海洋 紀錄片 oceans documentary'), ('人文', '人文 紀錄片'),
+            ('戰爭', '戰爭 紀錄片 war documentary'), ('BBC', 'BBC 紀錄片 documentary'),
+            ('國家地理', '國家地理 National Geographic documentary'), ('Netflix', 'netflix 紀錄片 documentary'),
         ])
     ),
-    '放松': [
-        _filter_group('topic', '主题', [
-            ('冥想', '冥想 放松 meditation relax'), ('睡眠', '睡眠 放松 sleep relax'),
-            ('白噪音', '白噪音 放松 white noise'), ('自然声音', '自然 声音 放松 nature sounds'),
-            ('雨声', '雨声 放松 rain sounds'), ('海浪', '海浪 放松 ocean waves'),
+    '放鬆': [
+        _filter_group('topic', '主題', [
+            ('冥想', '冥想 放鬆 meditation relax'), ('睡眠', '睡眠 放鬆 sleep relax'),
+            ('白噪音', '白噪音 放鬆 white noise'), ('自然聲音', '自然 聲音 放鬆 nature sounds'),
+            ('雨聲', '雨聲 放鬆 rain sounds'), ('海浪', '海浪 放鬆 ocean waves'),
         ])
     ],
     '4K': [
-        _filter_group('topic', '主题', [
-            ('风景', '4K 风景 scenery'), ('城市', '4K 城市 city walk'), ('旅行', '4K travel'),
-            ('动物', '4K wildlife animals'), ('航拍', '4K drone aerial'), ('演示片', '4K demo video'),
+        _filter_group('topic', '主題', [
+            ('風景', '4K 風景 scenery'), ('城市', '4K 城市 city walk'), ('旅行', '4K travel'),
+            ('動物', '4K wildlife animals'), ('航拍', '4K drone aerial'), ('演示片', '4K demo video'),
         ])
     ],
     'HDR': [
-        _filter_group('topic', '主题', [
-            ('风景', 'HDR 风景 scenery'), ('自然', 'HDR nature'), ('动物', 'HDR wildlife animals'),
-            ('城市', 'HDR city'), ('演示片', 'HDR demo video'), ('放松', 'HDR relax'),
+        _filter_group('topic', '主題', [
+            ('風景', 'HDR 風景 scenery'), ('自然', 'HDR nature'), ('動物', 'HDR wildlife animals'),
+            ('城市', 'HDR city'), ('演示片', 'HDR demo video'), ('放鬆', 'HDR relax'),
         ])
     ],
     '自然': [
-        _filter_group('topic', '主题', [
-            ('风景', '大自然 风景 nature scenery'), ('动物世界', '动物世界 wildlife documentary'),
+        _filter_group('topic', '主題', [
+            ('風景', '大自然 風景 nature scenery'), ('動物世界', '動物世界 wildlife documentary'),
             ('海洋', '海洋 自然 ocean nature'), ('森林', '森林 自然 forest nature'),
-            ('鸟类', '鸟类 自然 birds nature'), ('地球', '地球 自然 earth nature'),
-            ('国家地理', 'National Geographic nature wildlife'), ('BBC Earth', 'BBC Earth nature'),
+            ('鳥類', '鳥類 自然 birds nature'), ('地球', '地球 自然 earth nature'),
+            ('國家地理', 'National Geographic nature wildlife'), ('BBC Earth', 'BBC Earth nature'),
         ])
     ],
     '16K HDR': [
-        _filter_group('topic', '风景', [
-            ('运动', 'GoPro 极限自行车 翼装飞行'), ('风景', 'hdr 大自然 风景'),
-            ('Links TV', '@linksphotograph Links TV hdr'), ('放松', 'hdr 放松'),
-            ('动物世界', 'hdr Carnivorous Animals 动物世界'), ('深海世界', 'hdr Invertebrate Fish 深海世界'),
-            ('飞禽走兽', 'hdr Birds of Prey Birds'), ('生物世界', 'hdr Amphibians Reptiles 生物世界'),
+        _filter_group('topic', '風景', [
+            ('運動', 'GoPro 極限自行車 翼裝飛行'), ('風景', 'hdr 大自然 風景'),
+            ('Links TV', '@linksphotograph Links TV hdr'), ('放鬆', 'hdr 放鬆'),
+            ('動物世界', 'hdr Carnivorous Animals 動物世界'), ('深海世界', 'hdr Invertebrate Fish 深海世界'),
+            ('飛禽走獸', 'hdr Birds of Prey Birds'), ('生物世界', 'hdr Amphibians Reptiles 生物世界'),
         ])
     ],
     '科技': [
-        _filter_group('topic', '主题', [
-            ('AI', '人工智能 AI technology'), ('数码', '数码 科技 technology'),
-            ('手机', '手机 评测 technology'), ('电脑', '电脑 科技 technology'),
-            ('汽车科技', '汽车 科技 technology'), ('太空', '航天 太空 technology'),
+        _filter_group('topic', '主題', [
+            ('AI', '人工智能 AI technology'), ('數碼', '數碼 科技 technology'),
+            ('手機', '手機 評測 technology'), ('電腦', '電腦 科技 technology'),
+            ('汽車科技', '汽車 科技 technology'), ('太空', '航天 太空 technology'),
         ])
     ],
-    '解说': [
-        _filter_group('channel', '频道主', [('宇哥侃故事', '@yuge'), ('零度解说', '@lingdujieshuo')])
+    '解說': [
+        _filter_group('channel', '頻道主', [('宇哥侃故事', '@yuge'), ('零度解說', '@lingdujieshuo')])
     ],
 }
 
@@ -226,7 +226,7 @@ class YouTubeLite:
         player_url = self._extract_player_url(page)
         api_key = ytcfg.get('INNERTUBE_API_KEY') or self._search(r'"INNERTUBE_API_KEY":"([^"]+)"', page)
         visitor_data = self._extract_visitor_data(ytcfg, player_response)
-        # ANDROID_VR 返回明文 URL，不需要下载 base.js 提取 signatureTimestamp。
+        # ANDROID_VR 返回明文 URL，不需要下載 base.js 提取 signatureTimestamp。
         sts = None
         debug_log('page parsed', {'has_ytcfg': bool(ytcfg), 'has_initial_pr': bool(player_response), 'initial_status': (player_response.get('playabilityStatus') or {}).get('status'), 'initial_has_streaming': bool(player_response.get('streamingData')), 'has_api_key': bool(api_key), 'has_visitor': bool(visitor_data), 'sts': sts, 'player_url': player_url})
         context = ytcfg.get('INNERTUBE_CONTEXT') or {
@@ -272,7 +272,7 @@ class YouTubeLite:
                 formats.append(item)
         debug_log('normalized formats', {'count': len(formats), 'cipher_count': cipher_count, 'progressive': len([x for x in formats if x.get('vcodec') != 'none' and x.get('acodec') != 'none'])})
         if not formats:
-            raise Exception('未获取到可用播放地址')
+            raise Exception('未獲取到可用播放地址')
         data = {
             'id': video_id,
             'title': details.get('title') or video_id,
@@ -293,7 +293,7 @@ class YouTubeLite:
             m = re.search(pattern, text)
             if m:
                 return m.group(1)
-        raise Exception('无法识别 YouTube 视频 ID')
+        raise Exception('無法識別 YouTube 視頻 ID')
     def _client_name_id(self, client_name):
         return {
             'WEB': 1,
@@ -350,8 +350,8 @@ class YouTubeLite:
             candidates = all_videos
         if not candidates:
             return None
-        # 画质优先，编码顺序 VP9/HDR > H264 > AV1。保留 VP9 Profile 2 HDR，
-        # 只把 AV1 放到最后，避免默认选到 itag 701/702 的超大 AV1 分段。
+        # 畫質優先，編碼順序 VP9/HDR > H264 > AV1。保留 VP9 Profile 2 HDR，
+        # 只把 AV1 放到最後，避免默認選到 itag 701/702 的超大 AV1 分段。
         candidates.sort(key=lambda x: (
             self._video_codec_priority(x),
             int(x.get('height') or 0),
@@ -534,7 +534,7 @@ class YouTubeLite:
                     data['_client_name'] = client_name
                     data['_client_ua'] = client_ua
                     results.append(data)
-                    # VR 明文格式最完整，成功后立即返回，避免再串行请求 4 个客户端。
+                    # VR 明文格式最完整，成功後立即返回，避免再串行請求 4 個客戶端。
                     if client_name == 'ANDROID_VR' and direct_video:
                         debug_log('player api fast return', {'client': client_name, 'direct_video': len(direct_video)})
                         return results
@@ -861,7 +861,7 @@ class YouTubeLite:
 
 class Spider(Spider):
     def getName(self):
-        return 'YouTube视频'
+        return 'YouTube視頻'
 
     def init(self, extend):
         try:
@@ -983,10 +983,10 @@ class Spider(Spider):
                 headers = self.header.copy()
                 headers.update(playable.get('headers') or {})
                 return {'parse': 0, 'jx': 0, 'url': playable['url'], 'header': headers}
-            raise Exception(f'没有可直接播放的 {quality} 视频流格式')
+            raise Exception(f'沒有可直接播放的 {quality} 視頻流格式')
         except Exception as e:
             debug_log('playerContent error', repr(e))
-            print(f'[YouTubeLite] 解析失败: {e}')
+            print(f'[YouTubeLite] 解析失敗: {e}')
             res = {'parse': 1, 'url': f'https://www.youtube.com/embed/{video_id}?autoplay=1', 'header': json.dumps(self.header)}
             if self.proxy_str:
                 res['proxy'] = self.proxy_str
@@ -1008,7 +1008,7 @@ class Spider(Spider):
         debug_log('proxy single request', {'vid': vid, 'range': params.get('range'), 'keys': sorted(list(params.keys()))[:20]})
         data = self.getCache(f'yt_single_{vid}') if vid else None
         if not data:
-            return [404, 'text/plain', '播放缓存已过期或不存在']
+            return [404, 'text/plain', '播放緩存已過期或不存在']
         target_url = data.get('url')
         if not target_url:
             return [404, 'text/plain', '播放地址不存在']
@@ -1032,14 +1032,14 @@ class Spider(Spider):
             return [r.status_code, content_type, r.content, resp_headers]
         except Exception as e:
             debug_log('proxy single error', repr(e))
-            return [500, 'text/plain', f'代理播放失败: {str(e)}']
+            return [500, 'text/plain', f'代理播放失敗: {str(e)}']
 
     def _proxy_mpd(self, params):
         vid = params.get('vid')
         quality = params.get('quality') or '1080p'
         data = self.getCache(f'yt_{vid}_{quality}') if vid else None
         if not data:
-            return [404, 'text/plain', '视频缓存已过期或不存在']
+            return [404, 'text/plain', '視頻緩存已過期或不存在']
         audio_url = data.get('audio_url')
         duration = data.get('duration') or 0
         video_tracks = data.get('video_tracks') or [data.get('video_item') or {}]
@@ -1084,7 +1084,7 @@ class Spider(Spider):
         track = params.get('track')
         data = self.getCache(f'yt_{vid}_{quality}') if vid else None
         if not data or track not in ('video', 'audio'):
-            return [404, 'text/plain', '媒体不存在']
+            return [404, 'text/plain', '媒體不存在']
         if track == 'video':
             wanted_itag = str(params.get('itag') or '')
             tracks = data.get('video_tracks') or [data.get('video_item') or {}]
@@ -1111,7 +1111,7 @@ class Spider(Spider):
                 resp_headers['Content-Length'] = r.headers.get('content-length')
             return [r.status_code, content_type, r.content, resp_headers]
         except Exception as e:
-            return [500, 'text/plain', f'代理媒体失败: {str(e)}']
+            return [500, 'text/plain', f'代理媒體失敗: {str(e)}']
 
     def _normalize_category_id(self, cid):
         raw = str(cid or '').strip()

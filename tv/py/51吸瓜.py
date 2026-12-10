@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# by @嗷呜
+# by @嗷嗚
 import colorsys
 import json
 import random
@@ -105,10 +105,10 @@ class Spider(Spider):
             if data('.dplayer'):
                 for c, k in enumerate(data('.dplayer').items(), start=1):
                     config = json.loads(k.attr('data-config'))
-                    plist.append(f"视频{c}${did}_dm_{config['video']['url']}")
+                    plist.append(f"視頻{c}${did}_dm_{config['video']['url']}")
             vod['vod_play_url']='#'.join(plist)
         except:
-            vod['vod_play_url']=f"可能没有视频${url}"
+            vod['vod_play_url']=f"可能沒有視頻${url}"
         return {'list':[vod]}
 
     def searchContent(self, key, quick, pg="1"):
@@ -135,7 +135,7 @@ class Spider(Spider):
                         times+=float(i.split(':')[-1].replace(',',''))
                 thread = threading.Thread(target=self.some_background_task, args=(path,int(times)))
                 thread.start()
-                print('[INFO] 获取视频时长成功', times)
+                print('[INFO] 獲取視頻時長成功', times)
                 return [200, 'text/plain', data]
             elif 'xdm' in xtype:
                 url=f"{self.host}{unquote(param['path'])}"
@@ -175,7 +175,7 @@ class Spider(Spider):
 
     def xml(self, dms,times):
         try:
-            tsrt=f'共有{len(dms)}条弹幕来袭！！！'
+            tsrt=f'共有{len(dms)}條彈幕來襲！！！'
             danmustr = f'<?xml version="1.0" encoding="UTF-8"?>\n<i>\n\t<chatserver>chat.xtdm.com</chatserver>\n\t<chatid>88888888</chatid>\n\t<mission>0</mission>\n\t<maxlimit>99999</maxlimit>\n\t<state>0</state>\n\t<real_name>0</real_name>\n\t<source>k-v</source>\n'
             danmustr += f'\t<d p="0,5,25,16711680,0">{tsrt}</d>\n'
             for i in range(len(dms)):
@@ -193,7 +193,7 @@ class Spider(Spider):
             return [500, 'text/html', '']
 
     def get_color(self):
-        # 10% 概率随机颜色, 90% 概率白色
+        # 10% 概率隨機顏色, 90% 概率白色
         if random.random() < 0.1:
             h = random.random()
             s = random.uniform(0.7, 1.0)
@@ -213,7 +213,7 @@ class Spider(Spider):
             encoded_bytes = b64encode(text_bytes)
             return encoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64编码错误: {str(e)}")
+            print(f"Base64編碼錯誤: {str(e)}")
             return ""
 
     def d64(self, encoded_text):
@@ -222,7 +222,7 @@ class Spider(Spider):
             decoded_bytes = b64decode(encoded_bytes)
             return decoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64解码错误: {str(e)}")
+            print(f"Base64解碼錯誤: {str(e)}")
             return ""
 
     def gethosts(self):
@@ -244,8 +244,20 @@ class Spider(Spider):
             html = pq(b64decode(html_match.group(1)).decode())('script').eq(-4).text()
             return self.hstr(html)
         except Exception as e:
-            self.log(f"获取: {str(e)}")
-            return ""
+            self.log(f"獲取: {str(e)}")
+            try:
+                data = pq(requests.get(url, headers=self.headers, proxies=self.proxies).content)
+                for a in data('a').items():
+                    href = a.attr('href') or ''
+                    if href.startswith('https://51cg1.com'):
+                        return href.rstrip('/')
+                for a in data('a').items():
+                    href = a.attr('href') or ''
+                    if '51cg' in href and href.startswith('http'):
+                        return href.rstrip('/')
+            except Exception:
+                pass
+            return 'https://51cg1.com'
 
     def getcnh(self):
         data=pq(requests.get(f"{self.host}/homeway.html", headers=self.headers,proxies=self.proxies).content)
@@ -304,7 +316,7 @@ class Spider(Spider):
             return json.loads(result_json)
     
         except Exception as e:
-            self.log(f"执行失败: {e}")
+            self.log(f"執行失敗: {e}")
             return []
 
     def get_domains(self):
@@ -386,8 +398,8 @@ class Spider(Spider):
         for k in data.items():
             a=k.attr('href')
             b=k('h2').text()
-            c=k('span[itemprop="datePublished"]').text()
-            if a and b and c:
+            c=k('span[itemprop="datePublished"]').text() or k('.post-meta, .entry-meta, time').text()
+            if a and b:
                 videos.append({
                     'vod_id': f"{a}{'@folder' if l else ''}",
                     'vod_name': b.replace('\n', ' '),

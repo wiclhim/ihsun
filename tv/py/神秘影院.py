@@ -46,7 +46,7 @@ class Spider(BaseSpile):
             return ""
 
     def img_url(self, url):
-        """格式化图片URL"""
+        """格式化圖片URL"""
         if not url:
             return ""
         if url.startswith("//"):
@@ -68,7 +68,7 @@ class Spider(BaseSpile):
         vid = vid.group(1)
         title = ""
 
-        # 解密标题
+        # 解密標題
         if p := el.find('p'):
             if s := p.find('script'):
                 if s.string:
@@ -82,11 +82,11 @@ class Spider(BaseSpile):
                         title = de
                         break
         
-        title = title or "未知标题"
-        if title != "未知标题":
+        title = title or "未知標題"
+        if title != "未知標題":
             self.cache[vid] = title
 
-        # 图片
+        # 圖片
         img = ""
         if node := el.select_one("img"):
             img = node.get("data-src") or node.get("src") or ""
@@ -100,7 +100,7 @@ class Spider(BaseSpile):
         }
 
     def get_title(self, vid):
-        """从缓存或首页获取标题"""
+        """從緩存或首頁獲取標題"""
         if vid in self.cache:
             return self.cache[vid]
         
@@ -121,12 +121,12 @@ class Spider(BaseSpile):
     def homeContent(self, filter):
         return {
             "class": [
-                {"type_name": "国产", "type_id": "1"},
+                {"type_name": "國產", "type_id": "1"},
                 {"type_name": "日本", "type_id": "2"},
-                {"type_name": "韩国", "type_id": "3"},
-                {"type_name": "欧美", "type_id": "4"},
-                {"type_name": "三级", "type_id": "5"},
-                {"type_name": "动漫", "type_id": "6"},
+                {"type_name": "韓國", "type_id": "3"},
+                {"type_name": "歐美", "type_id": "4"},
+                {"type_name": "三級", "type_id": "5"},
+                {"type_name": "動漫", "type_id": "6"},
             ]
         }
 
@@ -138,7 +138,7 @@ class Spider(BaseSpile):
         videos = [v for v in (self.parse(el) for el in soup.select(".vodbox, .stui-vodlist__box, .vodlist__box, .video-card, .item")) if v]
         
         if not videos:
-            videos = [{"vod_id": v, "vod_name": "未知标题", "vod_pic": self.img_url(f"{self.image_host}/{v}.jpg"), "vod_remarks": ""} 
+            videos = [{"vod_id": v, "vod_name": "未知標題", "vod_pic": self.img_url(f"{self.image_host}/{v}.jpg"), "vod_remarks": ""} 
                      for v in re.findall(r'\[]\(/vid/(\d+)\.html\)', html)]
         
         return {"list": videos}
@@ -156,7 +156,7 @@ class Spider(BaseSpile):
         videos = [v for v in (self.parse(el) for el in soup.select(".vodbox, .stui-vodlist__box, .vodlist__box, .video-card, .item")) if v]
         
         if not videos:
-            videos = [{"vod_id": v, "vod_name": "未知标题", "vod_pic": self.img_url(f"{self.image_host}/{v}.jpg"), "vod_remarks": ""} 
+            videos = [{"vod_id": v, "vod_name": "未知標題", "vod_pic": self.img_url(f"{self.image_host}/{v}.jpg"), "vod_remarks": ""} 
                      for v in re.findall(r'\[]\(/vid/(\d+)\.html\)', html)]
         
         last = max([int(m.group(1)) for a in soup.select("a[href*='list/']") if (m := re.search(r"/list/\d+/(\d+)\.html", a.get("href", "")))], default=int(pg))
@@ -189,7 +189,7 @@ class Spider(BaseSpile):
         videos = [v for v in (self.parse(el) for el in soup.select(".vodbox, .stui-vodlist__box, .vodlist__box, .video-card, .item")) if v]
         
         if not videos:
-            videos = [{"vod_id": v, "vod_name": "未知标题", "vod_pic": self.img_url(f"{self.image_host}/{v}.jpg"), "vod_remarks": ""} 
+            videos = [{"vod_id": v, "vod_name": "未知標題", "vod_pic": self.img_url(f"{self.image_host}/{v}.jpg"), "vod_remarks": ""} 
                      for v in re.findall(r'\[]\(/vid/(\d+)\.html\)', html)]
         
         last = max([int(m.group(1)) for a in soup.select("a[href*='so.html'], .pagination a, .page-link") 
@@ -204,7 +204,7 @@ class Spider(BaseSpile):
         
         soup = BeautifulSoup(html, "html.parser")
         
-        # 标题
+        # 標題
         title = self.get_title(vid)
         if not title:
             if t := soup.find('title'):
@@ -216,9 +216,9 @@ class Spider(BaseSpile):
                         title = txt
                         break
         
-        title = title or f"视频{vid}"
+        title = title or f"視頻{vid}"
         
-        # 图片
+        # 圖片
         pic = ""
         for sel in ['.picbox img', '.vodimg img', '.video-pic img', '.poster img', 'img[data-id]']:
             if (node := soup.select_one(sel)) and (p := node.get("data-src") or node.get("src")) and 'favicon' not in p.lower():
@@ -231,7 +231,7 @@ class Spider(BaseSpile):
         
         pic = pic or f"{self.image_host}/{vid}.jpg"
         
-        # 简介
+        # 簡介
         desc = soup.select_one(".vodinfo, .video-info, .content, .intro, .description")
         desc = desc.get_text(strip=True) if desc else ""
         
@@ -240,8 +240,8 @@ class Spider(BaseSpile):
             "vod_name": title,
             "vod_pic": self.img_url(pic),
             "vod_content": desc,
-            "vod_play_from": "七哥比较瑟",
-            "vod_play_url": f"狗哥特别瑟${vid}@@0@@1",
+            "vod_play_from": "七哥比較瑟",
+            "vod_play_url": f"狗哥特別瑟${vid}@@0@@1",
         }]}
 
     def playerContent(self, flag, id, vipFlags):

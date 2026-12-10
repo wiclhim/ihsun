@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# by @嗷呜
+# by @嗷嗚
 import json
 import re
 import sys
@@ -98,11 +98,11 @@ class Spider(Spider):
                 f'{self.hosts["bili"][0]}/room/v1/Area/getList?need_entrance=1&parent_id=0',
                 headers=self.gethr(0, 'bili')
             ).json()
-            return ('bili', [{'key': 'cate', 'name': '分类',
+            return ('bili', [{'key': 'cate', 'name': '分類',
                               'value': [{'n': i['name'], 'v': str(i['id'])}
                                         for i in self.blfdata['data']]}])
         except Exception as e:
-            print(f"bili处理错误: {e}")
+            print(f"bili處理錯誤: {e}")
             return 'bili', None
 
     def process_douyin(self):
@@ -118,15 +118,15 @@ class Spider(Spider):
                         json_str = json_str.replace('\\"', '"')
                         try:
                             self.dyifdata = json.loads(json_str)
-                            return ('douyin', [{'key': 'cate', 'name': '分类',
+                            return ('douyin', [{'key': 'cate', 'name': '分類',
                                                 'value': [{'n': i['partition']['title'],
                                                            'v': f"{i['partition']['id_str']}@@{i['partition']['title']}"}
                                                           for i in self.dyifdata['categoryData']]}])
                         except json.JSONDecodeError as e:
-                            print(f"douyin解析错误: {e}")
+                            print(f"douyin解析錯誤: {e}")
             return 'douyin', None
         except Exception as e:
-            print(f"douyin请求或处理错误: {e}")
+            print(f"douyin請求或處理錯誤: {e}")
             return 'douyin', None
 
     def process_douyu(self):
@@ -135,27 +135,27 @@ class Spider(Spider):
                 f'{self.referers["douyu"]}/api/cate/list',
                 headers=self.headers[1]
             ).json()
-            return ('douyu', [{'key': 'cate', 'name': '分类',
+            return ('douyu', [{'key': 'cate', 'name': '分類',
                                'value': [{'n': i['cate1Name'], 'v': str(i['cate1Id'])}
                                          for i in self.dyufdata['data']['cate1Info']]}])
         except Exception as e:
-            print(f"douyu错误: {e}")
+            print(f"douyu錯誤: {e}")
             return 'douyu', None
 
     def homeContent(self, filter):
         result = {}
         cateManual = {
             "虎牙": "huya",
-            "哔哩": "bili",
+            "嗶哩": "bili",
             "抖音": "douyin",
-            "斗鱼": "douyu",
-            "网易": "wangyi"
+            "鬥魚": "douyu",
+            "網易": "wangyi"
         }
         classes = []
         filters = {
-            'huya': [{'key': 'cate', 'name': '分类',
-                      'value': [{'n': '网游', 'v': '1'}, {'n': '单机', 'v': '2'},
-                                {'n': '娱乐', 'v': '8'}, {'n': '手游', 'v': '3'}]}]
+            'huya': [{'key': 'cate', 'name': '分類',
+                      'value': [{'n': '網遊', 'v': '1'}, {'n': '單機', 'v': '2'},
+                                {'n': '娛樂', 'v': '8'}, {'n': '手遊', 'v': '3'}]}]
         }
 
         with ThreadPoolExecutor(max_workers=3) as executor:
@@ -287,7 +287,7 @@ class Spider(Spider):
                         f"{tid}@@{i['profileRoom']}",
                         i.get('introduction'),
                         i.get('screenshot'),
-                        str(int(i.get('totalCount', '1')) / 10000) + '万',
+                        str(int(i.get('totalCount', '1')) / 10000) + '萬',
                         0,
                         i.get('nick'),
                         style={"type": "rect", "ratio": 1.33}
@@ -361,7 +361,7 @@ class Spider(Spider):
                     vod_id=f"{tid}@@{i['rid']}",
                     vod_name=i.get('rn'),
                     vod_pic=i.get('rs16'),
-                    vod_year=str(int(i.get('ol', 1)) / 10000) + '万',
+                    vod_year=str(int(i.get('ol', 1)) / 10000) + '萬',
                     vod_remarks=i.get('nn'),
                     style={"type": "rect", "ratio": 1.33}
                 )
@@ -388,13 +388,13 @@ class Spider(Spider):
 
             def get_quality_name(vbr):
                 if vbr <= 600:
-                    return "标清"
+                    return "標清"
                 elif vbr <= 1000:
                     return "高清"
                 elif vbr <= 2000:
                     return "超清"
                 else:
-                    return "蓝光"
+                    return "藍光"
 
             data = json.loads(vdata)['props']['pageProps']['roomInfoInitData']
             name = data['live'].get('title', ids[0])
@@ -416,7 +416,7 @@ class Spider(Spider):
             plists = []
             names = []
             for i, (cdn_name, stream_list) in enumerate(all_streams.items(), 1):
-                names.append(f'线路{i}')
+                names.append(f'線路{i}')
                 pstr = f"{name}${ids[0]}@@{self.e64(json.dumps(stream_list))}"
                 plists.append(pstr)
             vod['vod_play_from'] = "$$$".join(names)
@@ -476,7 +476,7 @@ class Spider(Spider):
 
             for stream_type, stream_data in data.items():
                 if isinstance(stream_data, dict) and 'multiLine' in stream_data and 'rateArray' in stream_data:
-                    names.append(f"线路{len(names) + 1}")
+                    names.append(f"線路{len(names) + 1}")
                     qualities = sorted(
                         stream_data['rateArray'],
                         key=lambda x: (x['iBitRate'], x['sDisplayName']),
@@ -556,7 +556,7 @@ class Spider(Spider):
                 if format_urls:
                     plist.append('#'.join(format_urls))
 
-            names = ['线路1', '线路2'][:len(plist)]
+            names = ['線路1', '線路2'][:len(plist)]
             vod['vod_play_from'] = "$$$".join(names)
             vod['vod_play_url'] = "$$$".join(plist)
             return vod
@@ -584,7 +584,7 @@ class Spider(Spider):
             plist = []
             names = []
             for i,x in enumerate(nubdata['data']['cdnsWithName']):
-                names.append(f'线路{i+1}')
+                names.append(f'線路{i+1}')
                 d = {'sign': sign, 'cdn': x['cdn'], 'id': ids[1]}
                 plist.append(
                     f'{vname}${ids[0]}@@{self.e64(json.dumps(d))}@@{self.e64(json.dumps(nubdata["data"]["multirates"]))}')
@@ -638,7 +638,7 @@ class Spider(Spider):
                     for codec in format_item['codec']:
                         for url_info in codec['url_info']:
                             full_url = f"{url_info['host']}/{codec['base_url'].lstrip('/')}{url_info['extra']}"
-                            urls.extend([f"线路{line_index}", full_url])
+                            urls.extend([f"線路{line_index}", full_url])
                             line_index += 1
             return 0, urls
         except Exception as e:
@@ -699,7 +699,7 @@ class Spider(Spider):
             encoded_bytes = b64encode(text_bytes)
             return encoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64编码错误: {str(e)}")
+            print(f"Base64編碼錯誤: {str(e)}")
             return ""
 
     def d64(self, encoded_text):
@@ -708,7 +708,7 @@ class Spider(Spider):
             decoded_bytes = b64decode(encoded_bytes)
             return decoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64解码错误: {str(e)}")
+            print(f"Base64解碼錯誤: {str(e)}")
             return ""
 
     def josn_to_params(self, params, skip_empty=False):
@@ -751,7 +751,7 @@ class Spider(Spider):
         try:
             return pq(data)
         except Exception as e:
-            print(f"解析页面错误: {str(e)}")
+            print(f"解析頁面錯誤: {str(e)}")
             return pq(data.encode('utf-8'))
 
     def gethr(self, index, rf='', zr=''):
@@ -763,6 +763,6 @@ class Spider(Spider):
         return headers
 
     def handle_exception(self, e):
-        print(f"报错: {str(e)}")
-        return {'vod_play_from': '哎呀翻车啦', 'vod_play_url': f'翻车啦${self.excepturl}'}
+        print(f"報錯: {str(e)}")
+        return {'vod_play_from': '哎呀翻車啦', 'vod_play_url': f'翻車啦${self.excepturl}'}
 

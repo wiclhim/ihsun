@@ -26,7 +26,7 @@ class Spider(Spider):
         }
 
     # =========================================================
-    # 1. 顶级分类定义 (第 1 层)
+    # 1. 頂級分類定義 (第 1 層)
     # =========================================================
     def homeContent(self, filter):
         result = {}
@@ -34,20 +34,20 @@ class Spider(Spider):
             {"type_id": "new", "type_name": "🔥 最新"},
             {"type_id": "best", "type_name": "🏆 最佳影片"},
             {"type_id": "folder::pornstars", "type_name": "💃 模特列表"},
-            {"type_id": "folder::categories", "type_name": "📂 视频分类"},
-            {"type_id": "folder::tags", "type_name": "🏷️ 标签"}
+            {"type_id": "folder::categories", "type_name": "📂 視頻分類"},
+            {"type_id": "folder::tags", "type_name": "🏷️ 標籤"}
         ]
         result['class'] = classes
         return result
 
-    # 2. 首页推荐数据
+    # 2. 首頁推薦數據
     def homeVideoContent(self):
         url = "https://cn.xgroovy.com"
         rsp = self.fetch(url, headers=self.getHeaders())
         return {'list': self._parse_list(rsp.text)}
 
     # =========================================================
-    # 3. 分类/穿透路由控制 (第 2 层 和 第 3 层)
+    # 3. 分類/穿透路由控制 (第 2 層 和 第 3 層)
     # =========================================================
     def categoryContent(self, tid, pg, filter, extend):
         if tid.startswith("folder::"):
@@ -123,7 +123,7 @@ class Spider(Spider):
         }
 
     # =========================================================
-    # 4. 详情页解析 (第 4 层) - 多清晰度选集优化
+    # 4. 詳情頁解析 (第 4 層) - 多清晰度選集優化
     # =========================================================
     def detailContent(self, ids):
         vod_id = ids[0]
@@ -142,7 +142,7 @@ class Spider(Spider):
         if img_node:
             pic = img_node.get('poster') or img_node.get('content', '')
 
-        # 匹配视频标签下的所有 source 获得多清晰度
+        # 匹配視頻標籤下的所有 source 獲得多清晰度
         play_sources = []
         sources = soup.select("video#main_video source, #kt_player source, video source")
         
@@ -155,13 +155,13 @@ class Spider(Spider):
         if play_sources:
             play_url_str = "#".join(play_sources)
         else:
-            play_url_str = f"在线播放${vod_id}"
+            play_url_str = f"在線播放${vod_id}"
 
         vod = {
             "vod_id": vod_id,
             "vod_name": title,
             "vod_pic": pic,
-            "type_name": "视频",
+            "type_name": "視頻",
             "vod_year": "",
             "vod_area": "",
             "vod_remarks": "",
@@ -181,7 +181,7 @@ class Spider(Spider):
         return {'list': self._parse_list(rsp.text)}
 
     # =========================================================
-    # 6. 播放直链提取
+    # 6. 播放直鏈提取
     # =========================================================
     def playerContent(self, flag, id, vipFlags):
         if id.startswith('http'):
@@ -218,7 +218,7 @@ class Spider(Spider):
             }
 
     # =========================================================
-    # 内部 HTML 解析提取方法
+    # 內部 HTML 解析提取方法
     # =========================================================
 
     def _parse_models_folder(self, html):
@@ -277,7 +277,7 @@ class Spider(Spider):
                 "vod_name": title,
                 "vod_pic": pic,
                 "vod_tag": "folder",
-                "vod_remarks": "分类"
+                "vod_remarks": "分類"
             })
         return folders
 
@@ -298,7 +298,7 @@ class Spider(Spider):
                 continue
 
             span_tag = a_tag.select_one("span")
-            remarks = span_tag.text.strip() if span_tag else "标签"
+            remarks = span_tag.text.strip() if span_tag else "標籤"
 
             tag_name = ""
             if a_tag.contents:

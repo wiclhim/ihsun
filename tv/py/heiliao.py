@@ -9,7 +9,7 @@ from base.spider import Spider as BaseSpider
 class Spider(BaseSpider):
 
     def getName(self):
-        return "黑料网"
+        return "黑料網"
 
     def isVideoFormat(self, url):
         if not url:
@@ -30,16 +30,16 @@ class Spider(BaseSpider):
     }
     host = 'https://heiliao.com'
     cat_map = {
-        'hlcg': '最新黑料', 'jrrs': '今日热瓜', 'jqrm': '热门黑料', 'lsdg': '经典黑料',
-        'xycg': '校园黑料', 'whhl': '网红黑料', 'fczq': '反差专区', 'ycsq': '原创社区',
-        'mxcw': '明星丑闻', 'mrds': '每日大赛', 'qqqw': '全球奇闻', 'ttsq': '推特社区',
-        'ysdj': '影视短剧', 'whhj': '网黄合集', 'shxw': '社会新闻', 'thzq': '探花专区',
-        'cpcd': '厕拍抄底', 'yqby': '有求必应', 'syzy': '深夜综艺', 'djbl': '独家爆料',
-        'jqxs': '黑料小说', 'gchl': '官场爆料', 'hlkt': '黑料课堂', 'hlbg': '黑料爆改',
-        'ttzz': '桃图杂志', 'mrrb': '日榜黑料', 'zbjx': '周榜精选', 'ybrg': '月榜热瓜',
+        'hlcg': '最新黑料', 'jrrs': '今日熱瓜', 'jqrm': '熱門黑料', 'lsdg': '經典黑料',
+        'xycg': '校園黑料', 'whhl': '網紅黑料', 'fczq': '反差專區', 'ycsq': '原創社區',
+        'mxcw': '明星醜聞', 'mrds': '每日大賽', 'qqqw': '全球奇聞', 'ttsq': '推特社區',
+        'ysdj': '影視短劇', 'whhj': '網黃合集', 'shxw': '社會新聞', 'thzq': '探花專區',
+        'cpcd': '廁拍抄底', 'yqby': '有求必應', 'syzy': '深夜綜藝', 'djbl': '獨家爆料',
+        'jqxs': '黑料小說', 'gchl': '官場爆料', 'hlkt': '黑料課堂', 'hlbg': '黑料爆改',
+        'ttzz': '桃圖雜誌', 'mrrb': '日榜黑料', 'zbjx': '周榜精選', 'ybrg': '月榜熱瓜',
     }
     ad_ids = {'39668', '8148', '8147', '8150', '8146', '38757', '41525', '109358', '109356'}
-    ad_keywords = ('黑料网最新入口', '黑料网海外主站', '黑料APP', '获取最新地址', '发送任意内容至')
+    ad_keywords = ('黑料網最新入口', '黑料網海外主站', '黑料APP', '獲取最新地址', '發送任意內容至')
 
     def init(self, extend=""):
         self.session = requests.Session()
@@ -177,9 +177,9 @@ class Spider(BaseSpider):
                     continue
                 if any(kw in line for kw in self.ad_keywords):
                     continue
-                if line.startswith('黑料网') and '最新入口' in line:
+                if line.startswith('黑料網') and '最新入口' in line:
                     continue
-                if '海外主站' in line or '中转' in line:
+                if '海外主站' in line or '中轉' in line:
                     continue
                 text_parts.append(line)
             full_text = '\n'.join(text_parts)
@@ -189,14 +189,14 @@ class Spider(BaseSpider):
             from_names = []
             ep_parts = []
             if video_eps_main:
-                from_names.append('视频')
+                from_names.append('視頻')
                 ep_parts.append('#'.join(video_eps_main))
                 if video_eps_backup:
-                    from_names.append('备用')
+                    from_names.append('備用')
                     ep_parts.append('#'.join(video_eps_backup))
             if img_urls:
-                from_names.append('图文')
-                ep_parts.append(f'图片$pics://{"&&".join(img_urls)}')
+                from_names.append('圖文')
+                ep_parts.append(f'圖片$pics://{"&&".join(img_urls)}')
             if from_names:
                 vod = {
                     "vod_id": vid, "vod_name": title, "vod_remarks": "",
@@ -210,7 +210,7 @@ class Spider(BaseSpider):
                     "vod_id": vid, "vod_name": title, "vod_remarks": "",
                     "vod_pic": pic, "vod_content": full_text[:500],
                     "vod_play_from": "文字",
-                    "vod_play_url": f"阅读${short}",
+                    "vod_play_url": f"閱讀${short}",
                 }
             return {"list": [vod]}
         except:
@@ -228,16 +228,16 @@ class Spider(BaseSpider):
 
     def playerContent(self, flag, id, vipFlags):
         try:
-            if flag == '视频' or flag == '备用':
+            if flag == '視頻' or flag == '備用':
                 return {"parse": 0, "url": id, "header": self.headers, "position": "0"}
-            if flag == '图文' or id.startswith('pics://'):
-                return {"parse": 0, "playUrl": "", "url": id.replace('图片', ''), "header": self.headers, "position": "0"}
-            if flag == '文字' or '阅读' in id:
-                content = id.replace('阅读', '')
+            if flag == '圖文' or id.startswith('pics://'):
+                return {"parse": 0, "playUrl": "", "url": id.replace('圖片', ''), "header": self.headers, "position": "0"}
+            if flag == '文字' or '閱讀' in id:
+                content = id.replace('閱讀', '')
                 if '$$$' in content:
                     content = content.split('$$$')[-1]
                 nj = json.dumps({"title": content[:50], "content": content}, ensure_ascii=False)
-                return {"parse": 0, "url": f"novel://{nj}", "header": "", "vod_player": "书", "position": "0"}
+                return {"parse": 0, "url": f"novel://{nj}", "header": "", "vod_player": "書", "position": "0"}
             if id.startswith('pics://'):
                 return {"parse": 0, "playUrl": "", "url": id, "header": self.headers, "position": "0"}
             if id.startswith('http'):

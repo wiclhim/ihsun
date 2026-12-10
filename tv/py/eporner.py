@@ -23,7 +23,7 @@ class Spider(Spider):
         self.cookies = {"EPRNS": "1"}
 
     def getName(self):
-        return "EP涩"
+        return "EP澀"
 
     def isVideoFormat(self, url): 
         return True
@@ -38,8 +38,8 @@ class Spider(Spider):
         result = {}
         result['class'] = [
             {"type_id": "/cat/all/", "type_name": "最新"},
-            {"type_id": "/best-videos/", "type_name": "最佳视频"},
-            {"type_id": "/top-rated/", "type_name": "最高评分"},
+            {"type_id": "/best-videos/", "type_name": "最佳視頻"},
+            {"type_id": "/top-rated/", "type_name": "最高評分"},
             {"type_id": "/cat/4k-porn/", "type_name": "4K"},
         ]
         return result
@@ -104,7 +104,7 @@ class Spider(Spider):
             "vod_pic": thumbnail,
             "vod_remarks": duration,
             "vod_content": desc_text.strip(),
-            "vod_play_from": "书生玩剣ⁱ·*₁＇",
+            "vod_play_from": "書生玩剣ⁱ·*₁＇",
             "vod_play_url": play_url
         }
         result['list'] = [vod]
@@ -247,7 +247,7 @@ class Spider(Spider):
             duration = "".join(item.xpath('.//span[contains(@class,"mbtim")]/text()')).strip()
             videos.append({
                 "vod_id": vod_id,
-                "vod_name": title or "爱看AV",
+                "vod_name": title or "愛看AV",
                 "vod_pic": thumbnail,
                 "vod_remarks": duration
             })
@@ -295,7 +295,7 @@ class Spider(Spider):
             remarks = v.get('length_min') or ''
             videos.append({
                 "vod_id": vurl if vurl.startswith('http') else (self.host + vurl),
-                "vod_name": title or "爱看AV",
+                "vod_name": title or "愛看AV",
                 "vod_pic": thumb,
                 "vod_remarks": remarks
             })

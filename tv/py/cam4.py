@@ -19,8 +19,8 @@ class Spider(Spider):
             {"type_id": "all", "type_name": "全部"},
             {"type_id": "female", "type_name": "女性"},
             {"type_id": "male", "type_name": "男性"},
-            {"type_id": "couples", "type_name": "情侣"},
-            {"type_id": "shemale", "type_name": "变性"},
+            {"type_id": "couples", "type_name": "情侶"},
+            {"type_id": "shemale", "type_name": "變性"},
         ]
         return {"class": classes}
 
@@ -49,7 +49,7 @@ class Spider(Spider):
         for u in jRoot.get("users", []):
             title = f"{u.get('username')} ({u.get('countryCode', '')})"
             if "age" in u:
-                title += f" - {u['age']}岁"
+                title += f" - {u['age']}歲"
             if "resolution" in u:
                 res = u["resolution"].split(":")[-1]
                 title += f" [HD:{res}]"

@@ -62,9 +62,9 @@ body{margin:0;background:#111;color:#eee;font-family:sans-serif;line-height:1.6;
 .counter{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px;font-size:13px;color:#fff}
 </style></head><body>
 <div class="card"><div class="name">###NAME###</div><div class="meta">###META###</div><div class="text">###TEXT###</div></div>
-<div class="tools"><button class="btn" onclick="toCmt()">查看评论</button><button class="btn" onclick="floatCmt()">浮层评论</button></div>
+<div class="tools"><button class="btn" onclick="toCmt()">查看評論</button><button class="btn" onclick="floatCmt()">浮層評論</button></div>
 <div class="media">###MEDIA###</div>
-<div id="commentBox" class="commentBox"><div class="commentTitle">评论 ###COMMENT_COUNT###</div>###COMMENTS###</div>
+<div id="commentBox" class="commentBox"><div class="commentTitle">評論 ###COMMENT_COUNT###</div>###COMMENTS###</div>
 <div id="floatLayer" class="floatLayer">###FLOAT_COMMENTS###</div>
 <div id="overlay" class="overlay" onclick="closeZoom()"><img id="zoomedImg" src="" onclick="event.stopPropagation()"><div id="counter" class="counter"></div></div>
 <script>
@@ -469,9 +469,9 @@ class Spider(Spider):
     def homeContent(self, filter):
         return {
             "class": [
-                {"type_id": "videos", "type_name": "推荐"},
-                {"type_id": "following", "type_name": "关注用户"},
-                {"type_id": "me", "type_name": "我的主页"},
+                {"type_id": "videos", "type_name": "推薦"},
+                {"type_id": "following", "type_name": "關注用戶"},
+                {"type_id": "me", "type_name": "我的主頁"},
                 {"type_id": "x_config", "type_name": "X配置"},
             ],
             "filters": {},
@@ -503,17 +503,17 @@ class Spider(Spider):
             "list": [
                 {
                     "vod_id": "xconf::input",
-                    "vod_name": "手动输入 X Cookie",
+                    "vod_name": "手動輸入 X Cookie",
                     "vod_pic": self._img(self.X_LOGO),
-                    "vod_remarks": "已登录" if ok else "未登录",
+                    "vod_remarks": "已登錄" if ok else "未登錄",
                     "vod_content": self.cookie_file,
                     "style": self.STYLE_USER,
                 },
                 {
                     "vod_id": "xconf::status",
-                    "vod_name": "检查 Cookie 状态",
+                    "vod_name": "檢查 Cookie 狀態",
                     "vod_pic": self._img(self.X_LOGO),
-                    "vod_remarks": "已登录" if ok else "未登录",
+                    "vod_remarks": "已登錄" if ok else "未登錄",
                     "vod_content": self.cookie or "未配置",
                     "style": self.STYLE_USER,
                 },
@@ -780,16 +780,16 @@ class Spider(Spider):
         uleg = user.get("legacy") or {}
         uid = str(user.get("rest_id") or uleg.get("id_str") or "")
         screen = uleg.get("screen_name") or user.get("screen_name") or self._deep(user, ("screen_name",)) or ""
-        uname = uleg.get("name") or user.get("name") or self._deep(user, ("name",)) or "X用户"
+        uname = uleg.get("name") or user.get("name") or self._deep(user, ("name",)) or "X用戶"
         text = self._clean(legacy.get("full_text") or legacy.get("text") or "")
         cover, photos, videos, groups = self._media(tw)
         cover = self._img(cover or self._avatar(user) or self.DEFAULT_AVATAR)
         views = ((tw.get("views") or {}).get("count") or "")
-        tp = "视频" if groups or videos else ("图片" if photos else "文字")
+        tp = "視頻" if groups or videos else ("圖片" if photos else "文字")
         remark = [tp]
         if views:
-            remark.append("浏览 " + str(views))
-        remark.append("评%s 转%s 赞%s" % (legacy.get("reply_count", 0), legacy.get("retweet_count", 0), legacy.get("favorite_count", 0)))
+            remark.append("瀏覽 " + str(views))
+        remark.append("評%s 轉%s 贊%s" % (legacy.get("reply_count", 0), legacy.get("retweet_count", 0), legacy.get("favorite_count", 0)))
         title = ("@%s  %s" % (screen, text[:45]) if screen else text[:60]).strip() or uname
         item = {
             "vod_id": "tweet:" + tid,
@@ -797,7 +797,7 @@ class Spider(Spider):
             "vod_pic": cover,
             "vod_remarks": " / ".join(remark),
             "vod_content": "%s\n\n@%s\n%s" % (text, screen, legacy.get("created_at", "")),
-            "vod_director": self._cr_following(uid, "%s 正在关注的人" % uname) if uid else "",
+            "vod_director": self._cr_following(uid, "%s 正在關注的人" % uname) if uid else "",
             "style": self.STYLE_TWEET,
             "_tweet_id": tid,
             "_user_id": uid,
@@ -906,20 +906,20 @@ class Spider(Spider):
         c = self.tweet_cache.get(tid, {})
         if not tid or not c:
             return []
-        base = {"vod_name": c.get("vod_name") or item.get("vod_name") or "X媒体", "vod_content": c.get("vod_content", ""), "vod_director": c.get("vod_director", ""), "style": self.STYLE_TWEET}
+        base = {"vod_name": c.get("vod_name") or item.get("vod_name") or "X媒體", "vod_content": c.get("vod_content", ""), "vod_director": c.get("vod_director", ""), "style": self.STYLE_TWEET}
         groups = c.get("_video_groups") or []
         if groups:
             out = []
             for i, g in enumerate(groups):
                 if g.get("variants"):
                     d = dict(base)
-                    d.update({"vod_id": "tweet:%s::video::%s" % (tid, i), "vod_pic": self._img(g.get("cover") or c.get("vod_pic", "")), "vod_remarks": "视频 / %s" % c.get("vod_remarks", "")})
+                    d.update({"vod_id": "tweet:%s::video::%s" % (tid, i), "vod_pic": self._img(g.get("cover") or c.get("vod_pic", "")), "vod_remarks": "視頻 / %s" % c.get("vod_remarks", "")})
                     out.append(d)
             return out
         photos = self._uniq(c.get("_photos") or [])
         if photos:
             d = dict(base)
-            d.update({"vod_id": "tweet:%s::photo::0" % tid, "vod_pic": self._img(photos[0]), "vod_remarks": "图片 %s张 / %s" % (len(photos), c.get("vod_remarks", ""))})
+            d.update({"vod_id": "tweet:%s::photo::0" % tid, "vod_pic": self._img(photos[0]), "vod_remarks": "圖片 %s張 / %s" % (len(photos), c.get("vod_remarks", ""))})
             return [d]
         return []
 
@@ -928,15 +928,15 @@ class Spider(Spider):
         if not vid:
             return {"list": []}
         if vid.startswith("xconf::"):
-            names = {"xconf::input": "手动输入 X Cookie", "xconf::status": "检查 Cookie 状态", "xconf::clear": "清除本地 Cookie"}
-            return {"list": [{"vod_id": vid, "vod_name": names.get(vid, "X配置"), "vod_pic": self._img(self.X_LOGO), "vod_remarks": "配置", "vod_content": self.cookie or self.cookie_file, "vod_play_from": "配置", "vod_play_url": "执行$" + vid}]}
+            names = {"xconf::input": "手動輸入 X Cookie", "xconf::status": "檢查 Cookie 狀態", "xconf::clear": "清除本地 Cookie"}
+            return {"list": [{"vod_id": vid, "vod_name": names.get(vid, "X配置"), "vod_pic": self._img(self.X_LOGO), "vod_remarks": "配置", "vod_content": self.cookie or self.cookie_file, "vod_play_from": "配置", "vod_play_url": "執行$" + vid}]}
         if vid.startswith("user::"):
             arr = vid.split("::")
             uid = arr[1] if len(arr) > 1 else ""
             screen = arr[2] if len(arr) > 2 else ""
             u = self.user_cache.get(uid, {})
-            name = u.get("name") or screen or "X用户"
-            return {"list": [{"vod_id": "user::%s::%s" % (uid, screen), "vod_name": "%s  @%s" % (name, screen), "vod_pic": self._img(u.get("avatar", self.DEFAULT_AVATAR)), "vod_remarks": "推主用户", "vod_content": u.get("description", ""), "vod_tag": "folder", "style": self.STYLE_USER, "vod_director": self._cr_raw("user::%s::%s" % (uid, screen), "%s 的媒体帖" % name) + "　" + self._cr_raw("following::%s" % uid, "%s 正在关注的人" % name)}]}
+            name = u.get("name") or screen or "X用戶"
+            return {"list": [{"vod_id": "user::%s::%s" % (uid, screen), "vod_name": "%s  @%s" % (name, screen), "vod_pic": self._img(u.get("avatar", self.DEFAULT_AVATAR)), "vod_remarks": "推主用戶", "vod_content": u.get("description", ""), "vod_tag": "folder", "style": self.STYLE_USER, "vod_director": self._cr_raw("user::%s::%s" % (uid, screen), "%s 的媒體帖" % name) + "　" + self._cr_raw("following::%s" % uid, "%s 正在關注的人" % name)}]}
         tid = self._tid(vid)
         item = self.tweet_cache.get(tid) or self._tweet_detail(tid)
         if not item:
@@ -958,17 +958,17 @@ class Spider(Spider):
             for i, g in enumerate(use):
                 v = self._best_variant(g)
                 if v.get("url"):
-                    title = "视频%s-%s" % (i + 1, v.get("name", "播放")) if len(use) > 1 else v.get("name", "播放")
+                    title = "視頻%s-%s" % (i + 1, v.get("name", "播放")) if len(use) > 1 else v.get("name", "播放")
                     eps.append("%s$%s_dm_%s" % (title, tid, v["url"]))
             if eps:
                 eps.append(post_ep)
-                play_from.append("X视频")
+                play_from.append("X視頻")
                 play_url.append("#".join(eps))
         elif item.get("_videos"):
-            eps = ["视频%s$%s_dm_%s" % (i + 1, tid, u) for i, u in enumerate(item.get("_videos") or []) if u]
+            eps = ["視頻%s$%s_dm_%s" % (i + 1, tid, u) for i, u in enumerate(item.get("_videos") or []) if u]
             if eps:
                 eps.append(post_ep)
-                play_from.append("X视频")
+                play_from.append("X視頻")
                 play_url.append("#".join(eps))
 
         if not play_from:
@@ -991,7 +991,7 @@ class Spider(Spider):
             if id == "xconf::input":
                 self._input_ck()
             elif id == "xconf::status":
-                self._toast("状态：%s\n路径：%s\nuser_id：%s\nCookie：%s" % ("已登录" if self._ok() else "未登录", self.cookie_file, self.uid or "未识别", self.cookie or "空"))
+                self._toast("狀態：%s\n路徑：%s\nuser_id：%s\nCookie：%s" % ("已登錄" if self._ok() else "未登錄", self.cookie_file, self.uid or "未識別", self.cookie or "空"))
             elif id == "xconf::clear":
                 self._clear_ck()
             return {"parse": 0, "playUrl": "", "url": "about:blank", "header": header}
@@ -1084,7 +1084,7 @@ class Spider(Spider):
                     continue
                 user = (((tw.get("core") or {}).get("user_results") or {}).get("result") or {}) or self._best_user(tw) or {}
                 uleg = user.get("legacy") or {}
-                items.append({"id": cid, "name": uleg.get("name") or user.get("name") or self._deep(user, ("name",)) or "X用户", "screen": uleg.get("screen_name") or user.get("screen_name") or self._deep(user, ("screen_name",)) or "", "avatar": self._avatar(user) or self.DEFAULT_AVATAR, "text": text})
+                items.append({"id": cid, "name": uleg.get("name") or user.get("name") or self._deep(user, ("name",)) or "X用戶", "screen": uleg.get("screen_name") or user.get("screen_name") or self._deep(user, ("screen_name",)) or "", "avatar": self._avatar(user) or self.DEFAULT_AVATAR, "text": text})
                 seen.add(cid)
                 if len(items) >= limit:
                     self.comment_cache[ck] = items
@@ -1110,10 +1110,10 @@ class Spider(Spider):
             xml = [
                 '<?xml version="1.0" encoding="UTF-8"?>',
                 "<i><chatserver>chat.x.com</chatserver><chatid>88888888</chatid><mission>0</mission><maxlimit>99999</maxlimit><state>0</state><real_name>0</real_name><source>x</source>",
-                '<d p="0,5,25,16711680,%s,0,0,0">共有%s条评论弹幕来袭！！！</d>' % (now, total),
+                '<d p="0,5,25,16711680,%s,0,0,0">共有%s條評論彈幕來襲！！！</d>' % (now, total),
             ]
             if total <= 0:
-                xml.append('<d p="2,1,25,16777215,%s,0,0,1">暂无评论弹幕</d>' % now)
+                xml.append('<d p="2,1,25,16777215,%s,0,0,1">暫無評論彈幕</d>' % now)
             else:
                 for i, text in enumerate(comments):
                     t = round(max(0, min(duration, (i / float(total)) * duration + random.uniform(-2.5, 2.5))), 1)
@@ -1146,7 +1146,7 @@ class Spider(Spider):
         if comments:
             for i, c in enumerate(comments):
                 text = self._esc(c.get("text", ""))
-                name = self._esc(c.get("name") or "评论")
+                name = self._esc(c.get("name") or "評論")
                 screen = self._esc(c.get("screen") or "")
                 avatar = self._esc(self._img(c.get("avatar") or self.DEFAULT_AVATAR))
                 show = "%s @%s" % (name, screen) if screen else name
@@ -1155,7 +1155,7 @@ class Spider(Spider):
                     short = self._esc((("@%s：%s" % (screen, c.get("text", ""))) if screen else c.get("text", ""))[:80])
                     fh.append('<div class="floatComment" style="animation-delay:%.2fs">%s</div>' % (i * 0.55, short))
         else:
-            ch.append('<div class="comment"><div class="commentBody"><div class="commentText">暂无可见评论。</div></div></div>')
+            ch.append('<div class="comment"><div class="commentBody"><div class="commentText">暫無可見評論。</div></div></div>')
 
         html = POST_HTML.replace("###NAME###", self._esc(item.get("_user_name") or item.get("vod_name") or ""))
         html = html.replace("###META###", self._esc("@%s" % item.get("_screen_name", "")))
@@ -1206,7 +1206,7 @@ class Spider(Spider):
                 root.setPadding(36, 8, 36, 0)
 
                 tip = TextView(act)
-                tip.setText("粘贴完整 X Cookie。\n保存后只保留 auth_token、ct0、twid、lang。\n路径：" + self.cookie_file)
+                tip.setText("粘貼完整 X Cookie。\n保存後只保留 auth_token、ct0、twid、lang。\n路徑：" + self.cookie_file)
                 root.addView(tip, LP(-1, -2))
 
                 edit = EditText(act)
@@ -1225,13 +1225,13 @@ class Spider(Spider):
                         self._reset()
                         Toast.makeText(act, "X Cookie 已保存", 0).show()
                     else:
-                        Toast.makeText(act, "Cookie 无效：至少需要 auth_token 和 ct0", 1).show()
+                        Toast.makeText(act, "Cookie 無效：至少需要 auth_token 和 ct0", 1).show()
 
-                Builder(act).setTitle("手动输入 X Cookie").setView(root).setNegativeButton("取消", None).setPositiveButton("保存", Click(save)).show()
+                Builder(act).setTitle("手動輸入 X Cookie").setView(root).setNegativeButton("取消", None).setPositiveButton("保存", Click(save)).show()
 
             act.getWindow().getDecorView().post(Run(ui))
         except Exception as e:
-            self._toast("输入框失败：" + str(e))
+            self._toast("輸入框失敗：" + str(e))
 
     def _clear_ck(self):
         try:
@@ -1355,7 +1355,7 @@ class Spider(Spider):
         if not uid:
             return None
         screen = leg.get("screen_name") or core.get("screen_name") or user.get("screen_name") or self._deep(user, ("screen_name",)) or ""
-        name = leg.get("name") or core.get("name") or user.get("name") or self._deep(user, ("name",)) or "X用户"
+        name = leg.get("name") or core.get("name") or user.get("name") or self._deep(user, ("name",)) or "X用戶"
         desc = leg.get("description") or ((user.get("profile_bio") or {}).get("description")) or user.get("description") or self._deep(user, ("description",)) or ""
         avatar = self._img(self._avatar(user) or self._avatar(source) or self.DEFAULT_AVATAR)
         self.user_cache[uid] = {"id": uid, "screen_name": screen, "name": name, "description": desc, "avatar": avatar}
@@ -1363,11 +1363,11 @@ class Spider(Spider):
             "vod_id": "user::%s::%s" % (uid, screen),
             "vod_name": "%s  @%s" % (name, screen),
             "vod_pic": avatar,
-            "vod_remarks": "媒体 %s / 帖子 %s / 关注 %s / 粉丝 %s" % (leg.get("media_count", 0), leg.get("statuses_count", 0), leg.get("friends_count", 0), leg.get("followers_count", 0)),
+            "vod_remarks": "媒體 %s / 帖子 %s / 關注 %s / 粉絲 %s" % (leg.get("media_count", 0), leg.get("statuses_count", 0), leg.get("friends_count", 0), leg.get("followers_count", 0)),
             "vod_content": desc,
             "vod_tag": "folder",
             "style": self.STYLE_USER,
-            "vod_director": self._cr_following(uid, "%s 正在关注的人" % name),
+            "vod_director": self._cr_following(uid, "%s 正在關注的人" % name),
         }
 
     def _avatar(self, obj):
@@ -1509,7 +1509,7 @@ class Spider(Spider):
             return "%sP" % min(int(m.group(1)), int(m.group(2)))
         if ".m3u8" in (url or "") or "mpegurl" in str(ct).lower():
             return "X"
-        return "%skbps" % int(br / 1000) if br else "视频"
+        return "%skbps" % int(br / 1000) if br else "視頻"
 
     def _vkey(self, url):
         return re.sub(r"/vid/[^/]+/", "/vid/QUALITY/", (url or "").split("?tag=")[0])

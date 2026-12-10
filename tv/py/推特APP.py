@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# by @嗷呜
+# by @嗷嗚
 import json
 import random
 import string
@@ -40,36 +40,36 @@ class Spider(Spider):
     def homeContent(self, filter):
         data = self.fetch(f'{self.host}/api/video/classifyList', headers=self.headers()).json()['encData']
         data1 = self.aes(data)
-        result = {'filters': {"1": [{"key": "fl", "name": "分类",
+        result = {'filters': {"1": [{"key": "fl", "name": "分類",
                                      "value": [{"n": "最近更新", "v": "1"}, {"n": "最多播放", "v": "2"},
-                                               {"n": "好评榜", "v": "3"}]}], "2": [{"key": "fl", "name": "分类",
+                                               {"n": "好評榜", "v": "3"}]}], "2": [{"key": "fl", "name": "分類",
                                                                                     "value": [
                                                                                         {"n": "最近更新", "v": "1"},
                                                                                         {"n": "最多播放", "v": "2"},
-                                                                                        {"n": "好评榜", "v": "3"}]}],
-                              "3": [{"key": "fl", "name": "分类",
+                                                                                        {"n": "好評榜", "v": "3"}]}],
+                              "3": [{"key": "fl", "name": "分類",
                                      "value": [{"n": "最近更新", "v": "1"}, {"n": "最多播放", "v": "2"},
-                                               {"n": "好评榜", "v": "3"}]}], "4": [{"key": "fl", "name": "分类",
+                                               {"n": "好評榜", "v": "3"}]}], "4": [{"key": "fl", "name": "分類",
                                                                                     "value": [
                                                                                         {"n": "最近更新", "v": "1"},
                                                                                         {"n": "最多播放", "v": "2"},
-                                                                                        {"n": "好评榜", "v": "3"}]}],
-                              "5": [{"key": "fl", "name": "分类",
+                                                                                        {"n": "好評榜", "v": "3"}]}],
+                              "5": [{"key": "fl", "name": "分類",
                                      "value": [{"n": "最近更新", "v": "1"}, {"n": "最多播放", "v": "2"},
-                                               {"n": "好评榜", "v": "3"}]}], "6": [{"key": "fl", "name": "分类",
+                                               {"n": "好評榜", "v": "3"}]}], "6": [{"key": "fl", "name": "分類",
                                                                                     "value": [
                                                                                         {"n": "最近更新", "v": "1"},
                                                                                         {"n": "最多播放", "v": "2"},
-                                                                                        {"n": "好评榜", "v": "3"}]}],
-                              "7": [{"key": "fl", "name": "分类",
+                                                                                        {"n": "好評榜", "v": "3"}]}],
+                              "7": [{"key": "fl", "name": "分類",
                                      "value": [{"n": "最近更新", "v": "1"}, {"n": "最多播放", "v": "2"},
-                                               {"n": "好评榜", "v": "3"}]}], "jx": [{"key": "type", "name": "精选",
+                                               {"n": "好評榜", "v": "3"}]}], "jx": [{"key": "type", "name": "精選",
                                                                                      "value": [{"n": "日榜", "v": "1"},
                                                                                                {"n": "周榜", "v": "2"},
                                                                                                {"n": "月榜", "v": "3"},
-                                                                                               {"n": "总榜",
+                                                                                               {"n": "總榜",
                                                                                                 "v": "4"}]}]}}
-        classes = [{'type_name': "精选", 'type_id': "jx"}]
+        classes = [{'type_name': "精選", 'type_id': "jx"}]
         for k in data1['data']:
             classes.append({'type_name': k['classifyTitle'], 'type_id': k['classifyId']})
         result['class'] = classes

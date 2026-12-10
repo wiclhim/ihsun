@@ -17,37 +17,37 @@ API_URL = 'https://newxvideos.pages.dev/api'
 CATEGORIES = [
     {"type_id": "Arab-159", "type_name": "阿拉伯"},
     {"type_id": "Mature-38", "type_name": "成熟"},
-    {"type_id": "Cuckold-237", "type_name": "出轨背叛"},
-    {"type_id": "Femdom-235", "type_name": "调教"},
+    {"type_id": "Cuckold-237", "type_name": "出軌背叛"},
+    {"type_id": "Femdom-235", "type_name": "調教"},
     {"type_id": "Anal-12", "type_name": "肛交"},
-    {"type_id": "Brunette-25", "type_name": "褐发"},
+    {"type_id": "Brunette-25", "type_name": "褐發"},
     {"type_id": "Black_Woman-30", "type_name": "黑人"},
-    {"type_id": "Redhead-31", "type_name": "红发"},
-    {"type_id": "Fucked_Up_Family-81", "type_name": "家庭乱搞"},
-    {"type_id": "Blonde-20", "type_name": "金发"},
+    {"type_id": "Redhead-31", "type_name": "紅髮"},
+    {"type_id": "Fucked_Up_Family-81", "type_name": "家庭亂搞"},
+    {"type_id": "Blonde-20", "type_name": "金髮"},
     {"type_id": "Big_Cock-34", "type_name": "巨屌"},
     {"type_id": "Big_Tits-23", "type_name": "巨乳"},
     {"type_id": "Big_Ass-24", "type_name": "巨臀"},
     {"type_id": "Blowjob-15", "type_name": "口交"},
     {"type_id": "Latina-16", "type_name": "拉丁裔"},
-    {"type_id": "Milf-19", "type_name": "辣妈"},
-    {"type_id": "Gapes-167", "type_name": "裂开"},
+    {"type_id": "Milf-19", "type_name": "辣媽"},
+    {"type_id": "Gapes-167", "type_name": "裂開"},
     {"type_id": "Ass-14", "type_name": "美臀"},
     {"type_id": "Lesbian-26", "type_name": "女同"},
     {"type_id": "bbw-51", "type_name": "胖女"},
-    {"type_id": "Squirting-56", "type_name": "喷出"},
+    {"type_id": "Squirting-56", "type_name": "噴出"},
     {"type_id": "Fisting-165", "type_name": "拳交"},
-    {"type_id": "Gangbang-69", "type_name": "群交"},
+    {"type_id": "Gangbang-69", "type_name": "羣交"},
     {"type_id": "Teen-13", "type_name": "少女"},
-    {"type_id": "Cumshot-18", "type_name": "射颜"},
-    {"type_id": "Cam_Porn-58", "type_name": "摄像头"},
-    {"type_id": "Bi_Sexual-62", "type_name": "双性恋"},
-    {"type_id": "Stockings-28", "type_name": "丝袜"},
-    {"type_id": "Oiled-22", "type_name": "涂油"},
-    {"type_id": "Lingerie-83", "type_name": "性感内衣"},
-    {"type_id": "Asian_Woman-32", "type_name": "亚洲"},
-    {"type_id": "Amateur-65", "type_name": "业余"},
-    {"type_id": "Interracial-27", "type_name": "异族"},
+    {"type_id": "Cumshot-18", "type_name": "射顏"},
+    {"type_id": "Cam_Porn-58", "type_name": "攝像頭"},
+    {"type_id": "Bi_Sexual-62", "type_name": "雙性戀"},
+    {"type_id": "Stockings-28", "type_name": "絲襪"},
+    {"type_id": "Oiled-22", "type_name": "塗油"},
+    {"type_id": "Lingerie-83", "type_name": "性感內衣"},
+    {"type_id": "Asian_Woman-32", "type_name": "亞洲"},
+    {"type_id": "Amateur-65", "type_name": "業餘"},
+    {"type_id": "Interracial-27", "type_name": "異族"},
     {"type_id": "Indian-89", "type_name": "印度"},
     {"type_id": "Creampie-40", "type_name": "中出"},
     {"type_id": "Solo_and_Masturbation-33", "type_name": "自慰"},
@@ -76,7 +76,7 @@ class Spider(Spider):
         self._ssl_context.verify_mode = ssl.CERT_NONE
 
     def _xhttp(self, params):
-        """使用标准库urllib发起HTTP GET请求"""
+        """使用標準庫urllib發起HTTP GET請求"""
         try:
             qs = urllib.parse.urlencode(params)
             full_url = self.api_url + '?' + qs
@@ -93,23 +93,23 @@ class Spider(Spider):
             return []
 
     def _format_time_cn(self, time_str):
-        """将英文时间格式转为中文，如 '11 min' -> '11分钟'"""
+        """將英文時間格式轉爲中文，如 '11 min' -> '11分鐘'"""
         if not time_str:
             return ''
         m = re.match(r'^(\d+)\s*min\s*$', time_str.strip(), re.IGNORECASE)
         if m:
-            return m.group(1) + '分钟'
+            return m.group(1) + '分鐘'
         m = re.match(r'^(\d+)\s*h(?:our)?s?\s*(\d+)?\s*min\s*$', time_str.strip(), re.IGNORECASE)
         if m:
             h = m.group(1)
             mi = m.group(2)
             if mi:
-                return h + '小时' + mi + '分钟'
-            return h + '小时'
+                return h + '小時' + mi + '分鐘'
+            return h + '小時'
         return time_str
 
     def _extract_xvid(self, url):
-        """从视频URL的查询参数中提取xvid值"""
+        """從視頻URL的查詢參數中提取xvid值"""
         if not url:
             return ''
         parsed = urllib.parse.urlparse(url)
@@ -119,11 +119,11 @@ class Spider(Spider):
         return ''
 
     def _build_vod_list(self, raw_data):
-        """将API返回的原始数据构造为vod列表"""
+        """將API返回的原始數據構造爲vod列表"""
         videos = []
         for item in raw_data:
             title = item.get('title', '')
-            clean_title = re.sub(r'^AVOTC资源网[—-]+\s*', '', title).strip()
+            clean_title = re.sub(r'^AVOTC資源網[—-]+\s*', '', title).strip()
             if not clean_title:
                 clean_title = title
 
@@ -142,7 +142,7 @@ class Spider(Spider):
         return videos
 
     def homeContent(self, filter):
-        """首页：返回分类列表 + 首页视频"""
+        """首頁：返回分類列表 + 首頁視頻"""
         classes = []
         for cat in CATEGORIES:
             classes.append({'type_id': cat['type_id'], 'type_name': cat['type_name']})
@@ -156,7 +156,7 @@ class Spider(Spider):
         return {'list': []}
 
     def categoryContent(self, tid, pg, filter, extend):
-        """分类内容"""
+        """分類內容"""
         raw_data = self._xhttp({'play': 'class', 'c': tid, 'page': pg})
         videos = self._build_vod_list(raw_data)
 
@@ -176,7 +176,7 @@ class Spider(Spider):
         }
 
     def detailContent(self, array):
-        """详情：通过xvid获取视频播放地址"""
+        """詳情：通過xvid獲取視頻播放地址"""
         result = {}
         if not array or not array[0]:
             return result
@@ -184,7 +184,7 @@ class Spider(Spider):
         xvid = array[0]
         vod = {
             'vod_id': xvid,
-            'vod_name': '视频详情',
+            'vod_name': '視頻詳情',
             'vod_pic': '',
             'vod_remarks': '',
             'vod_play_from': 'newxvideos',
@@ -222,7 +222,7 @@ class Spider(Spider):
 
             title = item.get('title', '')
             if title:
-                clean_title = re.sub(r'^AVOTC资源网[—-]+\s*', '', title).strip()
+                clean_title = re.sub(r'^AVOTC資源網[—-]+\s*', '', title).strip()
                 if clean_title:
                     vod['vod_name'] = clean_title
 
@@ -247,10 +247,10 @@ class Spider(Spider):
                 if low_url:
                     play_urls.append('低清MP4$' + low_url)
 
-                if vod['vod_name'] == '视频详情':
+                if vod['vod_name'] == '視頻詳情':
                     title = item.get('title', '')
                     if title:
-                        clean_title = re.sub(r'^AVOTC资源网[—-]+\s*', '', title).strip()
+                        clean_title = re.sub(r'^AVOTC資源網[—-]+\s*', '', title).strip()
                         if clean_title:
                             vod['vod_name'] = clean_title
                     img = item.get('img', '')
@@ -280,7 +280,7 @@ class Spider(Spider):
         }
 
     def playerContent(self, flag, id, vipFlags):
-        """播放地址解析 - 直接返回用户选择的清晰度地址"""
+        """播放地址解析 - 直接返回用戶選擇的清晰度地址"""
         if id and (id.startswith('http://') or id.startswith('https://')):
             return {
                 'parse': 0,

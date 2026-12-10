@@ -32,7 +32,7 @@ class Spider(Spider):
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0'
         }
         self.stripchat_key = self.decode_key_compact()
-        # 缓存字典
+        # 緩存字典
         self._hash_cache = {}
         self.create_session_with_retry()
 
@@ -54,13 +54,13 @@ class Spider(Spider):
     def homeContent(self, filter):
         CLASSES = [
             {'type_name': '女主播g', 'type_id': 'girls'},
-            {'type_name': '情侣c', 'type_id': 'couples'},
+            {'type_name': '情侶c', 'type_id': 'couples'},
             {'type_name': '男主播m', 'type_id': 'men'},
-            {'type_name': '跨性别t', 'type_id': 'trans'}
+            {'type_name': '跨性別t', 'type_id': 'trans'}
         ]
         VALUE = (
-            {'n': '中国', 'v': 'tagLanguageChinese'},
-            {'n': '亚洲', 'v': 'ethnicityAsian'},
+            {'n': '中國', 'v': 'tagLanguageChinese'},
+            {'n': '亞洲', 'v': 'ethnicityAsian'},
             {'n': '白人', 'v': 'ethnicityWhite'},
             {'n': '拉丁', 'v': 'ethnicityLatino'},
             {'n': '混血', 'v': 'ethnicityMultiracial'},
@@ -69,7 +69,7 @@ class Spider(Spider):
             {'n': '黑人', 'v': 'ethnicityEbony'}
         )
         VALUE_MEN = (
-            {'n': '情侣', 'v': 'sexGayCouples'},
+            {'n': '情侶', 'v': 'sexGayCouples'},
             {'n': '直男', 'v': 'orientationStraight'}
         )
         TIDS = ('girls', 'couples', 'men', 'trans')
@@ -96,7 +96,7 @@ class Spider(Spider):
             {
                 "vod_id": str(vod['username']).strip(),
                 "vod_name": f"{self.country_code_to_flag(str(vod['country']).strip())}{str(vod['username']).strip()}",
-                # 使用与站点一致的org域名
+                # 使用與站點一致的org域名
                 "vod_pic": f"https://img.doppiocdn.org/thumbs/{vod['snapshotTimestamp']}/{vod['id']}",
                 "vod_remarks": "" if vod.get('status') == "public" else "🎫"
             }
@@ -127,21 +127,21 @@ class Spider(Spider):
             startAt = show.get('startAt')
         if startAt:
             BJtime = (datetime.strptime(startAt, "%Y-%m-%dT%H:%M:%SZ") + timedelta(hours=8)).strftime("%m月%d日 %H:%M")
-            remark = f"🎫 始于 {BJtime}"
+            remark = f"🎫 始於 {BJtime}"
         vod = {
             "vod_id": id,
             "vod_name": str(info['topic']).strip(),
             "vod_pic": str(user['avatarUrl']),
             "vod_director": f"{flag}{username}{isLive}",
             "vod_remarks": remark,
-            'vod_play_from': '书生玩剣ⁱ·*₁＇',
+            'vod_play_from': '書生玩剣ⁱ·*₁＇',
             'vod_play_url': f"{id}${id}"
         }
         return {'list': [vod]}
 
     def process_key(self, key: str) -> Tuple[str, str]:
         tags = {'G': 'girls', 'C': 'couples', 'M': 'men', 'T': 'trans'}
-        parts = key.split(maxsplit=1)  # 仅分割第一个空格
+        parts = key.split(maxsplit=1)  # 僅分割第一個空格
         if len(parts) > 1 and (tag := tags.get(parts[0].upper())):
             return tag, parts[1].strip()
         return 'men', key.strip()
@@ -183,10 +183,10 @@ class Spider(Spider):
                 qn = line[name_start:name_end]
                 # URL在下一行
                 url_base = lines[i + 1]
-                # 组合最终的URL，并加上psch和pkey参数
+                # 組合最終的URL，並加上psch和pkey參數
                 full_url = f"{url_base}&psch={psch}&pkey={pkey}"
                 proxy_url = f"{self.getProxyUrl()}&url={quote(full_url)}"
-                # 将画质和URL添加到列表中
+                # 將畫質和URL添加到列表中
                 urls.extend([qn, proxy_url])
         return {
             "url": urls,
@@ -232,7 +232,7 @@ class Spider(Spider):
         return key_bytes.decode('utf-8')
 
     def compute_hash(self, key: str) -> bytes:
-        """计算并缓存SHA-256哈希"""
+        """計算並緩存SHA-256哈希"""
         if key not in self._hash_cache:
             sha256 = hashlib.sha256()
             sha256.update(key.encode('utf-8'))
@@ -240,16 +240,16 @@ class Spider(Spider):
         return self._hash_cache[key]
 
     def decrypt(self, encrypted_b64: str, key: str) -> str:
-        # 修复Base64填充
+        # 修復Base64填充
         padding = len(encrypted_b64) % 4
         if padding:
             encrypted_b64 += '=' * (4 - padding)
 
-        # 计算哈希并解密
+        # 計算哈希並解密
         hash_bytes = self.compute_hash(key)
         encrypted_data = base64.b64decode(encrypted_b64)
 
-        # 异或解密
+        # 異或解密
         decrypted_bytes = bytearray()
         for i, cipher_byte in enumerate(encrypted_data):
             key_byte = hash_bytes[i % len(hash_bytes)]

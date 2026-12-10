@@ -30,8 +30,8 @@ class Spider(Spider):
         # Use working dynamic URLs directly
         self.host = self.get_working_host()
         self.headers.update({'Origin': self.host, 'Referer': f"{self.host}/"})
-        self.log(f"使用站点: {self.host}")
-        print(f"使用站点: {self.host}")
+        self.log(f"使用站點: {self.host}")
+        print(f"使用站點: {self.host}")
         pass
 
     def getName(self):
@@ -57,7 +57,7 @@ class Spider(Spider):
             result = {}
             classes = []
             
-            # 优先从导航栏获取分类
+            # 優先從導航欄獲取分類
             nav_selectors = [
                 '#navbarCollapse .navbar-nav .nav-item .nav-link',
                 '.navbar-nav .nav-item .nav-link',
@@ -71,7 +71,7 @@ class Spider(Spider):
                     href = item.attr('href') or ''
                     name = item.text().strip()
                     
-                    # 过滤掉非分类链接
+                    # 過濾掉非分類鏈接
                     if (not href or not name or 
                         href == '#' or 
                         href.startswith('http') or
@@ -83,9 +83,9 @@ class Spider(Spider):
                         'time' in href.lower()):
                         continue
                     
-                    # 确保是分类链接（包含category或明确的分类路径）
+                    # 確保是分類鏈接（包含category或明確的分類路徑）
                     if '/category/' in href or any(cat in href for cat in ['/dy/', '/ks/', '/douyu/', '/hy/', '/hj/', '/tt/', '/wh/', '/asmr/', '/xb/', '/xsp/', '/rdgz/']):
-                        # 处理相对路径
+                        # 處理相對路徑
                         if href.startswith('/'):
                             type_id = href
                         else:
@@ -97,7 +97,7 @@ class Spider(Spider):
                         })
                         found_categories = True
             
-            # 如果导航栏没找到，尝试从分类下拉菜单获取
+            # 如果導航欄沒找到，嘗試從分類下拉菜單獲取
             if not found_categories:
                 category_selectors = [
                     '.category-list a',
@@ -129,20 +129,20 @@ class Spider(Spider):
                     unique_classes.append(cls)
                     seen_ids.add(cls['type_id'])
             
-            # 如果没有找到分类，创建默认分类
+            # 如果沒有找到分類，創建默認分類
             if not unique_classes:
                 unique_classes = [
-                    {'type_name': '热点关注', 'type_id': '/category/rdgz/'},
+                    {'type_name': '熱點關注', 'type_id': '/category/rdgz/'},
                     {'type_name': '抖音', 'type_id': '/category/dy/'},
                     {'type_name': '快手', 'type_id': '/category/ks/'},
-                    {'type_name': '斗鱼', 'type_id': '/category/douyu/'},
+                    {'type_name': '鬥魚', 'type_id': '/category/douyu/'},
                     {'type_name': '虎牙', 'type_id': '/category/hy/'},
                     {'type_name': '花椒', 'type_id': '/category/hj/'},
                     {'type_name': '推特', 'type_id': '/category/tt/'},
-                    {'type_name': '网红', 'type_id': '/category/wh/'},
+                    {'type_name': '網紅', 'type_id': '/category/wh/'},
                     {'type_name': 'ASMR', 'type_id': '/category/asmr/'},
                     {'type_name': 'X播', 'type_id': '/category/xb/'},
-                    {'type_name': '小视频', 'type_id': '/category/xsp/'}
+                    {'type_name': '小視頻', 'type_id': '/category/xsp/'}
                 ]
             
             result['class'] = unique_classes
@@ -166,30 +166,30 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         try:
-            # 修复URL构建 - 去除多余的斜杠
+            # 修復URL構建 - 去除多餘的斜槓
             base_url = tid.lstrip('/').rstrip('/')
             if pg and pg != '1':
                 url = f"{self.host}{base_url}/{pg}/"
             else:
                 url = f"{self.host}{base_url}/"
                 
-            print(f"分类页面URL: {url}")
+            print(f"分類頁面URL: {url}")
             
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             if response.status_code != 200:
-                print(f"分类页面请求失败: {response.status_code}")
+                print(f"分類頁面請求失敗: {response.status_code}")
                 return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 90, 'total': 0}
                 
             data = self.getpq(response.text)
             videos = self.getlist(data('#archive article a, #index article a, .post-card'), tid)
             
-            # 如果没有找到视频，尝试其他选择器
+            # 如果沒有找到視頻，嘗試其他選擇器
             if not videos:
                 videos = self.getlist(data('article a, .post a, .entry-title a'), tid)
             
-            print(f"找到 {len(videos)} 个视频")
+            print(f"找到 {len(videos)} 個視頻")
             
-            # 改进的页数检测逻辑
+            # 改進的頁數檢測邏輯
             pagecount = self.detect_page_count(data, pg)
             
             result = {}
@@ -205,32 +205,32 @@ class Spider(Spider):
             return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 90, 'total': 0}
 
     def tagContent(self, tid, pg, filter, extend):
-        """标签页面内容"""
+        """標籤頁面內容"""
         try:
-            # 修复URL构建 - 去除多余的斜杠
+            # 修復URL構建 - 去除多餘的斜槓
             base_url = tid.lstrip('/').rstrip('/')
             if pg and pg != '1':
                 url = f"{self.host}{base_url}/{pg}/"
             else:
                 url = f"{self.host}{base_url}/"
                 
-            print(f"标签页面URL: {url}")
+            print(f"標籤頁面URL: {url}")
             
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             if response.status_code != 200:
-                print(f"标签页面请求失败: {response.status_code}")
+                print(f"標籤頁面請求失敗: {response.status_code}")
                 return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 90, 'total': 0}
                 
             data = self.getpq(response.text)
             videos = self.getlist(data('#archive article a, #index article a, .post-card'), tid)
             
-            # 如果没有找到视频，尝试其他选择器
+            # 如果沒有找到視頻，嘗試其他選擇器
             if not videos:
                 videos = self.getlist(data('article a, .post a, .entry-title a'), tid)
             
-            print(f"找到 {len(videos)} 个标签相关视频")
+            print(f"找到 {len(videos)} 個標籤相關視頻")
             
-            # 页数检测
+            # 頁數檢測
             pagecount = self.detect_page_count(data, pg)
             
             result = {}
@@ -246,13 +246,13 @@ class Spider(Spider):
             return {'list': [], 'page': pg, 'pagecount': 1, 'limit': 90, 'total': 0}
 
     def detect_page_count(self, data, current_page):
-        """改进的页数检测方法"""
-        pagecount = 99999  # 默认大数字，允许无限翻页
+        """改進的頁數檢測方法"""
+        pagecount = 99999  # 默認大數字，允許無限翻頁
         
-        # 方法1: 检查分页器中的所有页码链接
+        # 方法1: 檢查分頁器中的所有頁碼鏈接
         page_numbers = []
         
-        # 查找所有可能的页码链接
+        # 查找所有可能的頁碼鏈接
         page_selectors = [
             '.page-navigator a',
             '.pagination a', 
@@ -265,46 +265,46 @@ class Spider(Spider):
                 href = page_link.attr('href') or ''
                 text = page_link.text().strip()
                 
-                # 从href中提取页码
+                # 從href中提取頁碼
                 if href:
-                    # 匹配 /category/dy/2/ 这种格式
+                    # 匹配 /category/dy/2/ 這種格式
                     match = re.search(r'/(\d+)/?$', href.rstrip('/'))
                     if match:
                         page_num = int(match.group(1))
                         if page_num not in page_numbers:
                             page_numbers.append(page_num)
                 
-                # 从文本中提取数字页码
+                # 從文本中提取數字頁碼
                 if text and text.isdigit():
                     page_num = int(text)
                     if page_num not in page_numbers:
                         page_numbers.append(page_num)
         
-        # 如果有找到页码，取最大值
+        # 如果有找到頁碼，取最大值
         if page_numbers:
             max_page = max(page_numbers)
-            print(f"从分页器检测到最大页码: {max_page}")
+            print(f"從分頁器檢測到最大頁碼: {max_page}")
             return max_page
         
-        # 方法2: 检查是否存在"下一页"按钮
+        # 方法2: 檢查是否存在"下一頁"按鈕
         next_selectors = [
             '.page-navigator .next',
             '.pagination .next',
             '.next-page',
-            'a:contains("下一页")'
+            'a:contains("下一頁")'
         ]
         
         for selector in next_selectors:
             if data(selector):
-                print("检测到下一页按钮，允许继续翻页")
+                print("檢測到下一頁按鈕，允許繼續翻頁")
                 return 99999
         
-        # 方法3: 如果当前页视频数量很少，可能没有下一页
+        # 方法3: 如果當前頁視頻數量很少，可能沒有下一頁
         if len(data('#archive article, #index article, .post-card')) < 5:
-            print("当前页内容较少，可能没有下一页")
+            print("當前頁內容較少，可能沒有下一頁")
             return int(current_page)
         
-        print("使用默认页数: 99999")
+        print("使用默認頁數: 99999")
         return 99999
 
     def detailContent(self, ids):
@@ -313,12 +313,12 @@ class Spider(Spider):
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             
             if response.status_code != 200:
-                return {'list': [{'vod_play_from': '今日看料', 'vod_play_url': f'页面加载失败${url}'}]}
+                return {'list': [{'vod_play_from': '今日看料', 'vod_play_url': f'頁面加載失敗${url}'}]}
                 
             data = self.getpq(response.text)
             vod = {'vod_play_from': '今日看料'}
             
-            # 获取标题
+            # 獲取標題
             title_selectors = ['.post-title', 'h1.entry-title', 'h1', '.post-card-title']
             for selector in title_selectors:
                 title_elem = data(selector)
@@ -327,9 +327,9 @@ class Spider(Spider):
                     break
             
             if 'vod_name' not in vod:
-                vod['vod_name'] = '今日看料视频'
+                vod['vod_name'] = '今日看料視頻'
             
-            # 获取内容/描述
+            # 獲取內容/描述
             try:
                 clist = []
                 if data('.tags .keywords a'):
@@ -337,7 +337,7 @@ class Spider(Spider):
                         title = k.text()
                         href = k.attr('href')
                         if title and href:
-                            # 使href相对路径
+                            # 使href相對路徑
                             if href.startswith(self.host):
                                 href = href.replace(self.host, '')
                             clist.append('[a=cr:' + json.dumps({'id': href, 'name': title}) + '/]' + title + '[/a]')
@@ -345,12 +345,12 @@ class Spider(Spider):
             except:
                 vod['vod_content'] = vod['vod_name']
             
-            # 获取视频URLs
+            # 獲取視頻URLs
             try:
                 plist = []
                 used_names = set()
                 
-                # 查找DPlayer视频
+                # 查找DPlayer視頻
                 if data('.dplayer'):
                     for c, k in enumerate(data('.dplayer').items(), start=1):
                         config_attr = k.attr('data-config')
@@ -359,59 +359,59 @@ class Spider(Spider):
                                 config = json.loads(config_attr)
                                 video_url = config.get('video', {}).get('url', '')
                                 if video_url:
-                                    name = f"视频{c}"
+                                    name = f"視頻{c}"
                                     count = 2
                                     while name in used_names:
-                                        name = f"视频{c}_{count}"
+                                        name = f"視頻{c}_{count}"
                                         count += 1
                                     used_names.add(name)
-                                    self.log(f"解析到视频: {name} -> {video_url}")
-                                    print(f"解析到视频: {name} -> {video_url}")
+                                    self.log(f"解析到視頻: {name} -> {video_url}")
+                                    print(f"解析到視頻: {name} -> {video_url}")
                                     plist.append(f"{name}${video_url}")
                             except:
                                 continue
                 
-                # 查找视频标签
+                # 查找視頻標籤
                 if not plist:
                     video_selectors = ['video source', 'video', 'iframe[src*="video"]', 'a[href*=".m3u8"]', 'a[href*=".mp4"]']
                     for selector in video_selectors:
                         for c, elem in enumerate(data(selector).items(), start=1):
                             src = elem.attr('src') or elem.attr('href') or ''
                             if src and any(ext in src for ext in ['.m3u8', '.mp4', 'video']):
-                                name = f"视频{c}"
+                                name = f"視頻{c}"
                                 count = 2
                                 while name in used_names:
-                                    name = f"视频{c}_{count}"
+                                    name = f"視頻{c}_{count}"
                                     count += 1
                                 used_names.add(name)
                                 plist.append(f"{name}${src}")
                 
                 if plist:
-                    self.log(f"拼装播放列表，共{len(plist)}个")
-                    print(f"拼装播放列表，共{len(plist)}个")
+                    self.log(f"拼裝播放列表，共{len(plist)}個")
+                    print(f"拼裝播放列表，共{len(plist)}個")
                     vod['vod_play_url'] = '#'.join(plist)
                 else:
                     vod['vod_play_url'] = f"正片${url}"
                     
             except Exception as e:
-                print(f"视频解析错误: {e}")
+                print(f"視頻解析錯誤: {e}")
                 vod['vod_play_url'] = f"正片${url}"
                 
             return {'list': [vod]}
             
         except Exception as e:
             print(f"detailContent error: {e}")
-            return {'list': [{'vod_play_from': '今日看料', 'vod_play_url': f'详情页加载失败${ids[0] if ids else ""}'}]}
+            return {'list': [{'vod_play_from': '今日看料', 'vod_play_url': f'詳情頁加載失敗${ids[0] if ids else ""}'}]}
 
     def searchContent(self, key, quick, pg="1"):
         try:
-            # 优先使用标签搜索
+            # 優先使用標籤搜索
             encoded_key = quote(key)
             url = f"{self.host}/tag/{encoded_key}/{pg}" if pg != "1" else f"{self.host}/tag/{encoded_key}/"
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             
             if response.status_code != 200:
-                # 尝试搜索页面
+                # 嘗試搜索頁面
                 url = f"{self.host}/search/{encoded_key}/{pg}" if pg != "1" else f"{self.host}/search/{encoded_key}/"
                 response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
             
@@ -421,7 +421,7 @@ class Spider(Spider):
             data = self.getpq(response.text)
             videos = self.getlist(data('#archive article a, #index article a, .post-card'))
             
-            # 使用改进的页数检测方法
+            # 使用改進的頁數檢測方法
             pagecount = self.detect_page_count(data, pg)
             
             return {'list': videos, 'page': pg, 'pagecount': pagecount}
@@ -431,7 +431,7 @@ class Spider(Spider):
             return {'list': [], 'page': pg}
 
     def getTagsContent(self, pg="1"):
-        """获取标签页面内容"""
+        """獲取標籤頁面內容"""
         try:
             url = f"{self.host}/tags.html"
             response = requests.get(url, headers=self.headers, proxies=self.proxies, timeout=15)
@@ -442,13 +442,13 @@ class Spider(Spider):
             data = self.getpq(response.text)
             tags = []
             
-            # 从标签页面提取所有标签 - 使用更宽松的选择器
+            # 從標籤頁面提取所有標籤 - 使用更寬鬆的選擇器
             for tag_elem in data('a[href*="/tag/"]').items():
                 tag_name = tag_elem.text().strip()
                 tag_href = tag_elem.attr('href') or ''
                 
-                if tag_name and tag_href and '/tag/' in tag_href and tag_name != '全部标签':  # 排除标题链接
-                    # 处理为相对路径
+                if tag_name and tag_href and '/tag/' in tag_href and tag_name != '全部標籤':  # 排除標題鏈接
+                    # 處理爲相對路徑
                     tag_id = tag_href.replace(self.host, '')
                     if not tag_id.startswith('/'):
                         tag_id = '/' + tag_id
@@ -457,18 +457,18 @@ class Spider(Spider):
                         'vod_id': tag_id,
                         'vod_name': f"🏷️ {tag_name}",
                         'vod_pic': '',
-                        'vod_remarks': '标签',
+                        'vod_remarks': '標籤',
                         'vod_tag': 'tag',
                         'style': {"type": "rect", "ratio": 1.33}
                     })
             
-            print(f"找到 {len(tags)} 个标签")
+            print(f"找到 {len(tags)} 個標籤")
             
-            # 分页处理 - 标签页面通常不需要分页
+            # 分頁處理 - 標籤頁面通常不需要分頁
             result = {}
             result['list'] = tags
             result['page'] = pg
-            result['pagecount'] = 1  # 标签页面通常只有一页
+            result['pagecount'] = 1  # 標籤頁面通常只有一頁
             result['limit'] = 999
             result['total'] = len(tags)
             return result
@@ -484,8 +484,8 @@ class Spider(Spider):
             if '.m3u8' in url:
                 url = self.proxy(url)
             p = 0
-        self.log(f"播放请求: parse={p}, url={url}")
-        print(f"播放请求: parse={p}, url={url}")
+        self.log(f"播放請求: parse={p}, url={url}")
+        print(f"播放請求: parse={p}, url={url}")
         return {'parse': p, 'url': url, 'header': self.headers}
 
     def localProxy(self, param):
@@ -561,7 +561,7 @@ class Spider(Spider):
             encoded_bytes = b64encode(text_bytes)
             return encoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64编码错误: {str(e)}")
+            print(f"Base64編碼錯誤: {str(e)}")
             return ""
 
     def d64(self, encoded_text):
@@ -570,7 +570,7 @@ class Spider(Spider):
             decoded_bytes = b64decode(encoded_bytes)
             return decoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64解码错误: {str(e)}")
+            print(f"Base64解碼錯誤: {str(e)}")
             return ""
 
     def get_working_host(self):
@@ -589,14 +589,14 @@ class Spider(Spider):
                     data = self.getpq(response.text)
                     articles = data('#index article a, #archive article a')
                     if len(articles) > 0:
-                        self.log(f"选用可用站点: {url}")
-                        print(f"选用可用站点: {url}")
+                        self.log(f"選用可用站點: {url}")
+                        print(f"選用可用站點: {url}")
                         return url
             except Exception as e:
                 continue
         
-        self.log(f"未检测到可用站点，回退: {dynamic_urls[0]}")
-        print(f"未检测到可用站点，回退: {dynamic_urls[0]}")
+        self.log(f"未檢測到可用站點，回退: {dynamic_urls[0]}")
+        print(f"未檢測到可用站點，回退: {dynamic_urls[0]}")
         return dynamic_urls[0]
 
     def getlist(self, data, tid=''):
@@ -606,13 +606,13 @@ class Spider(Spider):
             b = k('h2').text() or k('.post-card-title').text() or k('.entry-title').text() or k.text()
             c = k('span[itemprop="datePublished"]').text() or k('.post-meta, .entry-meta, time, .post-card-info').text()
             
-            # 过滤广告：检查是否包含"热搜HOT"标志
+            # 過濾廣告：檢查是否包含"熱搜HOT"標誌
             if self.is_advertisement(k):
-                print(f"过滤广告: {b}")
+                print(f"過濾廣告: {b}")
                 continue
                 
             if a and b and b.strip():
-                # 处理相对路径
+                # 處理相對路徑
                 if not a.startswith('http'):
                     if a.startswith('/'):
                         vod_id = a
@@ -632,23 +632,23 @@ class Spider(Spider):
         return videos
 
     def is_advertisement(self, article_elem):
-        """判断是否为广告（包含热搜HOT标志）"""
-        # 检查.wraps元素是否包含"热搜HOT"文本
+        """判斷是否爲廣告（包含熱搜HOT標誌）"""
+        # 檢查.wraps元素是否包含"熱搜HOT"文本
         hot_elements = article_elem.find('.wraps')
         for elem in hot_elements.items():
-            if '热搜HOT' in elem.text():
+            if '熱搜HOT' in elem.text():
                 return True
         
-        # 检查标题是否包含广告关键词
+        # 檢查標題是否包含廣告關鍵詞
         title = article_elem('h2').text() or article_elem('.post-card-title').text() or ''
-        ad_keywords = ['热搜HOT', '手机链接', 'DNS设置', '修改DNS', 'WIFI设置']
+        ad_keywords = ['熱搜HOT', '手機鏈接', 'DNS設置', '修改DNS', 'WIFI設置']
         if any(keyword in title for keyword in ad_keywords):
             return True
             
-        # 检查背景颜色是否为广告特有的渐变背景
+        # 檢查背景顏色是否爲廣告特有的漸變背景
         style = article_elem.attr('style') or ''
         if 'background:' in style and any(gradient in style for gradient in ['-webkit-linear-gradient', 'linear-gradient']):
-            # 进一步检查是否包含特定的广告颜色组合
+            # 進一步檢查是否包含特定的廣告顏色組合
             ad_gradients = ['#ec008c,#fc6767', '#ffe259,#ffa751']
             if any(gradient in style for gradient in ad_gradients):
                 return True
@@ -656,8 +656,8 @@ class Spider(Spider):
         return False
 
     def get_article_img(self, article_elem):
-        """从文章元素中提取图片，多种方式尝试"""
-        # 方式1: 从script标签中提取loadBannerDirect
+        """從文章元素中提取圖片，多種方式嘗試"""
+        # 方式1: 從script標籤中提取loadBannerDirect
         script_text = article_elem('script').text()
         if script_text:
             match = re.search(r"loadBannerDirect\('([^']+)'", script_text)
@@ -670,7 +670,7 @@ class Spider(Spider):
                         url = f"{self.host}/{url}"
                 return f"{self.getProxyUrl()}&url={self.e64(url)}&type=img"
         
-        # 方式2: 从背景图片中提取
+        # 方式2: 從背景圖片中提取
         bg_elem = article_elem.find('.blog-background')
         if bg_elem:
             style = bg_elem.attr('style') or ''
@@ -685,7 +685,7 @@ class Spider(Spider):
                             img_url = f"{self.host}/{img_url}"
                     return f"{self.getProxyUrl()}&url={self.e64(img_url)}&type=img"
         
-        # 方式3: 从图片标签中提取
+        # 方式3: 從圖片標籤中提取
         img_elem = article_elem.find('img')
         if img_elem:
             data_src = img_elem.attr('data-src')

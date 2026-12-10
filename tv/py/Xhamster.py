@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# by @嗷呜
+# by @嗷嗚
 import json
 import sys
 from base64 import b64decode, b64encode
@@ -42,11 +42,11 @@ class Spider(Spider):
         result = {}
         cateManual = {
             "4K": "/4k",
-            "国产": "two_click_/categories/chinese",
+            "國產": "two_click_/categories/chinese",
             "最新": "/newest",
             "最佳": "/best",
-            "频道": "/channels",
-            "类别": "/categories",
+            "頻道": "/channels",
+            "類別": "/categories",
             "明星": "/pornstars"
         }
         classes = []
@@ -56,7 +56,7 @@ class Spider(Spider):
                 'type_name': k,
                 'type_id': cateManual[k]
             })
-            if k !='4K':filters[cateManual[k]]=[{'key':'type','name':'类型','value':[{'n':'4K','v':'/4k'}]}]
+            if k !='4K':filters[cateManual[k]]=[{'key':'type','name':'類型','value':[{'n':'4K','v':'/4k'}]}]
         result['class'] = classes
         result['filters'] = filters
         return result
@@ -133,7 +133,7 @@ class Spider(Spider):
         data = self.getpq(ids[0])
         link = data('link[rel="preload"][as="fetch"][crossorigin="true"]').attr('href')
         if  link:
-            ggggx = f"爱优腾$666_{link}"
+            ggggx = f"愛優騰$666_{link}"
         else:
             ggggx = f"嗅探${ids[0]}"
         vn = data('meta[property="og:title"]').attr('content')
@@ -173,10 +173,12 @@ class Spider(Spider):
     def gethost(self):
         try:
             response = self.fetch('https://xhamster.com', headers=self.headers, allow_redirects=False)
-            return response.headers['Location']
+            if response.status_code in (301, 302, 303, 307, 308) and response.headers.get('Location'):
+                return response.headers['Location']
+            return "https://xhamster.com"
         except Exception as e:
-            print(f"获取主页失败: {str(e)}")
-            return "https://zn.xhamster.com"
+            print(f"獲取主頁失敗: {str(e)}")
+            return "https://xhamster.com"
 
     def e64(self, text):
         try:
@@ -184,7 +186,7 @@ class Spider(Spider):
             encoded_bytes = b64encode(text_bytes)
             return encoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64编码错误: {str(e)}")
+            print(f"Base64編碼錯誤: {str(e)}")
             return ""
 
     def d64(self, encoded_text):
@@ -193,7 +195,7 @@ class Spider(Spider):
             decoded_bytes = b64decode(encoded_bytes)
             return decoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64解码错误: {str(e)}")
+            print(f"Base64解碼錯誤: {str(e)}")
             return ""
 
     def getlist(self, data):

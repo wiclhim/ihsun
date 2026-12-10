@@ -26,21 +26,21 @@ class Spider(Spider):
     def action(self, action):
         pass
 
-    # 只保留 User-Agent 请求头
+    # 只保留 User-Agent 請求頭
     def getHeader(self):
         return {
             "User-Agent": "Mozilla/5.0 (Linux; Android 13; Xiaomi 13 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36"
         }
 
-    # 1. 分类菜单
+    # 1. 分類菜單
     def homeContent(self, filter):
         try:
             result = {}
             classes = [
                 {"type_name": "全部", "type_id": ""},
-                {"type_name": "短视频", "type_id": "/tag/porn"},
-                {"type_name": "长视频", "type_id": "/tag/long-porn"},
-                {"type_name": "动漫", "type_id": "/dm"}
+                {"type_name": "短視頻", "type_id": "/tag/porn"},
+                {"type_name": "長視頻", "type_id": "/tag/long-porn"},
+                {"type_name": "動漫", "type_id": "/dm"}
             ]
             result['class'] = classes
 
@@ -49,10 +49,10 @@ class Spider(Spider):
                     "/dm": [
                         {
                             "key": "cateId",
-                            "name": "分类",
+                            "name": "分類",
                             "value": [
-                                {"n": "动漫", "v": "/dm"},
-                                {"n": "3d动漫", "v": "/dm/type/q-3D"},
+                                {"n": "動漫", "v": "/dm"},
+                                {"n": "3d動漫", "v": "/dm/type/q-3D"},
                                 {"n": "同人作品", "v": "/dm/type/q-%E5%90%8C%E4%BA%BA"},
                                 {"n": "Cosplay", "v": "/dm/type/q-Cosplay"}
                             ]
@@ -63,7 +63,7 @@ class Spider(Spider):
         except Exception:
             return {'class': []}
 
-    # 2. 首页推荐数据
+    # 2. 首頁推薦數據
     def homeVideoContent(self):
         try:
             url = f"{self.HOST}/search/q-%E5%AD%A6%E7%94%9F"
@@ -74,7 +74,7 @@ class Spider(Spider):
         except Exception:
             return {'list': []}
 
-    # 3. 分类数据
+    # 3. 分類數據
     def categoryContent(self, tid, pg, filter, extend):
         try:
             extend = extend or {}
@@ -101,14 +101,14 @@ class Spider(Spider):
         except Exception:
             return {'list': [], 'page': 1, 'pagecount': 1, 'limit': 20, 'total': 0}
 
-    # 4. 详情页处理
+    # 4. 詳情頁處理
     def detailContent(self, array):
         try:
             if not array or not array[0]:
                 return {'list': []}
 
             raw_id = str(array[0])
-            title = "视频详情"
+            title = "視頻詳情"
             target_url = raw_id
 
             if "||" in raw_id:
@@ -187,7 +187,7 @@ class Spider(Spider):
         except Exception:
             return {'list': [], 'page': 1, 'pagecount': 1, 'limit': 20, 'total': 0}
 
-    # 6. 纯净播放接口 (只包含 UA 请求头)
+    # 6. 純淨播放接口 (只包含 UA 請求頭)
     def playerContent(self, flag, id, vipFlags):
         try:
             play_url = str(id) if id else ""
@@ -211,7 +211,7 @@ class Spider(Spider):
         except Exception:
             return {"parse": 0, "jx": 0, "playUrl": "", "url": "", "header": {}}
 
-    # 7. 带有广告过滤机制的解析逻辑
+    # 7. 帶有廣告過濾機制的解析邏輯
     def _parse_list(self, html):
         vod_list = []
         if not html:
@@ -220,14 +220,14 @@ class Spider(Spider):
         try:
             soup = BeautifulSoup(html, 'html.parser')
 
-            # 定义常见广告关键词列表
-            ad_keywords = ["招聘", "兼职", "博彩", "赌", "客服", "微信", "加群", "广告", "tg", "telegram"]
+            # 定義常見廣告關鍵詞列表
+            ad_keywords = ["招聘", "兼職", "博彩", "賭", "客服", "微信", "加羣", "廣告", "tg", "telegram"]
 
-            # ---- 模式 A：动漫分类列表 ----
+            # ---- 模式 A：動漫分類列表 ----
             stui_items = soup.select("ul.stui-vodlist > li")
             if stui_items:
                 for item in stui_items:
-                    # 检查 class 是否包含 ad 标识
+                    # 檢查 class 是否包含 ad 標識
                     item_class = " ".join(item.get("class", []))
                     if "ad" in item_class.lower() or "sponsor" in item_class.lower():
                         continue
@@ -246,9 +246,9 @@ class Spider(Spider):
                         if title_a:
                             title = title_a.get_text(strip=True)
                     if not title:
-                        title = "动漫视频"
+                        title = "動漫視頻"
 
-                    # 标题广告词过滤
+                    # 標題廣告詞過濾
                     if any(kw in title.lower() for kw in ad_keywords):
                         continue
 
@@ -266,23 +266,23 @@ class Spider(Spider):
                     })
                 return vod_list
 
-            # ---- 模式 B：普通流卡片 (加入广告过滤机制) ----
+            # ---- 模式 B：普通流卡片 (加入廣告過濾機制) ----
             cards = soup.select("#item-container > div.twi[data-tid]")
             if not cards:
                 cards = soup.select("div.twi.hasMedia[data-tid], div.twi")
 
             for card in cards:
-                # 1. 类名广告识别
+                # 1. 類名廣告識別
                 card_class = " ".join(card.get("class", []))
                 if "ad" in card_class.lower() or "sponsor" in card_class.lower() or "promote" in card_class.lower():
                     continue
 
-                # 2. 全文本关键词过滤（防止招聘卡片伪装）
+                # 2. 全文本關鍵詞過濾（防止招聘卡片僞裝）
                 card_text = card.get_text()
                 if any(kw in card_text for kw in ad_keywords):
                     continue
 
-                # 3. 提取视频节点
+                # 3. 提取視頻節點
                 video_tag = card.select_one("video.my-videos, video")
                 if not video_tag:
                     continue
@@ -293,7 +293,7 @@ class Spider(Spider):
                     if source_tag:
                         m3u8_url = str(source_tag.get("src") or source_tag.get("data-source") or "")
 
-                # 如果视频地址为空或包含非法/广告链接
+                # 如果視頻地址爲空或包含非法/廣告鏈接
                 if not m3u8_url or "javascript" in m3u8_url:
                     continue
 
@@ -301,7 +301,7 @@ class Spider(Spider):
                     m3u8_url = f"{self.HOST}{m3u8_url}" if m3u8_url.startswith("/") else f"{self.HOST}/{m3u8_url}"
 
                 title_a = card.select_one("h3 a.auth, h3 a, h4 a")
-                title = title_a.get_text(strip=True) if title_a else "无标题"
+                title = title_a.get_text(strip=True) if title_a else "無標題"
 
                 pic = str(video_tag.get("poster") or "")
                 if not pic:

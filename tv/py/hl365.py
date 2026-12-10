@@ -18,7 +18,7 @@ class Spider(BaseSpider):
     def init(self, extend=""):
         self.host = "https://hl365.com"
         self.headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Referer": self.host + "/", "Accept-Language": "zh-CN,zh;q=0.9"}
-        self.categories = [{"type_id": "/", "type_name": "首页"}, {"type_id": "/category/24hcg/", "type_name": "今日看料"}, {"type_id": "/category/rgtj/", "type_name": "热门吃瓜"}, {"type_id": "/category/mrrg/", "type_name": "每日热瓜"}, {"type_id": "/category/hlda/", "type_name": "黑料大事"}, {"type_id": "/category/whhl/", "type_name": "网红吃瓜"}, {"type_id": "/category/mxbg/", "type_name": "明星吃瓜"}, {"type_id": "/category/fcns/", "type_name": "反差女神"}, {"type_id": "/category/xyrg/", "type_name": "学院热瓜"}, {"type_id": "/category/mrds/", "type_name": "每日大赛"}, {"type_id": "/category/swdj/", "type_name": "AI短剧"}, {"type_id": "/category/lydt/", "type_name": "撸友看片"}, {"type_id": "/category/avjs/", "type_name": "AV解说"}, {"type_id": "/category/mrst/", "type_name": "禁播动漫"}, {"type_id": "/category/pmv/", "type_name": "PMV混剪"}]
+        self.categories = [{"type_id": "/", "type_name": "首頁"}, {"type_id": "/category/24hcg/", "type_name": "今日看料"}, {"type_id": "/category/rgtj/", "type_name": "熱門吃瓜"}, {"type_id": "/category/mrrg/", "type_name": "每日熱瓜"}, {"type_id": "/category/hlda/", "type_name": "黑料大事"}, {"type_id": "/category/whhl/", "type_name": "網紅吃瓜"}, {"type_id": "/category/mxbg/", "type_name": "明星吃瓜"}, {"type_id": "/category/fcns/", "type_name": "反差女神"}, {"type_id": "/category/xyrg/", "type_name": "學院熱瓜"}, {"type_id": "/category/mrds/", "type_name": "每日大賽"}, {"type_id": "/category/swdj/", "type_name": "AI短劇"}, {"type_id": "/category/lydt/", "type_name": "擼友看片"}, {"type_id": "/category/avjs/", "type_name": "AV解說"}, {"type_id": "/category/mrst/", "type_name": "禁播動漫"}, {"type_id": "/category/pmv/", "type_name": "PMV混剪"}]
     def _get(self, url):
         try:
             r = requests.get(url, headers=self.headers, timeout=25)
@@ -109,7 +109,7 @@ class Spider(BaseSpider):
     def _parse_videos(self, node):
         videos, seen = [], set()
         for d in node.xpath('.//div[contains(@class,"dplayer") and @data-config]'):
-            title = self._clean(d.get("data-video_title") or f"视频{len(videos)+1}")
+            title = self._clean(d.get("data-video_title") or f"視頻{len(videos)+1}")
             conf = html.unescape(d.get("data-config") or "")
             url = ""
             try: url = ((json.loads(conf).get("video") or {}).get("url") or "").replace("\\/", "/")
@@ -149,10 +149,10 @@ class Spider(BaseSpider):
             text = self._clean(" ".join(node.xpath('.//p[not(ancestor::*[contains(@class,"article-ads-btn")])]/text()')))[:800]
             names, plays = [], []
             if videos:
-                names.append("视频")
+                names.append("視頻")
                 plays.append("#".join(f"{t}${u}" for t, u in videos))
             if imgs:
-                names.append("图集")
+                names.append("圖集")
                 plays.append("全部$pics://" + "&&".join(imgs))
             if not names and text:
                 names.append("正文")

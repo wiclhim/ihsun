@@ -23,7 +23,7 @@ IMAGE_FILTER = ["/usr/themes/ads-close.png", "close", "icon", "logo"]
 
 class Spider(Spider):
     def getName(self):
-        return "911爆料网"
+        return "911爆料網"
 
     def init(self, extend):
         pass
@@ -47,11 +47,11 @@ class Spider(Spider):
                     res.encoding = "utf-8"
                     text = res.text
                     if len(text) > 1000:
-                        print(f"[DEBUG] 使用备用 {backup}: {test_url}")
+                        print(f"[DEBUG] 使用備用 {backup}: {test_url}")
                         return text
                 except:
                     continue
-            print(f"[ERROR] 所有备用失败，回退原 URL")
+            print(f"[ERROR] 所有備用失敗，回退原 URL")
         
         try:
             time.sleep(1)
@@ -60,14 +60,14 @@ class Spider(Spider):
             res.encoding = "utf-8"
             text = res.text
             doc = BeautifulSoup(text, "html.parser")
-            title = doc.title.string if doc.title else "无标题"
-            print(f"[DEBUG] 页面 {original_url}: 长度={len(text)}, 标题={title}")
+            title = doc.title.string if doc.title else "無標題"
+            print(f"[DEBUG] 頁面 {original_url}: 長度={len(text)}, 標題={title}")
             if len(text) < 1000:
-                print(f"[DEBUG] 内容过短，尝试备用域名")
+                print(f"[DEBUG] 內容過短，嘗試備用域名")
                 return self.fetch_page(original_url, use_backup=True)
             return text
         except Exception as e:
-            print(f"[ERROR] 请求失败 {original_url}: {e}")
+            print(f"[ERROR] 請求失敗 {original_url}: {e}")
             return None
 
     def extract_content(self, html, url):
@@ -77,38 +77,38 @@ class Spider(Spider):
 
         doc = BeautifulSoup(html, "html.parser")
         containers = doc.select("ul.row li, div.article-item, article, .post-item, div[class*='item']")
-        print(f"[DEBUG] 找到 {len(containers)} 个容器")
+        print(f"[DEBUG] 找到 {len(containers)} 個容器")
 
         for i, vod in enumerate(containers[:20], 1):
             try:
-                # 标题
+                # 標題
                 title_elem = vod.select_one("h2.headline, .headline, a[title]")
                 name = title_elem.get("title") or title_elem.get_text(strip=True) if title_elem else ""
                 if not name:
                     name_match = re.search(r'headline">(.+?)<', str(vod))
                     name = name_match.group(1).strip() if name_match else ""
 
-                # 链接
+                # 鏈接
                 link_elem = vod.select_one("a")
                 id = urljoin(xurl, link_elem["href"]) if link_elem else ""
 
-                # 备注
+                # 備註
                 remarks_elem = vod.select_one("span.small, time, .date")
                 remarks = remarks_elem.get_text(strip=True) if remarks_elem else ""
                 if not remarks:
                     remarks_match = re.search(r'datePublished[^>]*>(.+?)<', str(vod))
                     remarks = remarks_match.group(1).strip() if remarks_match else ""
 
-                # 图片 - 扩展属性
+                # 圖片 - 擴展屬性
                 img = vod.select_one("img")
                 pic = None
                 if img:
-                    # 检查多种图片属性
+                    # 檢查多種圖片屬性
                     for attr in ["data-lazy-src", "data-original", "data-src", "src"]:
                         pic = img.get(attr)
                         if pic:
                             break
-                    # 检查背景图片
+                    # 檢查背景圖片
                     if not pic:
                         bg_div = vod.select_one("div[style*='background-image']")
                         if bg_div and "background-image" in bg_div.get("style", ""):
@@ -119,9 +119,9 @@ class Spider(Spider):
                         alt = img.get("alt", "").lower() if img else ""
                         if any(f in pic.lower() or f in alt for f in IMAGE_FILTER):
                             pic = None
-                        print(f"[DEBUG] 项 {i} 图片: {pic}, 属性={img.attrs if img else '无img'}")
+                        print(f"[DEBUG] 項 {i} 圖片: {pic}, 屬性={img.attrs if img else '無img'}")
 
-                # 简介
+                # 簡介
                 desc_match = re.search(r'og:description" content="(.+?)"', html)
                 description = desc_match.group(1) if desc_match else ""
 
@@ -134,12 +134,12 @@ class Spider(Spider):
                         "vod_content": description
                     }
                     videos.append(video)
-                    print(f"[DEBUG] 项 {i}: 标题={name[:50]}..., 链接={id}, 图片={pic}")
+                    print(f"[DEBUG] 項 {i}: 標題={name[:50]}..., 鏈接={id}, 圖片={pic}")
             except Exception as e:
-                print(f"[DEBUG] 项 {i} 错误: {e}")
+                print(f"[DEBUG] 項 {i} 錯誤: {e}")
                 continue
 
-        print(f"[DEBUG] 提取 {len(videos)} 个项")
+        print(f"[DEBUG] 提取 {len(videos)} 個項")
         return videos
 
     def homeVideoContent(self):
@@ -152,23 +152,23 @@ class Spider(Spider):
         result = {'class': []}
         categories = [
             {"type_id": "/category/jrgb/", "type_name": "最新爆料"},
-            {"type_id": "/category/rmgb/", "type_name": "精选大瓜"},
-            {"type_id": "/category/blqw/", "type_name": "猎奇吃瓜"},
+            {"type_id": "/category/rmgb/", "type_name": "精選大瓜"},
+            {"type_id": "/category/blqw/", "type_name": "獵奇吃瓜"},
             {"type_id": "/category/rlph/", "type_name": "TOP5大瓜"},
-            {"type_id": "/category/ssdbl/", "type_name": "社会热点"},
-            {"type_id": "/category/hjsq/", "type_name": "海角社区"},
-            {"type_id": "/category/mrds/", "type_name": "每日大赛"},
-            {"type_id": "/category/xyss/", "type_name": "校园吃瓜"},
+            {"type_id": "/category/ssdbl/", "type_name": "社會熱點"},
+            {"type_id": "/category/hjsq/", "type_name": "海角社區"},
+            {"type_id": "/category/mrds/", "type_name": "每日大賽"},
+            {"type_id": "/category/xyss/", "type_name": "校園吃瓜"},
             {"type_id": "/category/mxhl/", "type_name": "明星吃瓜"},
-            {"type_id": "/category/whbl/", "type_name": "网红爆料"},
+            {"type_id": "/category/whbl/", "type_name": "網紅爆料"},
             {"type_id": "/category/bgzq/", "type_name": "反差爆料"},
-            {"type_id": "/category/fljq/", "type_name": "网黄福利"},
-            {"type_id": "/category/crfys/", "type_name": "午夜剧场"},
-            {"type_id": "/category/thjx/", "type_name": "探花经典"},
+            {"type_id": "/category/fljq/", "type_name": "網黃福利"},
+            {"type_id": "/category/crfys/", "type_name": "午夜劇場"},
+            {"type_id": "/category/thjx/", "type_name": "探花經典"},
             {"type_id": "/category/dmhv/", "type_name": "禁漫天堂"},
-            {"type_id": "/category/slec/", "type_name": "吃瓜精选"},
-            {"type_id": "/category/zksr/", "type_name": "重口调教"},
-            {"type_id": "/category/crlz/", "type_name": "精选连载"}
+            {"type_id": "/category/slec/", "type_name": "吃瓜精選"},
+            {"type_id": "/category/zksr/", "type_name": "重口調教"},
+            {"type_id": "/category/crlz/", "type_name": "精選連載"}
         ]
         result['class'] = categories
         return result
@@ -223,14 +223,14 @@ class Spider(Spider):
 
 if __name__ == "__main__":
     spider = Spider()
-    # 测试首页推荐
+    # 測試首頁推薦
     result = spider.homeVideoContent()
-    print(f"测试首页推荐: {len(result['list'])} 个项")
+    print(f"測試首頁推薦: {len(result['list'])} 個項")
     for item in result['list'][:3]:
         print(item)
-    # 测试分类
+    # 測試分類
     for cate in ["jrgb", "rmgb", "blqw"]:
         result = spider.categoryContent(f"/category/{cate}/", "1", False, {})
-        print(f"测试分类 {cate}: {len(result['list'])} 个项")
+        print(f"測試分類 {cate}: {len(result['list'])} 個項")
         for item in result['list'][:2]:
             print(item)

@@ -12,7 +12,7 @@ sys.path.append('..')
 
 class Spider(Spider):
     def init(self, extend="{}"):
-        self.host = "https://stgay.com"
+        self.host = "https://52soutong.com"
         self.headers = {
             'Referer': self.host,
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0'
@@ -40,11 +40,11 @@ class Spider(Spider):
             if href and '/videos/' in href:
                 CLASSES.append({
                 'type_name': a.text().strip(),
-                'type_id': href.split('/')[-1]
+                'type_id': href.rstrip('/').split('/')[-1]
             })
         filter = []
         for a in rsp('.dx-line-tab-item a').items():
-            href = a.attr('href').split('/')[-1]
+            href = a.attr('href').rstrip('/').split('/')[-1]
             if href != 'play':
                 filter.append({
                     'n': a.text().strip(),
@@ -96,7 +96,7 @@ class Spider(Spider):
             "vod_id": id,
             "vod_name": rsp('h1.dx-title').text().encode('latin-1').decode('utf-8').strip(), 
             "vod_pic": f"{self.getProxyUrl()}&type=img&url={quote(pic)}",
-            'vod_play_from': '搜同社区',
+            'vod_play_from': '搜同社區',
             'vod_play_url': f"{id}${quote(url)}"
         }
         return {'list': [vod]}
@@ -145,7 +145,7 @@ class Spider(Spider):
             rsp = self.session.get(f'{self.host}/videos/{path}', timeout=5).text
             return pq(rsp.encode('utf-8'))
         except Exception as e:
-            print(f"请求失败: , {str(e)}")
+            print(f"請求失敗: , {str(e)}")
             return None
     
     def decrypt_img(self, url):

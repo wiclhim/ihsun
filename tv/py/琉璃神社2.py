@@ -24,18 +24,18 @@ class Spider(BaseSpider):
             "Accept-Language": "zh-CN,zh;q=0.9",
             "Cookie": "existmag=mag; dv=1; age=verified",
         }
-        # 分类列表（对应顶部导航）
+        # 分類列表（對應頂部導航）
         self.categories = [
             {"type_id": "latest", "type_name": "最新更新"},
-            {"type_id": "anime", "type_name": "动画"},
-            {"type_id": "comic", "type_name": "漫画"},
-            {"type_id": "game", "type_name": "游戏"},
+            {"type_id": "anime", "type_name": "動畫"},
+            {"type_id": "comic", "type_name": "漫畫"},
+            {"type_id": "game", "type_name": "遊戲"},
             {"type_id": "other", "type_name": "其他"},
-            {"type_id": "goods", "type_name": "周边"},
-            {"type_id": "op", "type_name": "音乐"},
-            {"type_id": "book", "type_name": "轻小说"},
+            {"type_id": "goods", "type_name": "周邊"},
+            {"type_id": "op", "type_name": "音樂"},
+            {"type_id": "book", "type_name": "輕小說"},
         ]
-        # 分类 URL 映射
+        # 分類 URL 映射
         self.category_paths = {
             "latest": "/wp/",
             "anime": "/wp/anime.html",
@@ -85,7 +85,7 @@ class Spider(BaseSpider):
         multipliers = {"KB": 1024, "MB": 1048576, "GB": 1073741824, "TB": 1099511627776}
         return int(val * multipliers.get(unit, 1))
 
-    # ---------- HTTP 请求 ----------
+    # ---------- HTTP 請求 ----------
     def _request(self, url):
         target = self._build_url(url)
         try:
@@ -94,7 +94,7 @@ class Spider(BaseSpider):
         except Exception:
             return ""
 
-    # ---------- 解析列表（带封面图） ----------
+    # ---------- 解析列表（帶封面圖） ----------
     def _parse_article_list(self, html):
         if not html:
             return []
@@ -106,7 +106,7 @@ class Spider(BaseSpider):
         seen = set()
 
         for article in root.xpath("//article"):
-            # 标题 & 链接
+            # 標題 & 鏈接
             title_node = article.xpath(".//h1[@class='entry-title']/a | .//h1[contains(@class,'entry-title')]/a")
             if not title_node:
                 continue
@@ -120,7 +120,7 @@ class Spider(BaseSpider):
                 continue
             seen.add(vid)
 
-            # 封面图：从 entry-content 中取第一张图
+            # 封面圖：從 entry-content 中取第一張圖
             pic = ""
             img_nodes = article.xpath(".//div[@class='entry-content']//img[1]/@src")
             if not img_nodes:
@@ -134,7 +134,7 @@ class Spider(BaseSpider):
             if content_div:
                 excerpt = self._clean("".join(content_div[0].xpath(".//text()")))[:100]
 
-            # 评论数
+            # 評論數
             comments = article.xpath(".//div[@class='comments-link']/a/text()")
             comment_count = self._clean("".join(comments)) if comments else ""
 
@@ -157,7 +157,7 @@ class Spider(BaseSpider):
     def _get_page_url(self, base_path, page):
         if page <= 1:
             return base_path
-        # 处理分页格式
+        # 處理分頁格式
         if base_path.endswith(".html"):
             base = base_path[:-5]  # 去掉 .html
         else:
@@ -244,25 +244,25 @@ class Spider(BaseSpider):
             if root is None:
                 continue
 
-            # 标题
+            # 標題
             title = vid
             title_nodes = root.xpath("//h1[@class='entry-title']//text()")
             if title_nodes:
                 title = self._clean("".join(title_nodes))
 
-            # 封面图
+            # 封面圖
             pic = ""
             img_nodes = root.xpath("//div[@class='entry-content']//img[1]/@src")
             if img_nodes:
                 pic = self._build_url(self._clean(img_nodes[0]))
 
-            # 正文内容（用于提取哈希和大小）
+            # 正文內容（用於提取哈希和大小）
             content = ""
             content_div = root.xpath("//div[@class='entry-content']")
             if content_div:
                 content = self._clean(content_div[0].xpath("string(.)"))
 
-            # === 提取磁力链（40位哈希） ===
+            # === 提取磁力鏈（40位哈希） ===
             magnets = []
             seen_hashes = set()
 
@@ -285,7 +285,7 @@ class Spider(BaseSpider):
             # 按大小排序（大的在前）
             magnets.sort(key=lambda x: x["size"], reverse=True)
 
-            # 构建播放列表
+            # 構建播放列表
             play_from = []
             play_url = []
             for idx, mag in enumerate(magnets[:50]):
@@ -296,8 +296,8 @@ class Spider(BaseSpider):
                 play_url.append(f"{label}${mag['magnet']}")
 
             if not magnets:
-                play_from = ["无磁力链接"]
-                play_url = ["无磁力链接$"]
+                play_from = ["無磁力鏈接"]
+                play_url = ["無磁力鏈接$"]
 
             result["list"].append({
                 "vod_id": vid,

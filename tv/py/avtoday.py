@@ -12,8 +12,8 @@ class Spider(Spider):
         self.categories = [
             {"type_id": "/chs/catalog/中文字幕.html", "type_name": "中文字幕"},
             {"type_id": "/chs/new.html", "type_name": "新片上架"},
-            {"type_id": "/chs/hot.html", "type_name": "人气视频"},
-            {"type_id": "/chs/no-mosaic.html", "type_name": "无码专区"}
+            {"type_id": "/chs/hot.html", "type_name": "人氣視頻"},
+            {"type_id": "/chs/no-mosaic.html", "type_name": "無碼專區"}
         ]
     def _get(self, url):
         try:
@@ -86,7 +86,7 @@ class Spider(Spider):
                     "vod_name": name,
                     "vod_pic": pic,
                     "vod_play_from": "AVToday",
-                    "vod_play_url": f"在线播放${play_url}"
+                    "vod_play_url": f"在線播放${play_url}"
                 })
             except: continue
         return result

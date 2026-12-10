@@ -354,7 +354,7 @@ class Spider(BaseSpider):
         return {"vod_id": "__supjav_error__:" + urllib.parse.quote(error, safe=""), "vod_name": "SupJav 暫無資料，點此開啟驗證", "vod_pic": "", "vod_remarks": error}
 
     def _webview_headers(self):
-        """只使用同一支裝置內 WebView 的驗證，不儲存或公布 Cookie。"""
+        """只使用同一支裝置內 WebView 的驗證，不儲存或公佈 Cookie。"""
         try:
             from java import jclass
             cookie = jclass("android.webkit.CookieManager").getInstance().getCookie(self.BASE_URL)

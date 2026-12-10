@@ -27,36 +27,36 @@ class Spider(Spider):
 
     def homeContent(self, filter):
         result = {}
-        classes = [{'type_name': '女主播', 'type_id': 'girls'}, {'type_name': '情侣', 'type_id': 'couples'}, {'type_name': '男主播', 'type_id': 'men'}, {'type_name': '跨性别', 'type_id': 'trans'}]
+        classes = [{'type_name': '女主播', 'type_id': 'girls'}, {'type_name': '情侶', 'type_id': 'couples'}, {'type_name': '男主播', 'type_id': 'men'}, {'type_name': '跨性別', 'type_id': 'trans'}]
         filters = {}
         value = [{'n': '新主播', 'v': 'autoTagNew'},
-{'n': '推荐', 'v': 'recommended'},
-{"v":"fuckMachine","n":"炮机"},
+{'n': '推薦', 'v': 'recommended'},
+{"v":"fuckMachine","n":"炮機"},
 {'n': '青年', 'v': 'ageTeen'},
 {'n': 'VR', 'v': 'autoTagVr'},
-{'n': '亚洲人', 'v': 'ethnicityAsian'},
-{'n': '🇨🇳中国', 'v': 'tagLanguageChinese'}, {'n': '🇯🇵日本', 'v': 'tagLanguageJapanese'}, {'n': '🇰🇷韩国', 'v': 'tagLanguageKorean'}, {'n': '🇻🇳越南', 'v': 'tagLanguageVietnamese'},{"v":"tagLanguageUkrainian","n":"🇺🇦乌克兰"},
-{"v":"tagLanguageRussianSpeaking","n":"🇷🇺俄罗斯"},
-{"v":"tagLanguageUSModels","n":"🇺🇸美国"},
-{"v":"tagLanguageColombian","n":"🇨🇴哥伦比亚"},
-{"v":"tagLanguageGermanSpeaking","n":"🇩🇪德国"},
-{"v":"tagLanguageFrench","n":"🇫🇷法国"},
-{"v":"tagLanguageUKModels","n":"🇬🇧英国"},
+{'n': '亞洲人', 'v': 'ethnicityAsian'},
+{'n': '🇨🇳中國', 'v': 'tagLanguageChinese'}, {'n': '🇯🇵日本', 'v': 'tagLanguageJapanese'}, {'n': '🇰🇷韓國', 'v': 'tagLanguageKorean'}, {'n': '🇻🇳越南', 'v': 'tagLanguageVietnamese'},{"v":"tagLanguageUkrainian","n":"🇺🇦烏克蘭"},
+{"v":"tagLanguageRussianSpeaking","n":"🇷🇺俄羅斯"},
+{"v":"tagLanguageUSModels","n":"🇺🇸美國"},
+{"v":"tagLanguageColombian","n":"🇨🇴哥倫比亞"},
+{"v":"tagLanguageGermanSpeaking","n":"🇩🇪德國"},
+{"v":"tagLanguageFrench","n":"🇫🇷法國"},
+{"v":"tagLanguageUKModels","n":"🇬🇧英國"},
 {"v":"tagLanguageCanadian","n":"🇨🇦加拿大"},
 {"v":"tagLanguageMexican","n":"🇲🇽墨西哥"},
 {"v":"ethnicityIndian","n":"🇮🇳印度"},
-{"v":"tagLanguageVenezuelan","n":"🇻🇪委内瑞拉"},
-{"v":"tagLanguageRomanian","n":"🇷🇴罗马尼亚"},
+{"v":"tagLanguageVenezuelan","n":"🇻🇪委內瑞拉"},
+{"v":"tagLanguageRomanian","n":"🇷🇴羅馬尼亞"},
 {"v":"tagLanguageAfrican","n":"🌍非洲"},
 {"v":"tagLanguageSpanishSpeaking","n":"🇪🇸西班牙"},
 {"v":"ethnicityMiddleEastern","n":"🇸🇦🇦🇪阿拉伯"},
-{"v":"tagLanguageKenyan","n":"🇰🇪肯尼亚"},
+{"v":"tagLanguageKenyan","n":"🇰🇪肯尼亞"},
 {"v":"tagLanguageSouthAfrican","n":"🇿🇦南非"},
 {"v":"tagLanguageBrazilian","n":"🇧🇷巴西"},
-{"v":"tagLanguageThai","n":"🇹🇭泰国"},
+{"v":"tagLanguageThai","n":"🇹🇭泰國"},
 {"v":"tagLanguageItalian","n":"🇮🇹意大利"},
-{'n': '亚洲', 'v': 'ethnicityAsian'}, {'n': '白人', 'v': 'ethnicityWhite'}, {'n': '拉丁', 'v': 'ethnicityLatino'}, {'n': '混血', 'v': 'ethnicityMultiracial'}, {'n': '印度', 'v': 'ethnicityIndian'}, {'n': '阿拉伯', 'v': 'ethnicityMiddleEastern'}, {'n': '黑人', 'v': 'ethnicityEbony'},{'n': '✨新主播', 'v': 'autoTagNew'},{'n': 'VR直播', 'v': 'autoTagVr'},{'n': '18+', 'v': 'ageTeen'},{'n': '鲜嫩青年22+', 'v': 'ageYoung'},{'n': '学生', 'v': 'subcultureStudent'},{'n': '口交', 'v': 'doBlowjob'},{'n': '深喉', 'v': 'doDeepThroat'},{'n': '恋足', 'v': 'doFootFetish'},{'n': '互动玩具', 'v': 'autoTagInteractiveToy'},{'n': '自慰', 'v': 'doMasturbation'},{'n': '肛交', 'v': 'doAnal'},{'n': '潮吹', 'v': 'doSquirt'},{'n': '狗式', 'v': 'doDoggyStyle'},{'n': 'Cosplay', 'v': 'doCosplay'},{'n': 'RolePlay', 'v': 'doRolePlay'}]
-        value_gay = [{'n': '情侣', 'v': 'sexGayCouples'}, {'n': '直男', 'v': 'orientationStraight'}]
+{'n': '亞洲', 'v': 'ethnicityAsian'}, {'n': '白人', 'v': 'ethnicityWhite'}, {'n': '拉丁', 'v': 'ethnicityLatino'}, {'n': '混血', 'v': 'ethnicityMultiracial'}, {'n': '印度', 'v': 'ethnicityIndian'}, {'n': '阿拉伯', 'v': 'ethnicityMiddleEastern'}, {'n': '黑人', 'v': 'ethnicityEbony'},{'n': '✨新主播', 'v': 'autoTagNew'},{'n': 'VR直播', 'v': 'autoTagVr'},{'n': '18+', 'v': 'ageTeen'},{'n': '鮮嫩青年22+', 'v': 'ageYoung'},{'n': '學生', 'v': 'subcultureStudent'},{'n': '口交', 'v': 'doBlowjob'},{'n': '深喉', 'v': 'doDeepThroat'},{'n': '戀足', 'v': 'doFootFetish'},{'n': '互動玩具', 'v': 'autoTagInteractiveToy'},{'n': '自慰', 'v': 'doMasturbation'},{'n': '肛交', 'v': 'doAnal'},{'n': '潮吹', 'v': 'doSquirt'},{'n': '狗式', 'v': 'doDoggyStyle'},{'n': 'Cosplay', 'v': 'doCosplay'},{'n': 'RolePlay', 'v': 'doRolePlay'}]
+        value_gay = [{'n': '情侶', 'v': 'sexGayCouples'}, {'n': '直男', 'v': 'orientationStraight'}]
         for tid in ['girls', 'couples', 'men', 'trans']:
             c_value = value[:]
             if tid == 'men':
@@ -86,36 +86,36 @@ class Spider(Spider):
             id = str(vod.get('id', ''))
             stamp = vod.get('snapshotTimestamp')
             
-            # 在线人数
+            # 在線人數
             viewers = vod.get('viewersCount', 0)
             viewers_str = f"{viewers}人在看" if viewers > 0 else ""
             
-            # 标签
+            # 標籤
             tags = vod.get('tags', [])
             tag_str = " | ".join([str(t) for t in tags[:3]]) if tags else ""
             
-            # ==================== 加强版 groupShowType 判断 ====================
+            # ==================== 加強版 groupShowType 判斷 ====================
             group_type = vod.get('groupShowType')
             
-            # 转为字符串并清理
+            # 轉爲字符串並清理
             g = str(group_type).strip() if group_type is not None else ""
             
             if g == "" or g.lower() == "none" or g.lower() == "null":
-                show_type = "免费直播"
+                show_type = "免費直播"
             elif g.lower() == "ticket":
-                show_type = "🎫个人购票表演中"
+                show_type = "🎫個人購票表演中"
             elif g.lower() == "perminute" or g.lower() == "per_minute":
-                show_type = "🎫团体购票表演中"
+                show_type = "🎫團體購票表演中"
             else:
-                # 其他任何非空值都视为买票表演
-                show_type = "🎫收费表演中"
+                # 其他任何非空值都視爲買票表演
+                show_type = "🎫收費表演中"
             # =================================================================
             
-            # 组合副标题
+            # 組合副標題
             remarks = [item for item in [tag_str, viewers_str, show_type] if item]
             
             videos.append({
-                "vod_id": f"{username}|{remarks}",# ← 把 remarks 拼进去
+                "vod_id": f"{username}|{remarks}",# ← 把 remarks 拼進去
                 "vod_name": username,
                 "vod_pic": f"https://img.doppiocdn.net/thumbs/{stamp}/{id}" if stamp and id else "",
                 "vod_remarks": " | ".join(remarks)
@@ -132,10 +132,10 @@ class Spider(Spider):
         return result
 
     def detailContent(self, array):
-        # array[0] 现在是 "username|remarks" 格式   
+        # array[0] 現在是 "username|remarks" 格式   
         data = array[0].split('|', 1)
         username = data[0]
-        remarks = data[1] if len(data) > 1 else "免费直播"
+        remarks = data[1] if len(data) > 1 else "免費直播"
         
         domain = f"{self.host}api/front/v2/models/username/{username}/cam"
         rsp = requests.get(domain, headers=self.headers).json()
@@ -147,11 +147,11 @@ class Spider(Spider):
             "vod_name": str(info['topic']).strip(), 
             "vod_pic": str(user['avatarUrl']),
             "vod_director": username,
-            "vod_remarks": str(remarks).replace("[", "").replace("]", "").replace("'", "").replace(",", " | "),   # ← 直接这样处理# ← 直接使用从列表页传过来的
+            "vod_remarks": str(remarks).replace("[", "").replace("]", "").replace("'", "").replace(",", " | "),   # ← 直接這樣處理# ← 直接使用從列表頁傳過來的
             "vod_area": str(user['country']),
-             "vod_actor": username,          # 作者（演员），与导演相同
-        "vod_content": f"{self.host}{username}#长按复制到浏览器观看",     # 简介内容为链接
-            'vod_play_from': '飞鱼在线',
+             "vod_actor": username,          # 作者（演員），與導演相同
+        "vod_content": f"{self.host}{username}#長按複製到瀏覽器觀看",     # 簡介內容爲鏈接
+            'vod_play_from': '飛魚在線',
             'vod_play_url': f"高清播放${id}"
         }
         result = {
@@ -183,9 +183,9 @@ class Spider(Spider):
                 qn = line[name_start:name_end]
                 # URL在下一行
                 url_base = lines[i + 1]
-                # 组合最终的URL，并加上psch和pkey参数
+                # 組合最終的URL，並加上psch和pkey參數
                 full_url = f"{url_base}&psch={psch}&pkey={pkey}"
-                # 将画质和URL添加到列表中
+                # 將畫質和URL添加到列表中
                 url.append(qn)
                 url.append(full_url)
         result = {}

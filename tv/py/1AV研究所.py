@@ -51,18 +51,18 @@ class Spider(Spider):
         return re.sub(r"\s+", " ", s).strip()
 
     def homeContent(self, filter):
-        # 可按你的站点改成动态抓取；这里先给固定分类
+        # 可按你的站點改成動態抓取；這裡先給固定分類
         cate_list = [
             {"type_name": "最新", "type_id": "latest-insert"},
-            {"type_name": "最近发布", "type_id": "recent-release"},
-            {"type_name": "评分榜", "type_id": "top-rating"},
+            {"type_name": "最近發佈", "type_id": "recent-release"},
+            {"type_name": "評分榜", "type_id": "top-rating"},
             {"type_name": "收藏榜", "type_id": "top-favorites"},
         ]
         return {"class": cate_list}
 
     def _parse_video_list(self, html):
         video_list = []
-        # 匹配 <dl> ... <dt><a href=...><img data-src=...><i>日期</i> ... <h3>标题</h3>
+        # 匹配 <dl> ... <dt><a href=...><img data-src=...><i>日期</i> ... <h3>標題</h3>
         dls = re.findall(r"<dl>([\s\S]*?)</dl>", html, flags=re.S)
         for item in dls:
             m_href = re.search(r'<dt>\s*<a[^>]+href=["\']([^"\']+)["\']', item, flags=re.S)
@@ -85,7 +85,7 @@ class Spider(Spider):
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg) if str(pg).isdigit() else 1
 
-        # 兼容两种分页：
+        # 兼容兩種分頁：
         # /list/AvDB/latest-insert.html
         # /list/AvDB/latest-insert/2.html
         if pg == 1:
@@ -107,7 +107,7 @@ class Spider(Spider):
 
     def searchContent(self, key, quick, pg=1):
         pg = int(pg) if str(pg).isdigit() else 1
-        # 页面结构里的搜索参数是 GET: /?m=search&u=AvDB&p=1&k=关键词
+        # 頁面結構裡的搜索參數是 GET: /?m=search&u=AvDB&p=1&k=關鍵詞
         search_url = f"{self.site_url}/?m=search&u=AvDB&p={pg}&k={requests.utils.quote(key)}"
         res = self.fetch(search_url)
         video_list = self._parse_video_list(res.text) if (res and res.ok) else []
@@ -125,19 +125,19 @@ class Spider(Spider):
     def detailContent(self, ids):
         vod_id = ids[0] if ids else ""
         if not vod_id:
-            return {"list": [{"vod_name": "视频ID为空"}]}
+            return {"list": [{"vod_name": "視頻ID爲空"}]}
     
         res = self.fetch(vod_id)
         if not (res and res.ok):
-            return {"list": [{"vod_id": vod_id, "vod_name": "视频详情解析失败"}]}
+            return {"list": [{"vod_id": vod_id, "vod_name": "視頻詳情解析失敗"}]}
     
         html = res.text
     
-        # 标题
+        # 標題
         m_name = re.search(r"<h1>([\s\S]*?)</h1>", html, re.S)
-        vod_name = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m_name.group(1))).strip() if m_name else "未知名称"
+        vod_name = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m_name.group(1))).strip() if m_name else "未知名稱"
     
-        # 封面（详情页通常没有主封面，兜底从猜你喜欢首图拿）
+        # 封面（詳情頁通常沒有主封面，兜底從猜你喜歡首圖拿）
         m_pic = re.search(r'<img[^>]+(?:data-src|src)=["\']([^"\']+)["\']', html, re.I)
         vod_pic = ""
         if m_pic:
@@ -149,7 +149,7 @@ class Spider(Spider):
             else:
                 vod_pic = self.site_url + (p if p.startswith("/") else "/" + p)
     
-        # 关键：提取 iframe 播放页地址
+        # 關鍵：提取 iframe 播放頁地址
         m_iframe = re.search(
             r'<iframe[^>]*class=["\']player-iframe["\'][^>]*src=["\']([^"\']+)["\']',
             html, re.I | re.S
@@ -162,11 +162,11 @@ class Spider(Spider):
             elif not iframe_src.startswith(("http://", "https://")):
                 iframe_src = self.site_url + (iframe_src if iframe_src.startswith("/") else "/" + iframe_src)
     
-            # !!! 必须是 名称$地址
-            play_entry = f"在线播放${iframe_src}"
+            # !!! 必須是 名稱$地址
+            play_entry = f"在線播放${iframe_src}"
         else:
-            # 兜底：给详情页，让 playerContent 再二次提 iframe
-            play_entry = f"在线播放${vod_id}"
+            # 兜底：給詳情頁，讓 playerContent 再二次提 iframe
+            play_entry = f"在線播放${vod_id}"
     
         detail_info = {
             "vod_id": vod_id,
@@ -174,7 +174,7 @@ class Spider(Spider):
             "vod_pic": vod_pic,
             "vod_remarks": "",
             "type_name": "",
-            "vod_play_from": "主线路",
+            "vod_play_from": "主線路",
             "vod_play_url": play_entry
         }
         return {"list": [detail_info]}
@@ -186,7 +186,7 @@ class Spider(Spider):
         from urllib.parse import urljoin, urlparse, parse_qsl, urlencode, urlunparse, unquote
     
         def force_m_stream(u):
-            """强制线路为 M原版：src=missav，移除 variant"""
+            """強制線路爲 M原版：src=missav，移除 variant"""
             pr = urlparse(u)
             q = dict(parse_qsl(pr.query, keep_blank_values=True))
             q["res"] = "720P"
@@ -208,11 +208,11 @@ class Spider(Spider):
     
         play_url = abs_url(play_url, self.site_url)
     
-        # 直链直接返回
+        # 直鏈直接返回
         if re.search(r"\.(m3u8|mp4|flv)(\?|$)", play_url, re.I):
             return {"parse": 0, "url": play_url, "header": self.headers}
     
-        # 先请求当前地址（可能是详情页，也可能是 iframe 页）
+        # 先請求當前地址（可能是詳情頁，也可能是 iframe 頁）
         try:
             h = dict(self.headers)
             h["Referer"] = self.site_url
@@ -223,7 +223,7 @@ class Spider(Spider):
         except Exception:
             return {"parse": 1, "url": play_url, "header": self.headers}
     
-        # 若是详情页，先提取 iframe
+        # 若是詳情頁，先提取 iframe
         m_iframe = re.search(
             r'<iframe[^>]*class=["\']player-iframe["\'][^>]*src=["\']([^"\']+)["\']',
             html, re.I | re.S
@@ -233,10 +233,10 @@ class Spider(Spider):
         else:
             iframe_url = play_url
     
-        # 强制 M原版
+        # 強制 M原版
         iframe_url = force_m_stream(iframe_url)
     
-        # 请求 iframe 页面
+        # 請求 iframe 頁面
         try:
             h2 = dict(self.headers)
             h2["Referer"] = play_url
@@ -255,7 +255,7 @@ class Spider(Spider):
             try:
                 arr = json.loads(m.group(1))
                 if isinstance(arr, list) and arr:
-                    # playurls 通常已是当前线路的结果，取 auto 或第一个
+                    # playurls 通常已是當前線路的結果，取 auto 或第一個
                     target = None
                     for it in arr:
                         if isinstance(it, dict) and str(it.get("name", "")).lower() == "auto" and it.get("url"):
@@ -271,7 +271,7 @@ class Spider(Spider):
             except Exception:
                 pass
     
-        # 兜底正则
+        # 兜底正則
         if not final_url:
             mm = re.search(r'https?://[^\s"\'<>]+?\.(?:m3u8|mp4|flv)(?:\?[^\s"\'<>]*)?', ihtml, re.I)
             if mm:

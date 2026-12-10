@@ -20,8 +20,8 @@ class Spider(Spider):
             classes = []
             
             main_categories = {
-                "影片": "categories/all", "日本AV": "jav", "欧美": "eu", "VR": "vr",
-                "最佳影片": "video/best", "日本无码": "jav/uncensored"
+                "影片": "categories/all", "日本AV": "jav", "歐美": "eu", "VR": "vr",
+                "最佳影片": "video/best", "日本無碼": "jav/uncensored"
             }
             
             for name, cid in main_categories.items():
@@ -43,8 +43,8 @@ class Spider(Spider):
             
         except Exception as e:
             cateManual = {
-                "影片": "categories/all", "日本AV": "jav", "欧美": "eu", "VR": "vr",
-                "最佳影片": "video/best", "日本无码": "jav/uncensored"
+                "影片": "categories/all", "日本AV": "jav", "歐美": "eu", "VR": "vr",
+                "最佳影片": "video/best", "日本無碼": "jav/uncensored"
             }
             result['class'] = [{'type_name': k, 'type_id': v} for k, v in cateManual.items()]
             
@@ -70,7 +70,7 @@ class Spider(Spider):
             return None
 
     def categoryContent(self, tid, pg, filter, extend):
-        # 修复翻页逻辑
+        # 修復翻頁邏輯
         if int(pg) == 1:
             url = f"https://theporn.cc/{tid}"
         else:
@@ -86,7 +86,7 @@ class Spider(Spider):
                 videos = [self.parseVideoItem(item) for item in video_list.items()]
                 break
         
-        # 尝试获取总页数
+        # 嘗試獲取總頁數
         pagecount = 9999
         try:
             pagination = root('.pagination')
@@ -97,7 +97,7 @@ class Spider(Spider):
                     for link in page_links.items():
                         href = link.attr('href')
                         if href:
-                            # 从URL中提取页码
+                            # 從URL中提取頁碼
                             match = re.search(r'/(\d+)$', href)
                             if match:
                                 page_num = int(match.group(1))
@@ -130,17 +130,17 @@ class Spider(Spider):
             'vod_name': title,
             'vod_pic': cover,
             'vod_content': title,
-            'vod_actor': '未知演员',
-            'vod_director': '未知导演',
-            'vod_area': '未知地区', 
+            'vod_actor': '未知演員',
+            'vod_director': '未知導演',
+            'vod_area': '未知地區', 
             'vod_year': '2024',
-            'vod_remarks': root('.duration').text() or '未知时长',
+            'vod_remarks': root('.duration').text() or '未知時長',
             'vod_play_from': 'ThePorn',
             'vod_play_url': f'第1集${tid}'
         }]}
 
     def searchContent(self, key, quick, page='1'):
-        # 搜索页面的翻页逻辑
+        # 搜索頁面的翻頁邏輯
         if int(page) == 1:
             url = f"https://theporn.cc/search/{key}"
         else:

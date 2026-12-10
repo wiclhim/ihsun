@@ -1,9 +1,9 @@
 # coding: utf-8
-# TVBox/FongMi 爬虫源 - tmcrownxlift.site
-# 站点: https://tmcrownxlift.site/
-# CMS: 苹果CMS (MacCMS) + React/antd 前端
-# 内容类型: 影视 (成人)
-# 特性: 分类列表、分页、详情、播放直链提取
+# TVBox/FongMi 爬蟲源 - tmcrownxlift.site
+# 站點: https://tmcrownxlift.site/
+# CMS: 蘋果CMS (MacCMS) + React/antd 前端
+# 內容類型: 影視 (成人)
+# 特性: 分類列表、分頁、詳情、播放直鏈提取
 
 import re
 import json
@@ -19,19 +19,19 @@ class Spider(BaseSpider):
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
             "Accept-Language": "zh-CN,zh;q=0.9"
         }
-        # 分类列表（从首页顶部 tab 提取）
+        # 分類列表（從首頁頂部 tab 提取）
         self.classes = [
-            {"type_id": "43", "type_name": "国产精品"},
-            {"type_id": "57", "type_name": "网暴黑料"},
-            {"type_id": "49", "type_name": "网红主播"},
+            {"type_id": "43", "type_name": "國產精品"},
+            {"type_id": "57", "type_name": "網暴黑料"},
+            {"type_id": "49", "type_name": "網紅主播"},
             {"type_id": "35", "type_name": "中文字幕"},
-            {"type_id": "33", "type_name": "日本女优"},
-            {"type_id": "23", "type_name": "女同性爱"},
-            {"type_id": "29", "type_name": "人妖视频"},
-            {"type_id": "39", "type_name": "欧美视频"},
-            {"type_id": "31", "type_name": "捆绑调教"},
-            {"type_id": "55", "type_name": "三级伦理"},
-            {"type_id": "25", "type_name": "重口猎奇"}
+            {"type_id": "33", "type_name": "日本女優"},
+            {"type_id": "23", "type_name": "女同性愛"},
+            {"type_id": "29", "type_name": "人妖視頻"},
+            {"type_id": "39", "type_name": "歐美視頻"},
+            {"type_id": "31", "type_name": "捆綁調教"},
+            {"type_id": "55", "type_name": "三級倫理"},
+            {"type_id": "25", "type_name": "重口獵奇"}
         ]
         self.filters = {}
 
@@ -88,33 +88,33 @@ class Spider(BaseSpider):
         if not html:
             return videos
 
-        # 方法1：按卡片块分割解析
+        # 方法1：按卡片塊分割解析
         # 先找所有 _card_1oit3_1 卡片
         card_pattern = r'<div class="_card_1oit3_1[^"]*"[^>]*>(.*?)</div>\s*</div>'
         card_blocks = re.findall(card_pattern, html, re.DOTALL)
 
         for block in card_blocks:
-            # 提取链接 (a标签在卡片内)
+            # 提取鏈接 (a標籤在卡片內)
             link_match = re.search(r'<a[^>]+href="([^"]+)"', block)
             if not link_match:
                 continue
             link = link_match.group(1)
 
-            # 提取封面图
+            # 提取封面圖
             pic_match = re.search(r'<img[^>]+src="([^"]+)"', block)
             pic = pic_match.group(1) if pic_match else ""
 
-            # 提取时长
+            # 提取時長
             duration_match = re.search(r'<div class="_creator_1oit3_26">([^<]+)</div>', block)
             duration = duration_match.group(1) if duration_match else ""
 
-            # 提取标题 (从 _desc_1oit3_290)
+            # 提取標題 (從 _desc_1oit3_290)
             title_match = re.search(r'<p class="_desc_1oit3_290">\s*(.*?)\s*</p>', block, re.DOTALL)
             if not title_match:
                 continue
             title = title_match.group(1).strip()
 
-            # 提取视频ID
+            # 提取視頻ID
             vid_match = re.search(r'/id/(\d+)/', link)
             if not vid_match:
                 continue
@@ -128,9 +128,9 @@ class Spider(BaseSpider):
                 "vod_remarks": duration
             })
 
-        # 方法2：如果方法1没解析到，用备用正则
+        # 方法2：如果方法1沒解析到，用備用正則
         if not videos:
-            # 直接用更宽松的正则
+            # 直接用更寬鬆的正則
             alt_pattern = r'<a[^>]+href="(/index.php/vod/play/id/\d+/[^"]+)"[^>]*>.*?<img[^>]+src="([^"]+)".*?<div class="_creator_1oit3_26">([^<]+)</div>.*?<p class="_desc_1oit3_290">\s*(.*?)\s*</p>'
             matches = re.findall(alt_pattern, html, re.DOTALL)
             for link, pic, duration, title in matches:
@@ -176,7 +176,7 @@ class Spider(BaseSpider):
             if page_links:
                 max_page = max([int(p) for p in page_links])
                 pagecount = max_page if max_page > 1 else 1
-            total_match = re.search(r'共(\d+)页', html)
+            total_match = re.search(r'共(\d+)頁', html)
             if total_match:
                 pagecount = int(total_match.group(1))
 
@@ -198,7 +198,7 @@ class Spider(BaseSpider):
             return {"list": []}
 
         vid = parts[0]
-        name = parts[1] if len(parts) > 1 else "视频"
+        name = parts[1] if len(parts) > 1 else "視頻"
         pic = parts[2] if len(parts) > 2 else ""
         duration = parts[3] if len(parts) > 3 else ""
         play_url = parts[4] if len(parts) > 4 else ""

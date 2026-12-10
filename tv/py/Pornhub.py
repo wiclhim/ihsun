@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# by @嗷呜
+# by @嗷嗚
 import json
 import re
 import sys
@@ -16,7 +16,7 @@ class Spider(Spider):
 
     def init(self, extend=""):
         '''
-        内置代理配置：真心jar为例
+        內置代理配置：真心jar爲例
         {
             "key": "Phb",
             "name": "Phb",
@@ -70,28 +70,28 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         cateManual = {
-            "精选": "/video",
+            "精選": "/video",
             "最新": "/video?o=cm",
-            "热门🔥": "/video?o=ht",
-            "最多观看": "/video?o=mv",
+            "熱門🔥": "/video?o=ht",
+            "最多觀看": "/video?o=mv",
             "高分": "/video?o=tr",
             "青少年": "/categories/teen",
-            "亚洲人": "/video?c=1",
-            "大学": "/categories/college",
-            "校园": "/video?c=88",
+            "亞洲人": "/video?c=1",
+            "大學": "/categories/college",
+            "校園": "/video?c=88",
             "中文": "/language/chinese",
             "Cosplay": "/video?c=241",
-            "⿳片单": "/playlists",
-            "⿳频道": "/channels",
-            "⿳分类": "/categories",
+            "⿳片單": "/playlists",
+            "⿳頻道": "/channels",
+            "⿳分類": "/categories",
             "⿳明星": "/pornstars"
         }
         classes = []
-        filters = {"/video?c=1":[{"key": "classes", "name": "分类", "value": [{"n": "cos", "v": "/video?c=241"}, {"n": "按人气", "v": "hit"}]}],
-            "2": [{"key": "by", "name": "排序", "value": [{"n": "按时间", "v": "time"}, {"n": "按人气", "v": "hit"}]}],
-            "3": [{"key": "by", "name": "排序", "value": [{"n": "按时间", "v": "time"}, {"n": "按人气", "v": "hit"}]}],
-            "4": [{"key": "by", "name": "排序", "value": [{"n": "按时间", "v": "time"}, {"n": "按人气", "v": "hit"}]}],
-            "6": [{"key": "by", "name": "排序", "value": [{"n": "按时间", "v": "time"}, {"n": "按人气", "v": "hit"}]}]
+        filters = {"/video?c=1":[{"key": "classes", "name": "分類", "value": [{"n": "cos", "v": "/video?c=241"}, {"n": "按人氣", "v": "hit"}]}],
+            "2": [{"key": "by", "name": "排序", "value": [{"n": "按時間", "v": "time"}, {"n": "按人氣", "v": "hit"}]}],
+            "3": [{"key": "by", "name": "排序", "value": [{"n": "按時間", "v": "time"}, {"n": "按人氣", "v": "hit"}]}],
+            "4": [{"key": "by", "name": "排序", "value": [{"n": "按時間", "v": "time"}, {"n": "按人氣", "v": "hit"}]}],
+            "6": [{"key": "by", "name": "排序", "value": [{"n": "按時間", "v": "time"}, {"n": "按人氣", "v": "hit"}]}]
 }
         for k in cateManual:
             classes.append({
@@ -204,7 +204,7 @@ class Spider(Spider):
             'vod_name': vn,
             'vod_director': pdtitle,
             'vod_remarks': (data('.userInfo').text() + ' / ' + data('.ratingInfo').text()).replace('\n', ' / '),
-            'vod_play_from': '爱优腾',
+            'vod_play_from': '愛優騰',
             'vod_play_url': ''
         }
         js_content = data("#player script").eq(0).text()
@@ -221,7 +221,7 @@ class Spider(Spider):
                     if (url := media.get('videoUrl'))
                 ]
         except Exception as e:
-            print(f"提取mediaDefinitions失败: {str(e)}")
+            print(f"提取mediaDefinitions失敗: {str(e)}")
         vod['vod_play_url'] = '#'.join(plist)
         return {'list': [vod]}
 
@@ -270,7 +270,7 @@ class Spider(Spider):
                                     allow_redirects=False)
             return response.headers['Location'][:-1]
         except Exception as e:
-            print(f"获取主页失败: {str(e)}")
+            print(f"獲取主頁失敗: {str(e)}")
             return "https://cn.pornhub.com"
 
     def e64(self, text):
@@ -279,7 +279,7 @@ class Spider(Spider):
             encoded_bytes = b64encode(text_bytes)
             return encoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64编码错误: {str(e)}")
+            print(f"Base64編碼錯誤: {str(e)}")
             return ""
 
     def d64(self, encoded_text):
@@ -288,7 +288,7 @@ class Spider(Spider):
             decoded_bytes = b64decode(encoded_bytes)
             return decoded_bytes.decode('utf-8')
         except Exception as e:
-            print(f"Base64解码错误: {str(e)}")
+            print(f"Base64解碼錯誤: {str(e)}")
             return ""
 
     def getlist(self, data):
@@ -308,7 +308,7 @@ class Spider(Spider):
             response = self.session.get(f'{self.host}{path}').text
             return pq(response.encode('utf-8'))
         except Exception as e:
-            print(f"请求失败: , {str(e)}")
+            print(f"請求失敗: , {str(e)}")
             return None
 
     def proxy(self, data, type='img'):
