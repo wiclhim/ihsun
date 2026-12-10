@@ -196,7 +196,7 @@ class Spider(BaseSpider):
             {'type_id': '26', 'type_name': '蘿莉少女', 'type': 'vod'},
             {'type_id': '88', 'type_name': '重口調教', 'type': 'vod'},
             {'type_id': '56', 'type_name': '國產直播', 'type': 'vod'},
-            {'type_id': '73', 'type_name': '島國羣交', 'type': 'vod'},
+            {'type_id': '73', 'type_name': '島國群交', 'type': 'vod'},
             {'type_id': '74', 'type_name': '日本有碼', 'type': 'vod'},
             {'type_id': '75', 'type_name': '中文字幕', 'type': 'vod'},
             {'type_id': '76', 'type_name': '吃瓜爆料', 'type': 'vod'},

@@ -3532,7 +3532,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析y1",
+			"name": "貓群專用解析y1",
 			"type": 1,
 			"url": "http://chaloli.cn/home/api?type=ys&uid=705072&key=abcdegipstBCFMSVZ6&url=",
 			"ext": {
@@ -3573,7 +3573,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析y2",
+			"name": "貓群專用解析y2",
 			"type": 1,
 			"url": "http://chaloli.cn/home/api?type=ys&uid=705072&key=abcdegipstBCFMSVZ6&fs=sm&url=",
 			"ext": {
@@ -3614,7 +3614,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析y3",
+			"name": "貓群專用解析y3",
 			"type": 1,
 			"url": "http://chaloli.cn/home/api?type=ys&uid=705072&key=abcdegipstBCFMSVZ6&fs=hz&url=",
 			"ext": {
@@ -3655,7 +3655,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析02",
+			"name": "貓群專用解析02",
 			"type": 1,
 			"url": "https://json.pangujiexi.com/json.php?url=",
 			"ext": {
@@ -3671,7 +3671,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析03",
+			"name": "貓群專用解析03",
 			"type": 1,
 			"url": "https://vip.aiaine.com/api/?key=8FN8gNAySnvJiMllxZ&url=",
 			"ext": {
@@ -3682,7 +3682,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析04",
+			"name": "貓群專用解析04",
 			"type": 1,
 			"url": "http://api.vip123kan.vip/?url=",
 			"ext": {
@@ -3702,7 +3702,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析05",
+			"name": "貓群專用解析05",
 			"type": 1,
 			"url": "https://a.dxzj88.com/jxrrm/jiami.php?url=",
 			"ext": {
@@ -3731,7 +3731,7 @@
 			}
 		},
 		{
-			"name": "貓羣專用解析06",
+			"name": "貓群專用解析06",
 			"type": 1,
 			"url": "https://sz.dxzj88.com/jxrjrm/jiaomi.php?url=",
 			"ext": {
@@ -3775,7 +3775,7 @@
 			}
 		},
 		{
-			"name": "羣鑫影視",
+			"name": "群鑫影視",
 			"type": 1,
 			"url": "http://cl.yjhan.com:8090/home/api?type=ys&uid=651075&key=aehuDFGIJSVWX24589&url=",
 			"ext": {

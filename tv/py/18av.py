@@ -188,7 +188,7 @@ class Spider(Spider):
             pass
 
     def _img_url(self, url):
-        # 原圖地址可直接直連（兩種圖牀域名實測均 HTTP 200），無需本地代理。
+        # 原圖地址可直接直連（兩種圖床域名實測均 HTTP 200），無需本地代理。
         if not url: return ''
         return url
 
@@ -356,7 +356,7 @@ class Spider(Spider):
             {'n': '經驗故事', 'v': 'novel_search/all/經驗故事'},
             {'n': '暴力虐待', 'v': 'novel_search/all/暴力虐待'},
             {'n': '不倫戀情', 'v': 'novel_search/all/不倫戀情'},
-            {'n': '羣體換伴', 'v': 'novel_search/all/羣體換伴'},
+            {'n': '群體換伴', 'v': 'novel_search/all/羣體換伴'},
             {'n': '人妻熟女', 'v': 'novel_search/all/人妻熟女'},
             {'n': '科學幻想', 'v': 'novel_search/all/科學幻想'},
             {'n': '其他故事', 'v': 'novel_search/all/其他故事'},

@@ -116,7 +116,7 @@ class Spider:
             
             # --- 處理解密邏輯 ---
             pic = self._abs(pic)
-            if 'rulbbz.cn' in pic: # 識別到加密圖牀域名
+            if 'rulbbz.cn' in pic: # 識別到加密圖床域名
                 pic = self._decrypt_pic(pic)
             # ------------------
 

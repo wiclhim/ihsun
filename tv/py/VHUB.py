@@ -37,7 +37,7 @@ CATEGORIES = [
     {"type_id": "bbw-51", "type_name": "胖女"},
     {"type_id": "Squirting-56", "type_name": "噴出"},
     {"type_id": "Fisting-165", "type_name": "拳交"},
-    {"type_id": "Gangbang-69", "type_name": "羣交"},
+    {"type_id": "Gangbang-69", "type_name": "群交"},
     {"type_id": "Teen-13", "type_name": "少女"},
     {"type_id": "Cumshot-18", "type_name": "射顏"},
     {"type_id": "Cam_Porn-58", "type_name": "攝像頭"},

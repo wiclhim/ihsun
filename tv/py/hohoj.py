@@ -41,7 +41,7 @@ class Spider(Spider):
                 {'type_name': '亂倫', 'type_id': 'main_ctg?id=8&name=亂倫'},
                 {'type_name': '強姦凌辱', 'type_id': 'main_ctg?id=2&name=強姦凌辱'},
                 {'type_name': '內射受孕', 'type_id': 'main_ctg?id=12&name=內射受孕'},
-                {'type_name': '多P羣交', 'type_id': 'main_ctg?id=5&name=多P羣交'},
+                {'type_name': '多P群交', 'type_id': 'main_ctg?id=5&name=多P群交'},
                 {'type_name': '巨乳美乳', 'type_id': 'main_ctg?id=9&name=巨乳美乳'},
                 {'type_name': '出軌', 'type_id': 'main_ctg?id=7&name=出軌'},
                 {'type_name': '角色劇情', 'type_id': 'main_ctg?id=6&name=角色劇情'},

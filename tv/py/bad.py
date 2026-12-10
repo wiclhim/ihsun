@@ -221,7 +221,7 @@ class Spider(Spider):
             soup = BeautifulSoup(html, 'html.parser')
 
             # 定義常見廣告關鍵詞列表
-            ad_keywords = ["招聘", "兼職", "博彩", "賭", "客服", "微信", "加羣", "廣告", "tg", "telegram"]
+            ad_keywords = ["招聘", "兼職", "博彩", "賭", "客服", "微信", "加群", "廣告", "tg", "telegram"]
 
             # ---- 模式 A：動漫分類列表 ----
             stui_items = soup.select("ul.stui-vodlist > li")
