@@ -346,16 +346,6 @@
 				"ratio": 1.65
 			}
 		},
-		/*{
-		{
-			"key": "熊猫",
-			"name": "LIVE(韓)[直播][py]",
-			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/熊貓.py",
-			"searchable": 0,
-			"filterable": 0,
-			"changeable": 0
-		},*/
 		{
 			"key": "ppp1-py",
 			"name": "ppp[py]",
@@ -3221,7 +3211,7 @@
 				"type": "rect",
 				"ratio": 1.6
 			}
-		},
+		}
 		
 	],
 	"lives": [
