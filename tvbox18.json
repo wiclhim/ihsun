@@ -1778,13 +1778,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_强国av",
-			"name": "[待修復]🔞強國AV[XYQHiker]❌網站無數據",
+			"name": "強國AV[py]",
 			"type": 3,
-			"api": "csp_XYQHiker",
-			"searchable": 0,
-			"quickSearch": 0,
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/強國av.py",
+			"searchable": 1,
+			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/強國av.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
