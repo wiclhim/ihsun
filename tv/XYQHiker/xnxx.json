@@ -1,8 +1,8 @@
 {
   
     "规则名": "xnxx-XYQHiker",
-    "规则作者": "飞鱼",
-    "请求头参数":"手机",
+    "规则作者": "飛魚",
+    "请求头参数":"手機",
     "网页编码格式":"UTF-8",
     "图片是否需要代理":"0",
     "是否开启获取首页数据": "1",
@@ -29,7 +29,7 @@
     "首页片单链接加后缀": "",
    "分类起始页码": "0",
 "分类链接": "https://www.xnxx.com{cateId}/{catePg}[firstPage=https://www.xnxx.com{cateId}/]",
-"分类名称": "今日精选&最多观看&🔥hot&亚洲&中国&日本&麻豆&全部视频分类&历史记录",
+"分类名称": "今日精選&最多觀看&🔥hot&亞洲&中國&日本&麻豆&全部視頻分類&歷史記錄",
 "分类名称替换词": "/todays-selection&/hits&/search/hot&/search/asian_woman&/search/中国&/search/japanese+porn&/search/麻豆&/search/国产&/history",
 "分类截取模式": "1",
 "分类列表数组规则": ".mozaique.cust-nb-cols&&.thumb-block",
@@ -40,7 +40,7 @@
 "分类片单副标题": ".metadata&&Text",
 "分类片单链接加前缀": "https://www.xnxx.com",
 "分类片单链接加后缀": "",
-    "搜索请求头参数":"User-Agent$手机",
+    "搜索请求头参数":"User-Agent$手機",
     "搜索链接": "https://www.xnxx.com/search/{wd}",
     "POST请求数据":"0",
     "搜索截取模式": "1",
@@ -57,7 +57,7 @@
 "直接播放链接加后缀": "",
 "直接播放直链视频请求头": "",
 "详情是否Jsoup写法":"1",
-    "类型详情": ".detail-content&&p:has(:contains(标签))&&Text!标签：",
+    "类型详情": ".detail-content&&p:has(:contains(标签))&&Text!標籤：",
     "年代详情": "",
     "地区详情": "",
     "演员详情": ".detail-content&&a,0&&title",
@@ -81,13 +81,13 @@
 	
 	"筛选数据":{
 "/search/国产":[
-  {"key":"cateId","name":"分类","value":[
-{"v":"/search/国产","n":"国产"}, 
+  {"key":"cateId","name":"分類","value":[
+{"v":"/search/国产","n":"國產"}, 
 {"v":"/search/妹妹","n":"妹妹"}, 
 {"v":"/search/白虎","n":"白虎"}, 
 {"v":"/search/美女","n":"美女"}, 
-{"v":"/search/丝袜","n":"丝袜"}, 
-{"v":"/todays-selection","n":"今日精选"}, 
+{"v":"/search/丝袜","n":"絲襪"}, 
+{"v":"/todays-selection","n":"今日精選"}, 
 {"v":"/search/teen","n":"18"}, 
 {"v":"/search/hardcore","n":"Hardcore"}, 
 {"v":"/search/indian","n":"印度/印度女"}, 
@@ -118,7 +118,7 @@
 {"v":"/search/japanese+wife","n":"Japanese wife"}, 
 {"v":"/search/massage","n":"按摩"}, 
 {"v":"/search/deepthroat","n":"Deepthroat"}, 
-{"v":"/search/femdom","n":"调教"}, 
+{"v":"/search/femdom","n":"調教"}, 
 {"v":"/search/hardsex","n":"Hardsex"}, 
 {"v":"/search/bbw","n":"胖女"}, 
 {"v":"/search/xxx","n":"Xxx"}, 
@@ -150,15 +150,15 @@
 {"v":"/search/tamil","n":"Tamil"}, 
 {"v":"/search/rough","n":"Rough"}, 
 {"v":"/search/handjob","n":"Handjob"}, 
-{"v":"/search/japanese+%E6%97%A5%E6%9C%AC+%E7%84%A1%E4%BF%AE%E6%AD%A3+%E9%AB%98%E7%94%BB%E8%B3%AA","n":"Japanese 日本 無修正 高画質"}, 
+{"v":"/search/japanese+%E6%97%A5%E6%9C%AC+%E7%84%A1%E4%BF%AE%E6%AD%A3+%E9%AB%98%E7%94%BB%E8%B3%AA","n":"Japanese 日本 無修正 高畫質"}, 
 {"v":"/search/squirting","n":"女性高潮"}, 
-{"v":"/search/bukkake","n":"颜射"}, 
-{"v":"/search/amateur","n":"业余"}, 
+{"v":"/search/bukkake","n":"顏射"}, 
+{"v":"/search/amateur","n":"業餘"}, 
 {"v":"/search/oiled","n":"塗油"}, 
 {"v":"/search/outdoor","n":"Outdoor"}, 
-{"v":"/search/real_amateur","n":"业余"}, 
+{"v":"/search/real_amateur","n":"業餘"}, 
 {"v":"/search/black+cock","n":"Black cock"}, 
-{"v":"/search/bi_sexual","n":"双性恋"}, 
+{"v":"/search/bi_sexual","n":"雙性戀"}, 
 {"v":"/search/cheating+wife","n":"Cheating wife"}, 
 {"v":"/search/heels","n":"高跟"}, 
 {"v":"/search/japanese+porn","n":"Japanese porn"}, 
@@ -170,13 +170,13 @@
 {"v":"/search/boobs","n":"Boobs"}, 
 {"v":"/search/housewife","n":"Housewife"}, 
 {"v":"/search/ai","n":"AI（人工智能）"}, 
-{"v":"/search/lingerie","n":"性感内衣"}, 
+{"v":"/search/lingerie","n":"性感內衣"}, 
 {"v":"/search/free+xnxx","n":"Free xnxx"}, 
 {"v":"/search/exotic","n":"異國風情的"}, 
 {"v":"/search/uncensored","n":"Uncensored"}, 
 {"v":"/search/mature","n":"成熟女"}, 
 {"v":"/search/japan+woman","n":"Japan woman"}, 
-{"v":"/search/orgy","n":"狂欢"}, 
+{"v":"/search/orgy","n":"狂歡"}, 
 {"v":"/search/reverse+cowgirl","n":"Reverse cowgirl"}, 
 {"v":"/search/virgin","n":"Virgin"}, 
 {"v":"/search/redhead","n":"紅髮"}, 
@@ -200,7 +200,7 @@
 {"v":"/search/pov","n":"Pov"}, 
 {"v":"/search/feet","n":"腳"}, 
 {"v":"/search/ass_to_mouths","n":"Ass to Mouth"}, 
-{"v":"/search/virtual_reality","n":"虚拟现实"}, 
+{"v":"/search/virtual_reality","n":"虛擬現實"}, 
 {"v":"/search/tits","n":"Tits"}, 
 {"v":"/search/fisting","n":"拳交"}, 
 {"v":"/search/fetish","n":"Fetish"}, 
@@ -250,7 +250,7 @@
 }
   ],
 "67":[
-  {"key":"class","name":"分类","value":[
+  {"key":"class","name":"分類","value":[
 {"v":"","n":"全部"},
 {"v":"102","n":"自拍偷拍"}, 
 {"v":"245","n":"航空1"}, 
@@ -311,30 +311,30 @@
 ]
 }],
 "sort/id/295":[
-  {"key":"cateId","name":"分类","value":[
-{"v":"sort/id/295","n":"无码专区"},
-{"v":"sort/id/297","n":"制服诱惑"},
-{"v":"sort/id/298","n":"三级伦理"},
-{"v":"sort/id/299","n":"AI换脸"},
+  {"key":"cateId","name":"分類","value":[
+{"v":"sort/id/295","n":"無碼專區"},
+{"v":"sort/id/297","n":"制服誘惑"},
+{"v":"sort/id/298","n":"三級倫理"},
+{"v":"sort/id/299","n":"AI換臉"},
 {"v":"sort/id/300","n":"中文字幕"},
-{"v":"sort/id/301","n":"卡通动漫"},
-{"v":"sort/id/302","n":"欧美系列"},
+{"v":"sort/id/301","n":"卡通動漫"},
+{"v":"sort/id/302","n":"歐美系列"},
 {"v":"sort/id/303","n":"美女主播"},
-{"v":"sort/id/304","n":"国产自拍"},
+{"v":"sort/id/304","n":"國產自拍"},
 {"v":"sort/id/305","n":"熟女人妻"},
-{"v":"sort/id/306","n":"萝莉少女"},
-{"v":"sort/id/307","n":"女同性爱"},
-{"v":"sort/id/308","n":"多人群交"},
+{"v":"sort/id/306","n":"蘿莉少女"},
+{"v":"sort/id/307","n":"女同性愛"},
+{"v":"sort/id/308","n":"多人羣交"},
 {"v":"sort/id/309","n":"美乳巨乳"},
-{"v":"sort/id/310","n":"强奸乱伦"},
-{"v":"sort/id/311","n":"抖阴视频"},
-{"v":"sort/id/312","n":"韩国主播"},
-{"v":"sort/id/313","n":"网红头条"},
-{"v":"sort/id/314","n":"网爆黑料"},
-{"v":"sort/id/315","n":"欧美无码"},
-{"v":"sort/id/316","n":"女优明星"},
-{"v":"sort/id/317","n":"SM调教"},
-{"v":"sort/id/326","n":"AV解说"}
+{"v":"sort/id/310","n":"強姦亂倫"},
+{"v":"sort/id/311","n":"抖陰視頻"},
+{"v":"sort/id/312","n":"韓國主播"},
+{"v":"sort/id/313","n":"網紅頭條"},
+{"v":"sort/id/314","n":"網爆黑料"},
+{"v":"sort/id/315","n":"歐美無碼"},
+{"v":"sort/id/316","n":"女優明星"},
+{"v":"sort/id/317","n":"SM調教"},
+{"v":"sort/id/326","n":"AV解說"}
 ]}],
 
 "/tag/porn":[
@@ -343,8 +343,8 @@
   "name":"排序",
   "value":[
   {"v":"/sort-new","n":"最新"},
-  {"v":"/sort-hot","n":"热门"},
+  {"v":"/sort-hot","n":"熱門"},
   {"v":"/sort-score","n":"最高分"},
-  {"v":"/sort-better","n":"精选"}]}
+  {"v":"/sort-better","n":"精選"}]}
 ]}
 }

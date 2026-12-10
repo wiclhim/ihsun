@@ -195,5 +195,5 @@ class Spider(Spider):
         title = it.get('title') or it.get('userNick') or it.get('userId') or 'LIVE'
         pic = it.get('thumbUrl') or it.get('ivsThumbnail') or ''
         user_id = it.get('userId', ''); play_id = it.get('code', user_id); vod_id = f"{play_id}|{user_id}|{title}"
-        remarks = f"觀衆 {it.get('user', 0)} | 點贊 {it.get('likeCnt', 0)}"
+        remarks = f"觀眾 {it.get('user', 0)} | 點贊 {it.get('likeCnt', 0)}"
         return {'vod_id': vod_id, 'vod_name': title, 'vod_pic': pic, 'vod_remarks': remarks}

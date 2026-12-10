@@ -1,7 +1,7 @@
 {
 "规则名": "youjizzcn-XYQHiker",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "1",
@@ -16,11 +16,11 @@
 "首页片单链接加前缀": "https://www.youjizz.com",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
-//"分类链接": "https://hscangku.com/vodtype/{cateId}-{catePg}/",
+//"分類鏈接": "https://hscangku.com/vodtype/{cateId}-{catePg}/",
 "分类链接": "https://www.youjizz.com{cateId}{catePg}.html?country=cn",
 //https://www.youjizz.com/videos?hl=zh&s=n&p=2
 //https://www.youjizz.com/videos?hl=zh&p=2
-"分类名称": "最新&🔥热门🔥&人气排行&趋势&分类",
+"分类名称": "最新&🔥熱門🔥&人氣排行&趨勢&分類",
 "分类名称替换词": "/newest-clips/&/most-popular/&/top-rated/&/trending/&/categories/japanese-",
 "分类截取模式": "1",
 "分类列表数组规则": "#content&&.video-thumb",
@@ -31,7 +31,7 @@
 "分类片单副标题": "'⏱️'+.time&&Text+'👁️'+.format-views&&Text",
 "分类片单链接加前缀": "https://www.youjizz.com",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://www.youjizz.com/search?search={wd}&hl=zh",
 "POST请求数据": "",
 "搜索截取模式": "1",
@@ -54,7 +54,7 @@
     "演员详情": "",
     "简介详情": "",
     "线路列表数组规则": ".container-fluid.main-content",
-    "线路标题": "'🛺'+'当前自动分辨率，影视App更改分辨率播放器设置视轨'+'📺'",
+    "线路标题": "'🛺'+'當前自動分辨率，影視App更改分辨率播放器設置視軌'+'📺'",
     "播放列表数组规则": "#content",
     "选集列表数组规则": "script",
     "选集标题链接是否Jsoup写法":"1",
@@ -75,63 +75,63 @@
 
 "/categories/japanese-":[
 {"key":"cateId",
-"name":"分类",
+"name":"分類",
 "value":[
 {"v":"/categories/japanese-","n":"日本人"}, 
-{"v":"/categories/chinese-","n":"中国人"}, 
-{"v":"/categories/japanese-mom-","n":"日本妈妈"}, 
+{"v":"/categories/chinese-","n":"中國人"}, 
+{"v":"/categories/japanese-mom-","n":"日本媽媽"}, 
 {"v":"/categories/japan-","n":"日本"}, 
 {"v":"/categories/pinay-","n":"皮奈pinay"}, 
 {"v":"/categories/3d-","n":"3d"}, 
-{"v":"/categories/mom-","n":"妈妈"}, 
+{"v":"/categories/mom-","n":"媽媽"}, 
 {"v":"/categories/japanese-wife-","n":"日本 妻子"}, 
-{"v":"/categories/hentai-","n":"动漫hentai"}, 
-{"v":"/categories/superheroine-","n":"超级女英雄superheroine"}, 
-{"v":"/categories/china-","n":"中国"}, 
-{"v":"/categories/blacked-","n":"涂黑的blacked"}, 
-{"v":"/categories/angela-white-","n":"安吉拉·怀特angela white"}, 
-{"v":"/categories/japanese-uncensored-","n":"日本未经审查"}, 
-{"v":"/categories/stepmom-","n":"继母"}, 
-{"v":"/categories/gangbang-creampie-","n":"轮奸体内射精"}, 
-{"v":"/categories/milf-","n":"摩洛伊斯兰解放阵线milf"}, 
+{"v":"/categories/hentai-","n":"動漫hentai"}, 
+{"v":"/categories/superheroine-","n":"超級女英雄superheroine"}, 
+{"v":"/categories/china-","n":"中國"}, 
+{"v":"/categories/blacked-","n":"塗黑的blacked"}, 
+{"v":"/categories/angela-white-","n":"安吉拉·懷特angela white"}, 
+{"v":"/categories/japanese-uncensored-","n":"日本未經審查"}, 
+{"v":"/categories/stepmom-","n":"繼母"}, 
+{"v":"/categories/gangbang-creampie-","n":"輪姦體內射精"}, 
+{"v":"/categories/milf-","n":"摩洛伊斯蘭解放陣線milf"}, 
 {"v":"/categories/pakistani-","n":"巴基斯坦"}, 
-{"v":"/categories/asian-","n":"亚洲人"}, 
-{"v":"/categories/mom-and-son-","n":"妈妈和儿子"}, 
+{"v":"/categories/asian-","n":"亞洲人"}, 
+{"v":"/categories/mom-and-son-","n":"媽媽和兒子"}, 
 {"v":"/categories/public-agent-","n":"公共代理public agent"}, 
-{"v":"/categories/melody-marks-","n":"旋律标记melody marks"}, 
+{"v":"/categories/melody-marks-","n":"旋律標記melody marks"}, 
 {"v":"/categories/japanese-big-tits-","n":"日本 大奶"}, 
 {"v":"/categories/xnxx-","n":"xnxx"}, 
-{"v":"/categories/julia-ann-","n":"朱莉娅·安julia ann"}, 
+{"v":"/categories/julia-ann-","n":"朱莉婭·安julia ann"}, 
 {"v":"/categories/big-ass-","n":"大屁股"}, 
-{"v":"/categories/anal-","n":"肛门"}, 
+{"v":"/categories/anal-","n":"肛門"}, 
 {"v":"/categories/indian-","n":"印度人"}, 
-{"v":"/categories/filipina-","n":"菲律宾人"}, 
-{"v":"/categories/creampie-","n":"体内射精"}, 
+{"v":"/categories/filipina-","n":"菲律賓人"}, 
+{"v":"/categories/creampie-","n":"體內射精"}, 
 {"v":"/categories/bbc-","n":"bbc"}, 
 {"v":"/categories/limp-","n":"跛行limp"}, 
-{"v":"/categories/petite-","n":"娇小的"}, 
+{"v":"/categories/petite-","n":"嬌小的"}, 
 {"v":"/categories/sexmex-","n":"性墨西哥sexmex"}, 
 {"v":"/categories/sleeping-","n":"睡眠sleeping"}, 
-{"v":"/categories/teacher-","n":"老师"}, 
+{"v":"/categories/teacher-","n":"老師"}, 
 {"v":"/categories/czech-streets-","n":"czech streets捷克街道"}, 
-{"v":"/categories/pinay-scandal-","n":"皮奈丑闻pinay scandal"}, 
+{"v":"/categories/pinay-scandal-","n":"皮奈醜聞pinay scandal"}, 
 {"v":"/categories/shoplyfter-","n":"商店利夫特shoplyfter"}, 
 {"v":"/categories/asmr-","n":"asmr"}, 
-{"v":"/categories/uncensored-","n":"未经审查的"}, 
-{"v":"/categories/savannah-bond-","n":"萨凡纳邦德savannah bond"}, 
-{"v":"/categories/daughter-","n":"女儿"}, 
+{"v":"/categories/uncensored-","n":"未經審查的"}, 
+{"v":"/categories/savannah-bond-","n":"薩凡納邦德savannah bond"}, 
+{"v":"/categories/daughter-","n":"女兒"}, 
 {"v":"/categories/cosplay-","n":"cosplay"}, 
 {"v":"/categories/japanese-massage-","n":"日本按摩"}, 
-{"v":"/categories/korean-","n":"韩国人"}, 
-{"v":"/categories/chinese-girl-","n":"中国女孩"}, 
-{"v":"/categories/webcam-","n":"摄像头"}, 
-{"v":"/categories/gangbang-","n":"轮奸"}
+{"v":"/categories/korean-","n":"韓國人"}, 
+{"v":"/categories/chinese-girl-","n":"中國女孩"}, 
+{"v":"/categories/webcam-","n":"攝像頭"}, 
+{"v":"/categories/gangbang-","n":"輪姦"}
 
 ]
 },
 {"key":"by","name":"排序","value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -140,8 +140,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -150,8 +150,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -160,8 +160,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -170,8 +170,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -180,8 +180,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -190,8 +190,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -200,8 +200,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -210,8 +210,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -220,8 +220,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -230,8 +230,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -240,8 +240,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -250,8 +250,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -260,8 +260,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -270,8 +270,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -280,8 +280,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -290,8 +290,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -300,8 +300,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -310,8 +310,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ],
@@ -320,8 +320,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]
@@ -331,8 +331,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]
@@ -342,8 +342,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]
@@ -353,8 +353,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]
@@ -364,8 +364,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]
@@ -375,8 +375,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]
@@ -386,8 +386,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"人气","v":""},
-{"n":"时间","v":"&s=n"}
+{"n":"人氣","v":""},
+{"n":"時間","v":"&s=n"}
 ]
 }
 ]

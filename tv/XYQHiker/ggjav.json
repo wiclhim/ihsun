@@ -3,8 +3,8 @@
 //回家地址 → https://ggjav.com/数字改
 //https://ggjav.com/
 "规则名": "ggjav-XYQHiker",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "1",
@@ -19,7 +19,7 @@
 "首页片单链接加前缀": "https://ggjav.com",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
-//"分类链接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
+//"分類鏈接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
 "分类链接": "https://ggjav.com/main/{cateId}?{by}&page={catePg}",
 "分类名称": "有碼AV&無碼AV&素人AV&中文字幕&歐美&動漫",
 "分类名称替换词": "censored&uncensored&amateur&chinese&europe&cartoon",
@@ -71,60 +71,60 @@
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"order=recommended","n":"推荐"},
-  {"v":"order=pub_date","n":"发布时间"},
-  {"v":"order=views","n":"观看次数"},
-  {"v":"order=likes","n":"点赞👍"}
+  {"v":"order=recommended","n":"推薦"},
+  {"v":"order=pub_date","n":"發佈時間"},
+  {"v":"order=views","n":"觀看次數"},
+  {"v":"order=likes","n":"點贊👍"}
 ]}
 ],
 "uncensored":[
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"order=recommended","n":"推荐"},
-  {"v":"order=pub_date","n":"发布时间"},
-  {"v":"order=views","n":"观看次数"},
-  {"v":"order=likes","n":"点赞👍"}
+  {"v":"order=recommended","n":"推薦"},
+  {"v":"order=pub_date","n":"發佈時間"},
+  {"v":"order=views","n":"觀看次數"},
+  {"v":"order=likes","n":"點贊👍"}
 ]}
 ],
 "amateur":[
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"order=recommended","n":"推荐"},
-  {"v":"order=pub_date","n":"发布时间"},
-  {"v":"order=views","n":"观看次数"},
-  {"v":"order=likes","n":"点赞👍"}
+  {"v":"order=recommended","n":"推薦"},
+  {"v":"order=pub_date","n":"發佈時間"},
+  {"v":"order=views","n":"觀看次數"},
+  {"v":"order=likes","n":"點贊👍"}
 ]}
 ],
 "chinese":[
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"order=recommended","n":"推荐"},
-  {"v":"order=pub_date","n":"发布时间"},
-  {"v":"order=views","n":"观看次数"},
-  {"v":"order=likes","n":"点赞👍"}
+  {"v":"order=recommended","n":"推薦"},
+  {"v":"order=pub_date","n":"發佈時間"},
+  {"v":"order=views","n":"觀看次數"},
+  {"v":"order=likes","n":"點贊👍"}
 ]}
 ],
 "europe":[
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"order=recommended","n":"推荐"},
-  {"v":"order=pub_date","n":"发布时间"},
-  {"v":"order=views","n":"观看次数"},
-  {"v":"order=likes","n":"点赞👍"}
+  {"v":"order=recommended","n":"推薦"},
+  {"v":"order=pub_date","n":"發佈時間"},
+  {"v":"order=views","n":"觀看次數"},
+  {"v":"order=likes","n":"點贊👍"}
 ]}
 ],
 "cartoon":[
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"order=recommended","n":"推荐"},
-  {"v":"order=pub_date","n":"发布时间"},
-  {"v":"order=views","n":"观看次数"},
-  {"v":"order=likes","n":"点赞👍"}
+  {"v":"order=recommended","n":"推薦"},
+  {"v":"order=pub_date","n":"發佈時間"},
+  {"v":"order=views","n":"觀看次數"},
+  {"v":"order=likes","n":"點贊👍"}
  
 ]}
 ]

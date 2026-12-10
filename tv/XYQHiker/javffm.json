@@ -1,6 +1,6 @@
 {
 "规则名": "javffm-XYQHiker",
-"规则作者": "飞鱼",
+"规则作者": "飛魚",
 "请求头参数": "PC_UA",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
@@ -16,9 +16,9 @@
 "首页片单链接加前缀": "",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
-//"分类链接": "https://hscangku.com/vodtype/{cateId}-{catePg}/",
+//"分類鏈接": "https://hscangku.com/vodtype/{cateId}-{catePg}/",
 "分类链接": "https://www.javffm.com/drama/page/{catePg}/?orderby={by}&tvtype={cateId}",
-"分类名称": "全部&无码&亚洲无码&国产&传媒出品&中文字幕",
+"分类名称": "全部&無碼&亞洲無碼&國產&傳媒出品&中文字幕",
 "分类名称替换词": "&7&asian-uncensored&chinese-av-porn&8&chinese-subtitles",
 "分类截取模式": "1",
 "分类列表数组规则": "#archive-content&&article",
@@ -29,7 +29,7 @@
 "分类片单副标题": "",
 "分类片单链接加前缀": "",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://www.javffm.com/?s={wd}",
 "POST请求数据": "",
 "搜索截取模式": "1",
@@ -60,8 +60,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"时间","v":"date"},
-{"n":"人气","v":"view"}
+{"n":"時間","v":"date"},
+{"n":"人氣","v":"view"}
 ]
 }
 ],
@@ -71,8 +71,8 @@
 "key":"by",
 "name":"排序",
 "value":[
-{"n":"时间","v":"date"},
-{"n":"人气","v":"view"}
+{"n":"時間","v":"date"},
+{"n":"人氣","v":"view"}
 ]
 }
 

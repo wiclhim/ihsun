@@ -3,8 +3,8 @@
 //回家地址 → https://pigav.com/数字改
 //https://pigav.com/
 "规则名": "朱古力-XYQHiker",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "1",
@@ -19,9 +19,9 @@
 "首页片单链接加前缀": "",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
-//"分类链接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
+//"分類鏈接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
 "分类链接": "https://pigav.ws/api/v1/videos?start={catePg}&count=5&sort=-publishedAt&skipCount=true&categoryOneOf={cateId}&nsfw=both&nsfwFlagsExcluded=0&nsfwFlagsIncluded=0",
-"分类名称": "日韩&亚洲",
+"分类名称": "日韓&亞洲",
 "分类名称替换词": "20&21",
 "分类截取模式": "0",
 "分类列表数组规则": "data",
@@ -33,7 +33,7 @@
 
 "分类片单链接加前缀": "https://pigav.ws/w/",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://pigav.com/?s={wd}",
 "POST请求数据": "",
 "搜索截取模式": "1",
@@ -69,14 +69,14 @@
 "筛选数据":{
 "最新av線上看":[
   {"key":"cateId",
-  "name":"分类",
+  "name":"分類",
   "value":[
 {"v":"最新av線上看","n":"最新"}, 
 {"v":"最新av","n":"最新AV"}]}
 ],
 "新作上市":[
   {"key":"cateId",
-  "name":"分类",
+  "name":"分類",
   "value":[
 {"v":"新作上市","n":"新作"}, 
 {"v":"朱古力av","n":"朱古力AV"}]}
@@ -96,7 +96,7 @@
   "name":"排序",
   "value":[
 {"v":"亞洲av線上看","n":"亞洲"}, 
-{"v":"台灣av","n":"台灣AV"}
+{"v":"臺灣av","n":"臺灣AV"}
 ]}
 ],
 "熱門av線上看":[

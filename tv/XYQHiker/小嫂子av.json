@@ -1,8 +1,8 @@
 {
 //最新地址https://
 "规则名": "xszAV",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "1",
@@ -20,8 +20,8 @@
 "分类链接": "https://cn.xsz-av.com/videos/{cateId}?page={catePg}",
 //https://iook1.cc/vodtype/1-2.html
 //https://iook1.cc/label/new/page/1.html
-//"分类链接":"https://iookk.cc/vodshow/{cateId}--{by}------{catePg}---.html"
-"分类名称": "日本AV&无码&无码流出&素人&国产&韩国&欧美&动漫",
+//"分類鏈接":"https://iookk.cc/vodshow/{cateId}--{by}------{catePg}---.html"
+"分类名称": "日本AV&無碼&無碼流出&素人&國產&韓國&歐美&動漫",
 "分类名称替换词": "japanese&uncensored&uncensored-leak&amateur&chinese&korean&western&hanime",
 "分类截取模式": "1",
 "分类列表数组规则": "body&&.thumbnail",
@@ -32,7 +32,7 @@
 "分类片单副标题": ".text-xs&&Text",
 "分类片单链接加前缀": "https://cn.xsz-av.com",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://cn.xsz-av.com/search/videos/{wd}",
 "POST请求数据": "",
 "搜索截取模式": "1",

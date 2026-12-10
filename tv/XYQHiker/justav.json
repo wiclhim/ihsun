@@ -5,9 +5,9 @@
 //与云老婆模板一样
 //https://justav.net/
 //https://hkporn.net/
-"规则名": "云老婆-XYQHiker",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则名": "雲老婆-XYQHiker",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "0",
@@ -22,9 +22,9 @@
 "首页片单链接加前缀": "",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
-//"分类链接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
+//"分類鏈接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
 "分类链接": "https://justav.net/{cateId}/{catePg}/{by}",
-"分类名称": "最新&最受欢迎&🔥热门🔥",
+"分类名称": "最新&最受歡迎&🔥熱門🔥",
 "分类名称替换词": "latest-updates&top-rated&most-popular",
 "分类截取模式": "1",
 "分类列表数组规则": ".list-videos&&.item",
@@ -36,7 +36,7 @@
 
 "分类片单链接加前缀": "",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://justav.net/?s={wd}",
 "POST请求数据": "",
 "搜索截取模式": "1",
@@ -75,20 +75,20 @@
   "name":"排序",
   "value":[
   {"v":"?sort_by=post_date","n":"最新"},
-  {"v":"?sort_by=video_viewed","n":"热门"},
-  {"v":"?sort_by=rating","n":"最受欢迎"},
-  {"v":"?sort_by=duration","n":"时长"},
-  {"v":"?sort_by=most_commented","n":"评论"},
-  {"v":"?sort_by=most_favourited","n":"在标签"}
+  {"v":"?sort_by=video_viewed","n":"熱門"},
+  {"v":"?sort_by=rating","n":"最受歡迎"},
+  {"v":"?sort_by=duration","n":"時長"},
+  {"v":"?sort_by=most_commented","n":"評論"},
+  {"v":"?sort_by=most_favourited","n":"在標籤"}
 ]}
 ],
 "top-rated":[
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"?sort_by=rating","n":"所有时间"},
+  {"v":"?sort_by=rating","n":"所有時間"},
   {"v":"?sort_by=rating_today","n":"今天"},
-  {"v":"?sort_by=rating_week","n":"在一周"},
+  {"v":"?sort_by=rating_week","n":"在一週"},
   {"v":"?sort_by=rating_month","n":"在一月"}
 ]}
 ],
@@ -96,9 +96,9 @@
 {"key":"by",
   "name":"排序",
   "value":[
-  {"v":"?sort_by=video_viewed","n":"所有时间"},
+  {"v":"?sort_by=video_viewed","n":"所有時間"},
   {"v":"?sort_by=video_viewed_today","n":"今天"},
-  {"v":"?sort_by=video_viewed_week","n":"在一周"},
+  {"v":"?sort_by=video_viewed_week","n":"在一週"},
   {"v":"?sort_by=video_viewed_month","n":"在一月"}
 ]}
 ]

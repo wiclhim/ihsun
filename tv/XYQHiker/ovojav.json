@@ -1,8 +1,8 @@
 {
 //最新地址https://www.haomov.com/
 "规则名": "OVOAV",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "0",
@@ -20,8 +20,8 @@
 "分类链接": "https://ovojav.com/{cateId}/?from={catePg}&sort_by={by}",
 //https://www.haomov.com/vodtype/1-2.html
 //https://www.haomov.com/label/new/page/1.html
-//"分类链接":"https://iookk.cc/vodshow/{cateId}--{by}------{catePg}---.html"
-"分类名称": "最新&最受欢迎&流行&主播大秀&国产自拍&中文字幕&网红少女&福利姬&欧美AV&重口味&传媒印象&91探花&网爆吃瓜&日韩视频&三级伦理",
+//"分類鏈接":"https://iookk.cc/vodshow/{cateId}--{by}------{catePg}---.html"
+"分类名称": "最新&最受歡迎&流行&主播大秀&國產自拍&中文字幕&網紅少女&福利姬&歐美AV&重口味&傳媒印象&91探花&網爆吃瓜&日韓視頻&三級倫理",
 "分类名称替换词": "latest-updates&top-rated&most-popular&categories/aab42d9841403c3d08afe50d44af5c38&categories/baa523639e3de7dec0ab0af4d51cc847&categories/8eb230a33f43beed8b2a92db7422aa9f&categories/0e1e4f28f9abe87c92543e3a4d0bb363&categories/b6fff71c91f360045dd44bfc64369537&categories/av2&categories/e3829b92008f3eed412553838090784d&categories/80146c47f07967e1d29531f9d5866eca&categories/e0dba03a3143b28c3a6a91dd6700f282&categories/c0ff9b33188425aaf8d4fc44dcb45b47&categories/9908c55ec96d9b1bca19dbd2fad72d55&categories/be6f919781d94cb0c3f0e163442faca9",
 "分类截取模式": "1",
 "分类列表数组规则": "*[class*=list-videos]&&[class^=item]",
@@ -32,7 +32,7 @@
 "分类片单副标题": "'⏱️'+.duration&&Text+' 🌟'+.added&&Text",
 "分类片单链接加前缀": "",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://ovojav.com/search/{wd}/",
 "POST请求数据": "",
 "搜索截取模式": "1",
@@ -74,18 +74,18 @@
 "简介详情":"",
 
 
-"筛选数据":{"categories/aab42d9841403c3d08afe50d44af5c38":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/baa523639e3de7dec0ab0af4d51cc847":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/8eb230a33f43beed8b2a92db7422aa9f":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/0e1e4f28f9abe87c92543e3a4d0bb363":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/b6fff71c91f360045dd44bfc64369537":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/av2":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/e3829b92008f3eed412553838090784d":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/80146c47f07967e1d29531f9d5866eca":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/e0dba03a3143b28c3a6a91dd6700f282":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/c0ff9b33188425aaf8d4fc44dcb45b47":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/9908c55ec96d9b1bca19dbd2fad72d55":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
-    "categories/be6f919781d94cb0c3f0e163442faca9":[{"key":"by","name":"标签","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"热门🔥"}, {"v":"rating","n":"最受欢迎的"}, {"v":"duration","n":"长的"}]}]},
+"筛选数据":{"categories/aab42d9841403c3d08afe50d44af5c38":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/baa523639e3de7dec0ab0af4d51cc847":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/8eb230a33f43beed8b2a92db7422aa9f":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/0e1e4f28f9abe87c92543e3a4d0bb363":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/b6fff71c91f360045dd44bfc64369537":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/av2":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/e3829b92008f3eed412553838090784d":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/80146c47f07967e1d29531f9d5866eca":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/e0dba03a3143b28c3a6a91dd6700f282":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/c0ff9b33188425aaf8d4fc44dcb45b47":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/9908c55ec96d9b1bca19dbd2fad72d55":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
+    "categories/be6f919781d94cb0c3f0e163442faca9":[{"key":"by","name":"標籤","value":[{"v":"post_date","n":"最新"},{"v":"video_viewed","n":"熱門🔥"}, {"v":"rating","n":"最受歡迎的"}, {"v":"duration","n":"長的"}]}]},
     
 
 

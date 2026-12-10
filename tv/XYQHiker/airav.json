@@ -3,8 +3,8 @@
 //回家地址 → https://airav.io/数字改
 //https://airav.io/
 "规则名": "airAV-XYQHiker",
-"规则作者": "飞鱼",
-"请求头参数": "手机",
+"规则作者": "飛魚",
+"请求头参数": "手機",
 "网页编码格式": "UTF-8",
 "图片是否需要代理": "0",
 "是否开启获取首页数据": "1",
@@ -19,9 +19,9 @@
 "首页片单链接加前缀": "https://airav.io",
 "首页片单链接加后缀": "",
 "分类起始页码": "1",
-//"分类链接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
+//"分類鏈接": "https://hscangku.com/vodshow/{cateId}-{catePg}/",
 "分类链接": "https://airav.io/list?idx={catePg}&sort={cateId}",
-"分类名称": "最作上市&发行日&今日热门&本周热门&本月热门&总排行",
+"分类名称": "最作上市&發行日&今日熱門&本週熱門&本月熱門&總排行",
 "分类名称替换词": "1&2&3&4&5&6",
 "分类截取模式": "1",
 "分类列表数组规则": "body&&.oneVideo:has(img)",
@@ -33,7 +33,7 @@
 
 "分类片单链接加前缀": "https://airav.io",
 "分类片单链接加后缀": "",
-"搜索请求头参数": "User-Agent$手机",
+"搜索请求头参数": "User-Agent$手機",
 "搜索链接": "https://airav.io/search_result?kw={wd}&idx={pg}",
 "POST请求数据": "",
 "搜索截取模式": "1",
@@ -72,7 +72,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -81,7 +81,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -90,7 +90,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -99,7 +99,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -108,7 +108,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -117,7 +117,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -126,7 +126,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -135,7 +135,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -144,7 +144,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -153,7 +153,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -162,7 +162,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ],
@@ -171,7 +171,7 @@
   "name":"排序",
   "value":[
   {"v":"dateproduce","n":"最新"},
-  {"v":"Playon","n":"热门"},
+  {"v":"Playon","n":"熱門"},
   {"v":"dateupload","n":"更新"}
 ]}
 ]

@@ -45,10 +45,10 @@ console.log(JSON.stringify(GM_info));
                 let result = {
                     class: [
                         {type_id: "latest-updates?sort_by=release_at", type_name: "最近更新"},
-                        {type_id: "categories/taiwan-av?sort_by=release_at", type_name: "台湾AV"},
+                        {type_id: "categories/taiwan-av?sort_by=release_at", type_name: "臺灣AV"},
                         {type_id: "stars?sort_by=stars", type_name: "近期最佳"},
-                        {type_id: "hot?sort_by=views", type_name: "热门"},
-                        {type_id: "categories?", type_name: "所有分类"},
+                        {type_id: "hot?sort_by=views", type_name: "熱門"},
+                        {type_id: "categories?", type_name: "所有分類"},
                     ],
                     filters: {
                         "categories/taiwan-av?sort_by=release_at": [{
@@ -56,7 +56,7 @@ console.log(JSON.stringify(GM_info));
                             name: "排序",
                             value: [
                                 {n: "近期最佳", v: "&sort_by=stars"},
-                                {n: "观看数", v: "&sort_by=views"},
+                                {n: "觀看數", v: "&sort_by=views"},
                                 {n: "最近更新", v: "&sort_by=release_at"}
                             ]
                         }],
@@ -65,7 +65,7 @@ console.log(JSON.stringify(GM_info));
                             name: "排序",
                             value: [
                                 {n: "近期最佳", v: "&sort_by=stars"},
-                                {n: "观看数", v: "&sort_by=views"},
+                                {n: "觀看數", v: "&sort_by=views"},
                                 {n: "最近更新", v: "&sort_by=release_at"},
                             ]
                         }]

@@ -30,7 +30,7 @@ class Spider(Spider):
         result = {}
         classes = []
         
-        cate_names = '5X社區會員原創作品&Paco&SM性虐&三級片&東京熱&絲襪誘惑&中文字幕&公衆場所及戶外&加勒比&口爆顏射&器具自慰&國產AV&天然素人&女同&小格式綜合&性party&成人動漫&成人直播&探花大神&無碼破解&日本無碼&日本有碼&本道&李宗瑞全集&歐美&潮吹&肛交&韓國女主播系列&韓國綜合&高清'
+        cate_names = '5X社區會員原創作品&Paco&SM性虐&三級片&東京熱&絲襪誘惑&中文字幕&公眾場所及戶外&加勒比&口爆顏射&器具自慰&國產AV&天然素人&女同&小格式綜合&性party&成人動漫&成人直播&探花大神&無碼破解&日本無碼&日本有碼&本道&李宗瑞全集&歐美&潮吹&肛交&韓國女主播系列&韓國綜合&高清'
         cate_ids = '5XSQ members original works&Pacopacomama&sm&Tertiary film&Tokyo Hot&Pantyhose temptation&Chinese subtitle&Public places and outdoors&Caribbeancom&Cumshot&Masturbation&homemade-selfie&10musume&Lesbian&Small format synthesis&Sex party&Adult Anime&chinese-anchor&tanhua-god&reducing-mosaic&Japan Uncensored&Japan Coded&pondo&The Complete Works of Li Zongrui&Europe and America&Squirting&Anal sex&Korean female anchor series&Korea General&HD'
         
         names = cate_names.split('&')
