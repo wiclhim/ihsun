@@ -1585,13 +1585,12 @@
 		},
 		{
 			"key": "csp_XYQHiker_玩偶姐姐",
-			"name": "[帶修復]🔞玩偶姐姐帶修復[XYQHiker]",
+			"name": "🔞玩偶姐姐[py][播放待驗證]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/hongkongdollvideo.py",
 			"searchable": 0,
 			"quickSearch": 0,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/玩偶姐姐.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
@@ -1626,13 +1625,12 @@
 		
 		{
 			"key": "csp_XYQHiker_鉴黄师",
-			"name": "🔞鑑黃師[XYQHiker]",
+			"name": "🔞鑑黃師[py][播放待驗證]",
 			"type": 3,
-			"api": "csp_XYQHiker",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/javrate.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
-			"ext": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/XYQHiker/鑑黃師.json",
 			"style": {
 				"type": "rect",
 				"ratio": 1.6
