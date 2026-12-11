@@ -1,0 +1,18 @@
+{
+  "作者": "wiclhim",
+  "站名": "鑑黃師載入測試",
+  "主页url": "https://www.javrate.com/movie/new",
+  "首页": "{{主页url}}",
+  "数组": "p:a.movie-card-link",
+  "标题": "title=\"&&\"",
+  "图片": "p:img->src",
+  "链接": "href=\"&&\"",
+  "分类": "最新更新$movie/new#無碼A片$menu/uncensored#日本A片$menu/censored#國產AV$menu/chinese",
+  "分类url": "https://www.javrate.com/{cateId}",
+  "搜索模式": "1",
+  "搜索url": "https://www.javrate.com/search/{wd}/?tab=movie&page={pg}",
+  "浏览器": "{{链接}}",
+  "免嗅": "0",
+  "嗅探词": ".m3u8",
+  "请求头": "User-Agent$Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/124.0.0.0 Mobile Safari/537.36"
+}
