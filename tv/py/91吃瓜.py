@@ -222,7 +222,7 @@ class Spider(Spider):
             videos.append({
                 "vod_id": did,
                 "vod_play_from": "爆料",
-                "vod_play_url": purl,
+                "vod_play_url": f"播放${purl}" if purl else "",
                 "vod_content": re.search(r'og:description" content="(.+?)"', html).group(1) if re.search(r'og:description" content="(.+?)"', html) else ""
             })
         return {'list': videos}

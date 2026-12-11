@@ -169,7 +169,7 @@ class Spider(Spider):
             "vod_director": "",
             "vod_content": "",
             "vod_play_from": "直鏈播放",
-            "vod_play_url": purl
+            "vod_play_url": f"播放${purl}" if purl else ""
         })
 
         result['list'] = videos

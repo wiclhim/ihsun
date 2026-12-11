@@ -108,8 +108,8 @@ class Spider(Spider):
         p_match = re.search(r'property="og:image:url"\s+content="(.*?)"', html)
         pic = p_match.group(1) if p_match else ""
 
-        # 核心：直接掃描源碼中的 m3u8 地址
-        m3u8_links = re.findall(r'https?://[^\s"\'<>]+?index\.m3u8', html)
+        # 站方目前使用 a.m3u8 等檔名，不能只尋找 index.m3u8。
+        m3u8_links = re.findall(r'https?://[^\s"\'<>\\]+?\.m3u8(?:\?[^\s"\'<>\\]*)?', html)
         m3u8_links = list(dict.fromkeys(m3u8_links)) # 去重
         
         play_list = []

@@ -267,7 +267,7 @@ class Spider(Spider):
             "vod_director": '',
             "vod_content": content,
             "vod_play_from": '書生玩剣ⁱ·*₁＇',
-            "vod_play_url": bofang
+            "vod_play_url": f"播放${bofang}"
                      })
 
         result['list'] = videos
