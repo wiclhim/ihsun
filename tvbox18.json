@@ -1626,7 +1626,7 @@
 			"key": "csp_XYQHiker_鉴黄师",
 			"name": "🔞鑑黃師[py][清單受限]",
 			"type": 3,
-			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@main/tv/py/javrate.py",
+			"api": "https://fastly.jsdelivr.net/gh/wiclhim/ihsun@a0cdd06/tv/py/javrate.py",
 			"searchable": 1,
 			"quickSearch": 1,
 			"filterable": 0,
