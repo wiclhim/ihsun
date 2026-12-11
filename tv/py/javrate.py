@@ -25,6 +25,7 @@ class Spider(BaseSpider):
 
     def init(self, extend=''):
         self.session = requests.Session()
+        self.last_fetch = '尚未請求網站'
         self.headers = {
             'User-Agent': 'Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/124.0.0.0 Mobile Safari/537.36',
             'Referer': self.HOST + '/',
@@ -47,9 +48,18 @@ class Spider(BaseSpider):
     def _get(self, url):
         try:
             response = self.session.get(url, timeout=15)
+            title = BeautifulSoup(response.text[:20000], 'html.parser').title
+            page_title = title.get_text(' ', strip=True)[:60] if title else ''
+            self.last_fetch = f'HTTP {response.status_code}；頁面標題：{page_title or "無"}'
             return response.text if response.status_code == 200 else ''
-        except requests.RequestException:
+        except requests.RequestException as exc:
+            self.last_fetch = f'連線失敗：{type(exc).__name__}'
             return ''
+
+    def _status_item(self):
+        return {'vod_id': 'status://javrate',
+                'vod_name': '鑑黃師連線狀態：' + self.last_fetch,
+                'vod_pic': '', 'vod_remarks': '請回報此訊息'}
 
     def _list(self, html):
         soup = BeautifulSoup(html or '', 'html.parser')
@@ -79,7 +89,8 @@ class Spider(BaseSpider):
         }
 
     def homeVideoContent(self):
-        return {'list': self._list(self._get(self.HOST + '/movie/new'))}
+        videos = self._list(self._get(self.HOST + '/movie/new'))
+        return {'list': videos or [self._status_item()]}
 
     def categoryContent(self, tid, pg, filter, extend):
         page = max(1, int(pg or 1))
@@ -91,6 +102,8 @@ class Spider(BaseSpider):
         else:
             return {'list': [], 'page': page, 'pagecount': page}
         videos = self._list(self._get(self.HOST + path))
+        if not videos and page == 1:
+            videos = [self._status_item()]
         return {'list': videos, 'page': page, 'pagecount': page + 1 if videos else page,
                 'limit': len(videos), 'total': 0}
 
@@ -114,6 +127,10 @@ class Spider(BaseSpider):
     def detailContent(self, ids):
         if not ids:
             return {'list': []}
+        if str(ids[0]) == 'status://javrate':
+            return {'list': [{'vod_id': str(ids[0]), 'vod_name': '鑑黃師連線狀態',
+                              'vod_content': self.last_fetch, 'vod_play_from': '',
+                              'vod_play_url': ''}]}
         page_url = urljoin(self.HOST, str(ids[0]))
         html = self._get(page_url)
         if not html:
